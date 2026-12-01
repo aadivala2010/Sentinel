@@ -4,12 +4,12 @@ SENTINEL is an open, account-free Earth observation workspace. It compares two S
 
 The point of the project is not another flood-map picture. It is an inspectable chain from public satellite reflectance to a measured extent, including the places where that chain fails.
 
-- **Landing page** — cinematic EarthBlaze hero, a real cached Sindh before/after comparison, and links into the method.
+- **Landing page** — a scroll-controlled, silent NASA Landsat 9 visualization that leads into actual Sentinel-2 imagery from the Sindh flood case study and the workspace. The spacecraft footage is illustrative, not Sentinel's analysis input.
 - **Workspace** — draw or search an area, pair Sentinel-2 acquisitions, run the analysis in a Web Worker, inspect the mask and pixel values, test threshold sensitivity, and export the result.
 - **Case studies** — three usable, reproducible analyses and one event deliberately retained as a rejected acquisition.
 - **Method, research, sources and about pages** — equations, masking tables, uncertainty, attributions, planned validation and independence.
 
-> SENTINEL is not affiliated with NASA, ESA, Copernicus or any emergency-management authority. It is not an official flood warning product and has not been validated against ground observations or an independent reference mask.
+> SENTINEL is not affiliated with NASA, ESA, Copernicus or any emergency-management authority. It is not an official flood warning product and has not been validated against ground observations. The Thessaly case includes an inter-product comparison, not ground truth.
 
 ## Quick start
 
@@ -26,6 +26,14 @@ Production build:
 npm run build
 npm run preview
 ```
+
+The landing uses optimized WebP frame sequences in `public/media/landing/`. Its
+`manifest.json` records the original NASA filenames, source links, durations,
+selected ranges, resolutions and output counts. The downloaded NASA web masters
+are kept locally in `media/source/` outside the deployment bundle. To regenerate
+the frames, download the source files named in the manifest into that folder,
+then run `python scripts/prepare-landing-media.py` with FFmpeg installed.
+Self-hosted font license notices are in `public/media/landing/font-licenses/`.
 
 ## Scripts
 
@@ -93,7 +101,7 @@ Results depend on the public archive remaining available and on the product vers
 src/
   components/app/       MapLibre map, observation picker, settings, results, exports
   components/site/      navigation, footer, article primitives
-  components/ui/        EarthBlaze WebGL hero (delivered component, texture path only changed)
+  components/ui/        legacy EarthBlaze component (not used by the current landing)
   content/              curated case-study records and cached JSON
   hooks/                analysis worker lifecycle
   lib/                  STAC, COG reader, science, geo/raster, exports, types
@@ -101,10 +109,12 @@ src/
   workers/              analysis Web Worker
 scripts/
   generate-case-studies.ts
+  prepare-landing-media.py  regenerate optimized scroll frames from local NASA source clips
 e2e/
   sentinel.spec.ts
 public/
-  textures/             local NASA Blue Marble texture
+  media/landing/         optimized NASA WebP frames, poster and asset manifest
+  textures/             legacy local NASA Blue Marble texture
   case-studies/         cached previews and records
 ```
 
@@ -118,7 +128,7 @@ public/
 | OpenFreeMap / OpenTopoMap | Basemaps |
 | Nominatim | Optional place search |
 | Overpass API | Optional mapped-infrastructure exposure |
-| NASA Blue Marble | Landing-page Earth texture |
+| NASA SVS Landsat 9 | Illustrative landing footage, not the flood analysis source |
 | geotiff.js, proj4js, d3-contour, MapLibre GL JS | Decoding, projection, vectorisation, map |
 
 Attribution is repeated in exports and reports. The full request list, terms and licences are on the `/data-sources` page.
@@ -156,4 +166,4 @@ Read `/methodology` for the full method and `/research` for what the project doe
 
 ## Credits
 
-Satellite imagery: Copernicus Sentinel-2, European Union / ESA. Catalog and hosting: Element 84 Earth Search on AWS Open Data. Basemaps: OpenFreeMap, OpenTopoMap, NASA GIBS and OpenStreetMap contributors. Place search and infrastructure: OpenStreetMap via Nominatim and Overpass. Earth texture: NASA Blue Marble, public domain. Hero renderer: the supplied EarthBlaze component.
+Satellite imagery: Copernicus Sentinel-2, European Union / ESA. Catalog and hosting: Element 84 Earth Search on AWS Open Data. Basemaps: OpenFreeMap, OpenTopoMap, NASA GIBS and OpenStreetMap contributors. Place search and infrastructure: OpenStreetMap via Nominatim and Overpass. Landing footage: NASA's Goddard Space Flight Center, visualizer Ross K. Walter (SSAI), via [NASA SVS](https://svs.gsfc.nasa.gov/14858/). Scroll animation: GSAP ScrollTrigger and the official image-sequence helper adaptation. NASA, USGS, ESA and Copernicus do not endorse Sentinel.

@@ -18,6 +18,9 @@ playwright-report
 blob-report
 screenshots
 *.tsbuildinfo
+media/source/
+media/previews/
+recording-contact-sheet.jpg
 
 # Editor directories and files
 .vscode/*

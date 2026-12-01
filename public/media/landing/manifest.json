@@ -1,0 +1,204 @@
+{
+  "credit": "NASA's Goddard Space Flight Center; visualization by Ross K. Walter (SSAI)",
+  "sourcePage": "https://svs.gsfc.nasa.gov/14858/",
+  "usage": "Illustrative Landsat 9 animation. Sentinel's analysis uses Copernicus Sentinel-2 imagery. NASA and USGS do not endorse Sentinel.",
+  "clips": {
+    "arrival": {
+      "originalFilename": "L9_SlowPush_Web.mp4",
+      "sourceUrl": "https://svs.gsfc.nasa.gov/vis/a010000/a014800/a014858/L9_SlowPush_Web.mp4",
+      "sourceResolution": [
+        1920,
+        1080
+      ],
+      "sourceDurationSeconds": 16.0,
+      "selectedRangeSeconds": [
+        4,
+        16
+      ],
+      "variants": {
+        "desktop": {
+          "path": "/media/landing/desktop/arrival/",
+          "optimizedFilename": "%04d.webp",
+          "frameCount": 288,
+          "fps": 24,
+          "width": 1600,
+          "bytes": 13432526
+        },
+        "mobile": {
+          "path": "/media/landing/mobile/arrival/",
+          "optimizedFilename": "%04d.webp",
+          "frameCount": 180,
+          "fps": 15,
+          "width": 960,
+          "bytes": 4013820
+        }
+      }
+    },
+    "exploration": {
+      "originalFilename": "L9_CloseRotation_Web.mp4",
+      "sourceUrl": "https://svs.gsfc.nasa.gov/vis/a010000/a014800/a014858/L9_CloseRotation_Web.mp4",
+      "sourceResolution": [
+        1920,
+        1080
+      ],
+      "sourceDurationSeconds": 16.0,
+      "selectedRangeSeconds": [
+        0,
+        7
+      ],
+      "variants": {
+        "desktop": {
+          "path": "/media/landing/desktop/exploration/",
+          "optimizedFilename": "%04d.webp",
+          "frameCount": 168,
+          "fps": 24,
+          "width": 1600,
+          "bytes": 8507914
+        },
+        "mobile": {
+          "path": "/media/landing/mobile/exploration/",
+          "optimizedFilename": "%04d.webp",
+          "frameCount": 105,
+          "fps": 15,
+          "width": 960,
+          "bytes": 2866616
+        }
+      }
+    },
+    "perspective": {
+      "originalFilename": "L9_EarthReveal_Web.mp4",
+      "sourceUrl": "https://svs.gsfc.nasa.gov/vis/a010000/a014800/a014858/L9_EarthReveal_Web.mp4",
+      "sourceResolution": [
+        1920,
+        1080
+      ],
+      "sourceDurationSeconds": 26.033333,
+      "selectedRangeSeconds": [
+        0,
+        10
+      ],
+      "variants": {
+        "desktop": {
+          "path": "/media/landing/desktop/perspective/",
+          "optimizedFilename": "%04d.webp",
+          "frameCount": 240,
+          "fps": 24,
+          "width": 1600,
+          "bytes": 4507938
+        },
+        "mobile": {
+          "path": "/media/landing/mobile/perspective/",
+          "optimizedFilename": "%04d.webp",
+          "frameCount": 150,
+          "fps": 15,
+          "width": 960,
+          "bytes": 1461130
+        }
+      }
+    },
+    "orbital-motion": {
+      "originalFilename": "L9_SolarPanelView_Web.mp4",
+      "sourceUrl": "https://svs.gsfc.nasa.gov/vis/a010000/a014800/a014858/L9_SolarPanelView_Web.mp4",
+      "sourceResolution": [
+        1920,
+        1080
+      ],
+      "sourceDurationSeconds": 16.0,
+      "selectedRangeSeconds": [
+        0,
+        3
+      ],
+      "variants": {
+        "desktop": {
+          "path": "/media/landing/desktop/orbital-motion/",
+          "optimizedFilename": "%04d.webp",
+          "frameCount": 72,
+          "fps": 24,
+          "width": 1600,
+          "bytes": 2099788
+        },
+        "mobile": {
+          "path": "/media/landing/mobile/orbital-motion/",
+          "optimizedFilename": "%04d.webp",
+          "frameCount": 45,
+          "fps": 15,
+          "width": 960,
+          "bytes": 694634
+        }
+      }
+    },
+    "destination": {
+      "originalFilename": "L9_Day-NightBoundary_Web.mp4",
+      "sourceUrl": "https://svs.gsfc.nasa.gov/vis/a010000/a014800/a014858/L9_Day-NightBoundary_Web.mp4",
+      "sourceResolution": [
+        1920,
+        1080
+      ],
+      "sourceDurationSeconds": 26.033333,
+      "selectedRangeSeconds": [
+        4,
+        17
+      ],
+      "variants": {
+        "desktop": {
+          "path": "/media/landing/desktop/destination/",
+          "optimizedFilename": "%04d.webp",
+          "frameCount": 312,
+          "fps": 24,
+          "width": 1600,
+          "bytes": 13063898
+        },
+        "mobile": {
+          "path": "/media/landing/mobile/destination/",
+          "optimizedFilename": "%04d.webp",
+          "frameCount": 195,
+          "fps": 15,
+          "width": 960,
+          "bytes": 4164010
+        }
+      }
+    }
+  },
+  "poster": {
+    "originalFilename": "Landsat9-PushIn.jpg",
+    "sourceUrl": "https://svs.gsfc.nasa.gov/vis/a010000/a014800/a014858/Landsat9-PushIn.jpg",
+    "sourceResolution": [
+      3840,
+      2160
+    ],
+    "optimizedFilename": "poster.webp",
+    "bytes": 47208
+  },
+  "caseStudy": {
+    "name": "Sindh, Pakistan — 2022 monsoon floods",
+    "source": "Copernicus Sentinel-2 Level-2A, European Union / ESA",
+    "beforeAcquisition": "S2B_42RUQ_20220627_0_L2A",
+    "afterAcquisition": "S2A_42RUQ_20220910_0_L2A",
+    "images": [
+      {
+        "originalFilename": "before.jpg",
+        "path": "/case-studies/sindh-2022/before.jpg",
+        "resolution": [
+          804,
+          672
+        ]
+      },
+      {
+        "originalFilename": "after.jpg",
+        "path": "/case-studies/sindh-2022/after.jpg",
+        "resolution": [
+          804,
+          672
+        ]
+      },
+      {
+        "originalFilename": "overlay.jpg",
+        "path": "/case-studies/sindh-2022/overlay.jpg",
+        "resolution": [
+          804,
+          672
+        ]
+      }
+    ]
+  }
+}
