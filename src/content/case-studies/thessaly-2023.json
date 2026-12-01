@@ -1,0 +1,104 @@
+{
+  "slug": "thessaly-2023",
+  "name": "Thessaly, Greece — Storm Daniel 2023",
+  "bbox": [
+    21.95,
+    39.33,
+    22.12,
+    39.45
+  ],
+  "grid": {
+    "width": 740,
+    "height": 674,
+    "epsg": 32634,
+    "pixelSize": 20,
+    "bboxUtm": [
+      581739.2849324176,
+      4353828.317022711,
+      596539.2849324176,
+      4367308.317022711
+    ]
+  },
+  "before": {
+    "id": "S2B_34SEJ_20230821_0_L2A",
+    "datetime": "2023-08-21T09:29:44.529000Z",
+    "cloud": 0.092548,
+    "epsg": 32634
+  },
+  "after": {
+    "id": "S2B_34SEJ_20230910_0_L2A",
+    "datetime": "2023-09-10T09:29:43.629000Z",
+    "cloud": 1.186974,
+    "epsg": 32634
+  },
+  "settings": {
+    "ndwiThreshold": 0,
+    "mndwiThreshold": 0,
+    "method": "combined",
+    "denoise": true,
+    "pixelSize": 20,
+    "maxGrid": 900
+  },
+  "stats": {
+    "totalAreaKm2": 195,
+    "validAreaKm2": 195,
+    "newWaterAreaKm2": 7.6568000000000005,
+    "persistentAreaKm2": 0,
+    "recededAreaKm2": 0,
+    "cloudAreaKm2": 0,
+    "unknownAreaKm2": 0,
+    "aoiAreaKm2": 195,
+    "validCoverage": 1,
+    "cloudCoverage": 0,
+    "newWaterFractionOfValid": 0.03926564102564103,
+    "newWaterFractionOfAoi": 0.03926564102564103,
+    "agreement": 0.9878871794871795,
+    "validPixels": 487500,
+    "totalPixels": 487500,
+    "newWaterPixels": 19142,
+    "persistentPixels": 0,
+    "unknownPixels": 0,
+    "cloudPixels": 0
+  },
+  "sensitivity": [
+    {
+      "offset": -0.2,
+      "ndwiThreshold": -0.2,
+      "mndwiThreshold": -0.2,
+      "newWaterAreaKm2": 14.063600000000001,
+      "deltaPct": 0.8367464214815589
+    },
+    {
+      "offset": -0.1,
+      "ndwiThreshold": -0.1,
+      "mndwiThreshold": -0.1,
+      "newWaterAreaKm2": 10.378,
+      "deltaPct": 0.35539651029150554
+    },
+    {
+      "offset": 0,
+      "ndwiThreshold": 0,
+      "mndwiThreshold": 0,
+      "newWaterAreaKm2": 7.6568000000000005,
+      "deltaPct": 0
+    },
+    {
+      "offset": 0.1,
+      "ndwiThreshold": 0.1,
+      "mndwiThreshold": 0.1,
+      "newWaterAreaKm2": 5.7064,
+      "deltaPct": -0.25472782363389407
+    },
+    {
+      "offset": 0.2,
+      "ndwiThreshold": 0.2,
+      "mndwiThreshold": 0.2,
+      "newWaterAreaKm2": 3.6896,
+      "deltaPct": -0.5181276773586877
+    }
+  ],
+  "reliability": {
+    "level": "good",
+    "note": "Both acquisitions were usable for 100.0% of the region."
+  }
+}

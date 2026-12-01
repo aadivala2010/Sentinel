@@ -1,0 +1,104 @@
+{
+  "slug": "sindh-2022",
+  "name": "Sindh, Pakistan — 2022 monsoon floods",
+  "bbox": [
+    67.78,
+    26.3,
+    67.94,
+    26.42
+  ],
+  "grid": {
+    "width": 804,
+    "height": 672,
+    "epsg": 32642,
+    "pixelSize": 20,
+    "bboxUtm": [
+      378211.3981470469,
+      2909341.350740073,
+      394291.3981470469,
+      2922781.350740073
+    ]
+  },
+  "before": {
+    "id": "S2B_42RUQ_20220627_0_L2A",
+    "datetime": "2022-06-27T06:11:58.111000Z",
+    "cloud": 0.570662,
+    "epsg": 32642
+  },
+  "after": {
+    "id": "S2A_42RUQ_20220910_0_L2A",
+    "datetime": "2022-09-10T06:12:03.904000Z",
+    "cloud": 0.023595,
+    "epsg": 32642
+  },
+  "settings": {
+    "ndwiThreshold": 0,
+    "mndwiThreshold": 0,
+    "method": "combined",
+    "denoise": true,
+    "pixelSize": 20,
+    "maxGrid": 900
+  },
+  "stats": {
+    "totalAreaKm2": 212.2244,
+    "validAreaKm2": 208.0928,
+    "newWaterAreaKm2": 111.07480000000001,
+    "persistentAreaKm2": 5.9828,
+    "recededAreaKm2": 0,
+    "cloudAreaKm2": 4.123600000000001,
+    "unknownAreaKm2": 4.131600000000001,
+    "aoiAreaKm2": 212.2244,
+    "validCoverage": 0.9805319275257699,
+    "cloudCoverage": 0.019430376525979107,
+    "newWaterFractionOfValid": 0.533775315628412,
+    "newWaterFractionOfAoi": 0.523383739098803,
+    "agreement": 0.9665120561595596,
+    "validPixels": 520232,
+    "totalPixels": 530561,
+    "newWaterPixels": 277687,
+    "persistentPixels": 14957,
+    "unknownPixels": 10329,
+    "cloudPixels": 10309
+  },
+  "sensitivity": [
+    {
+      "offset": -0.2,
+      "ndwiThreshold": -0.2,
+      "mndwiThreshold": -0.2,
+      "newWaterAreaKm2": 99.3264,
+      "deltaPct": -0.10577016569014756
+    },
+    {
+      "offset": -0.1,
+      "ndwiThreshold": -0.1,
+      "mndwiThreshold": -0.1,
+      "newWaterAreaKm2": 113.8848,
+      "deltaPct": 0.02529826747381033
+    },
+    {
+      "offset": 0,
+      "ndwiThreshold": 0,
+      "mndwiThreshold": 0,
+      "newWaterAreaKm2": 111.03840000000001,
+      "deltaPct": -0.0003277070946785448
+    },
+    {
+      "offset": 0.1,
+      "ndwiThreshold": 0.1,
+      "mndwiThreshold": 0.1,
+      "newWaterAreaKm2": 85.2548,
+      "deltaPct": -0.23245596660988815
+    },
+    {
+      "offset": 0.2,
+      "ndwiThreshold": 0.2,
+      "mndwiThreshold": 0.2,
+      "newWaterAreaKm2": 62.614000000000004,
+      "deltaPct": -0.4362897794999406
+    }
+  ],
+  "reliability": {
+    "level": "good",
+    "note": "Both acquisitions were usable for 98.1% of the region."
+  }
+}

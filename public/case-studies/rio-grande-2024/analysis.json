@@ -1,0 +1,104 @@
+{
+  "slug": "rio-grande-2024",
+  "name": "Rio Grande do Sul, Brazil — May 2024 floods",
+  "bbox": [
+    -51.3,
+    -30.08,
+    -51.19,
+    -29.99
+  ],
+  "grid": {
+    "width": 531,
+    "height": 500,
+    "epsg": 32722,
+    "pixelSize": 20,
+    "bboxUtm": [
+      471062.7271175935,
+      6672312.009065436,
+      481682.7271175935,
+      6682312.009065436
+    ]
+  },
+  "before": {
+    "id": "S2A_22JDM_20240418_0_L2A",
+    "datetime": "2024-04-18T13:30:54.407000Z",
+    "cloud": 0.006504,
+    "epsg": 32722
+  },
+  "after": {
+    "id": "S2A_22JDM_20240521_0_L2A",
+    "datetime": "2024-05-21T13:40:46.708000Z",
+    "cloud": 4.092973,
+    "epsg": 32722
+  },
+  "settings": {
+    "ndwiThreshold": 0,
+    "mndwiThreshold": 0,
+    "method": "combined",
+    "denoise": true,
+    "pixelSize": 20,
+    "maxGrid": 900
+  },
+  "stats": {
+    "totalAreaKm2": 105.798,
+    "validAreaKm2": 105.768,
+    "newWaterAreaKm2": 7.630400000000001,
+    "persistentAreaKm2": 44.174400000000006,
+    "recededAreaKm2": 0.0316,
+    "cloudAreaKm2": 0.030000000000000002,
+    "unknownAreaKm2": 0.030000000000000002,
+    "aoiAreaKm2": 105.798,
+    "validCoverage": 0.9997164407644757,
+    "cloudCoverage": 0.00028355923552430103,
+    "newWaterFractionOfValid": 0.07214280311625444,
+    "newWaterFractionOfAoi": 0.07212234635815422,
+    "agreement": 0.9775357385976855,
+    "validPixels": 264420,
+    "totalPixels": 264495,
+    "newWaterPixels": 19076,
+    "persistentPixels": 110436,
+    "unknownPixels": 75,
+    "cloudPixels": 75
+  },
+  "sensitivity": [
+    {
+      "offset": -0.2,
+      "ndwiThreshold": -0.2,
+      "mndwiThreshold": -0.2,
+      "newWaterAreaKm2": 9.9524,
+      "deltaPct": 0.3043090794715873
+    },
+    {
+      "offset": -0.1,
+      "ndwiThreshold": -0.1,
+      "mndwiThreshold": -0.1,
+      "newWaterAreaKm2": 8.5312,
+      "deltaPct": 0.11805409939190596
+    },
+    {
+      "offset": 0,
+      "ndwiThreshold": 0,
+      "mndwiThreshold": 0,
+      "newWaterAreaKm2": 7.6296,
+      "deltaPct": -0.00010484378276378696
+    },
+    {
+      "offset": 0.1,
+      "ndwiThreshold": 0.1,
+      "mndwiThreshold": 0.1,
+      "newWaterAreaKm2": 6.968800000000001,
+      "deltaPct": -0.0867058083455651
+    },
+    {
+      "offset": 0.2,
+      "ndwiThreshold": 0.2,
+      "mndwiThreshold": 0.2,
+      "newWaterAreaKm2": 7.840400000000001,
+      "deltaPct": 0.027521492975466546
+    }
+  ],
+  "reliability": {
+    "level": "good",
+    "note": "Both acquisitions were usable for 100.0% of the region."
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "slug": "romagna-2023",
+  "name": "Emilia-Romagna, Italy — May 2023 floods",
+  "bbox": [
+    11.84,
+    44.25,
+    11.99,
+    44.36
+  ],
+  "grid": {
+    "width": 620,
+    "height": 632,
+    "epsg": 32632,
+    "pixelSize": 20,
+    "bboxUtm": [
+      726315.4018039046,
+      4903563.2151976265,
+      738715.4018039046,
+      4916203.2151976265
+    ]
+  },
+  "before": {
+    "id": "S2B_32TQQ_20230505_0_L2A",
+    "datetime": "2023-05-05T10:08:30.741000Z",
+    "cloud": 2.199921,
+    "epsg": 32632
+  },
+  "after": {
+    "id": "S2B_32TQQ_20230525_0_L2A",
+    "datetime": "2023-05-25T10:08:32.946000Z",
+    "cloud": 6.459814,
+    "epsg": 32632
+  },
+  "settings": {
+    "ndwiThreshold": 0,
+    "mndwiThreshold": 0,
+    "method": "combined",
+    "denoise": true,
+    "pixelSize": 20,
+    "maxGrid": 900
+  },
+  "stats": {
+    "totalAreaKm2": 146.3776,
+    "validAreaKm2": 25.8904,
+    "newWaterAreaKm2": 0.0936,
+    "persistentAreaKm2": 0.0016,
+    "recededAreaKm2": 0.0008,
+    "cloudAreaKm2": 62.7888,
+    "unknownAreaKm2": 120.4872,
+    "aoiAreaKm2": 146.3776,
+    "validCoverage": 0.17687405723280064,
+    "cloudCoverage": 0.4289508777299259,
+    "newWaterFractionOfValid": 0.003615239625498254,
+    "newWaterFractionOfAoi": 0.000639442100430667,
+    "agreement": 0.9781077156011495,
+    "validPixels": 64726,
+    "totalPixels": 365944,
+    "newWaterPixels": 234,
+    "persistentPixels": 4,
+    "unknownPixels": 301218,
+    "cloudPixels": 156972
+  },
+  "sensitivity": [
+    {
+      "offset": -0.2,
+      "ndwiThreshold": -0.2,
+      "mndwiThreshold": -0.2,
+      "newWaterAreaKm2": 1.1912,
+      "deltaPct": 11.726495726495727
+    },
+    {
+      "offset": -0.1,
+      "ndwiThreshold": -0.1,
+      "mndwiThreshold": -0.1,
+      "newWaterAreaKm2": 0.3584,
+      "deltaPct": 2.829059829059829
+    },
+    {
+      "offset": 0,
+      "ndwiThreshold": 0,
+      "mndwiThreshold": 0,
+      "newWaterAreaKm2": 0.094,
+      "deltaPct": 0.004273504273504248
+    },
+    {
+      "offset": 0.1,
+      "ndwiThreshold": 0.1,
+      "mndwiThreshold": 0.1,
+      "newWaterAreaKm2": 0.0008,
+      "deltaPct": -0.9914529914529915
+    },
+    {
+      "offset": 0.2,
+      "ndwiThreshold": 0.2,
+      "mndwiThreshold": 0.2,
+      "newWaterAreaKm2": 0,
+      "deltaPct": -1
+    }
+  ],
+  "reliability": {
+    "level": "insufficient",
+    "note": "Only 17.7% of the region had valid observations in both scenes — below the 30% threshold for a usable comparison."
+  }
+}
