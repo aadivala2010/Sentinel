@@ -2,17 +2,20 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { createCinematicFrames, type LandingManifest, type MediaVariant } from "@/lib/cinematicFrames";
 import "./Landing.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const POSTER = "/media/landing/poster.webp";
+const FILM = {
+  desktop: "/media/landing/desktop.mp4",
+  mobile: "/media/landing/mobile.mp4",
+};
 const CHAPTERS = [
-  { end: 0.2, label: "ARRIVAL", image: "A NASA visualization of Landsat 9 above Earth." },
+  { end: 0.22, label: "ARRIVAL", image: "A NASA visualization of Landsat 9 above Earth." },
   { end: 0.38, label: "OBSERVATION", image: "A close view of the illustrative Landsat 9 spacecraft." },
-  { end: 0.58, label: "PERSPECTIVE", image: "The camera moves away from a satellite to reveal Earth." },
-  { end: 0.8, label: "FLOODPLAIN", image: "Actual Sentinel-2 before, after and analysis imagery of flooding in Sindh, Pakistan." },
+  { end: 0.59, label: "PERSPECTIVE", image: "The camera moves away from a satellite to reveal Earth." },
+  { end: 0.79, label: "FLOODPLAIN", image: "Actual Sentinel-2 before, after and analysis imagery of flooding in Sindh, Pakistan." },
   { end: 1, label: "DESTINATION", image: "The same illustrative spacecraft passes above Earth at the day-night boundary." },
 ];
 
@@ -31,11 +34,6 @@ function reveal(progress: number, from: number, inEnd: number, outStart: number,
 function openingReveal(progress: number) {
   const outgoing = clamp((progress - 0.1) / 0.06);
   return { opacity: 1 - outgoing, transform: `translate3d(0, ${-20 * outgoing}px, 0)` };
-}
-
-function dip(progress: number) {
-  const cuts = [0.2, 0.38, 0.53, 0.58, 0.655, 0.715, 0.8];
-  return Math.max(0, ...cuts.map((point) => 0.82 * (1 - Math.abs(progress - point) / 0.018)));
 }
 
 function preloadImage(url: string): Promise<void> {
@@ -85,10 +83,10 @@ function Credits({ dialogRef }: { dialogRef: React.RefObject<HTMLDialogElement |
 function StaticExperience({ dialogRef }: { dialogRef: React.RefObject<HTMLDialogElement | null> }) {
   const stills = [
     { image: POSTER, alt: "Illustrative Landsat 9 spacecraft above Earth", eyebrow: "01 — FLOOD OBSERVATION", title: "SENTINEL", text: "See floods from above. Compare satellite observations to understand where surface water has changed." },
-    { image: "/media/landing/mobile/exploration/0052.webp", alt: "A close view of Landsat 9 above Earth", eyebrow: "02 — THE SPACECRAFT", title: "Every observation matters.", text: "Cloud cover, timing and resolution shape what an image can reveal." },
-    { image: "/media/landing/mobile/perspective/0075.webp", alt: "Earth revealed beneath the illustrative satellite", eyebrow: "03 — THE ENVIRONMENT", title: "From orbit to floodplain.", text: "Sentinel compares two Copernicus Sentinel-2 observations of the same place." },
+    { image: "/media/landing/stills/exploration.webp", alt: "A close view of Landsat 9 above Earth", eyebrow: "02 — THE SPACECRAFT", title: "Every observation matters.", text: "Cloud cover, timing and resolution shape what an image can reveal." },
+    { image: "/media/landing/stills/perspective.webp", alt: "Earth revealed beneath the illustrative satellite", eyebrow: "03 — THE ENVIRONMENT", title: "From orbit to floodplain.", text: "Sentinel compares two Copernicus Sentinel-2 observations of the same place." },
     { image: "/case-studies/sindh-2022/overlay.jpg", alt: "Sentinel-2 flood analysis overlay for Sindh, Pakistan, in 2022", eyebrow: "04 — THE CHANGE", title: "When water changes the map.", text: "In a selected Sindh analysis window, 111.1 km² of newly detected surface water appeared between June and September 2022." },
-    { image: "/media/landing/mobile/destination/0150.webp", alt: "Landsat 9 passing over Earth at the day-night boundary", eyebrow: "05 — A NEW PERSPECTIVE", title: "See floods clearly.", text: "Explore surface-water change with Sentinel." },
+    { image: "/media/landing/stills/destination.webp", alt: "Landsat 9 passing over Earth at the day-night boundary", eyebrow: "05 — A NEW PERSPECTIVE", title: "See floods clearly.", text: "Explore surface-water change with Sentinel." },
   ];
   return (
     <main className="cinematic-static">
@@ -113,14 +111,15 @@ function StaticExperience({ dialogRef }: { dialogRef: React.RefObject<HTMLDialog
 
 export default function Landing() {
   const reduced = useReducedMotion();
+  const [filmSource] = useState(() => window.matchMedia("(max-width: 767px)").matches ? FILM.mobile : FILM.desktop);
   const [mediaFailed, setMediaFailed] = useState(false);
   const [ready, setReady] = useState(false);
   const [showLoader, setShowLoader] = useState(true);
   const [loaded, setLoaded] = useState(0);
-  const [manifest, setManifest] = useState<LandingManifest | null>(null);
+  const [filmReady, setFilmReady] = useState(false);
   const [progress, setProgress] = useState(0);
   const stageRef = useRef<HTMLElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const filmRef = useRef<HTMLVideoElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -128,27 +127,39 @@ export default function Landing() {
     let cancelled = false;
     let settled = 0;
     const complete = () => { settled += 1; if (!cancelled) setLoaded(settled); };
-    const firstFrame = window.matchMedia("(max-width: 767px)").matches
-      ? "/media/landing/mobile/arrival/0000.webp" : "/media/landing/desktop/arrival/0000.webp";
+    const video = filmRef.current;
+    if (!video) return;
+    let videoLoaded = false;
+    let stopWaiting = () => undefined;
+    const videoTask = new Promise<void>((resolve, reject) => {
+      const loaded = () => { videoLoaded = true; resolve(); };
+      const failed = () => reject(new Error("Cinematic film unavailable"));
+      stopWaiting = () => {
+        video.removeEventListener("loadeddata", loaded);
+        video.removeEventListener("error", failed);
+      };
+      video.addEventListener("loadeddata", loaded, { once: true });
+      video.addEventListener("error", failed, { once: true });
+      if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) loaded();
+      else video.load();
+    });
     const tasks = [
       preloadImage(POSTER),
-      preloadImage(firstFrame),
+      videoTask,
       document.fonts.load('500 16px "Space Grotesk Variable"').then(() => undefined),
       document.fonts.load('400 16px "Inter Variable"').then(() => undefined),
       document.fonts.load('400 12px "IBM Plex Mono"').then(() => undefined),
-      fetch("/media/landing/manifest.json").then((response) => {
-        if (!response.ok) throw new Error("Landing media manifest unavailable");
-        return response.json() as Promise<LandingManifest>;
-      }).then((data) => { if (!cancelled) setManifest(data); }),
     ];
+    videoTask.then(() => { if (!cancelled) setFilmReady(true); }).catch(() => { if (!cancelled) setMediaFailed(true); });
     tasks.forEach((task) => { task.then(complete).catch(() => undefined); });
     Promise.allSettled(tasks).then((results) => {
       if (cancelled) return;
-      if (results[5].status === "rejected" || (results[0].status === "rejected" && results[1].status === "rejected")) setMediaFailed(true);
+      if (results[1].status === "rejected") setMediaFailed(true);
       setReady(true);
     });
-    const timeout = window.setTimeout(() => { if (!cancelled) setReady(true); }, 4000);
-    return () => { cancelled = true; window.clearTimeout(timeout); };
+    const revealTimeout = window.setTimeout(() => { if (!cancelled) setReady(true); }, 4000);
+    const failureTimeout = window.setTimeout(() => { if (!cancelled && !videoLoaded) setMediaFailed(true); }, 8000);
+    return () => { cancelled = true; stopWaiting(); window.clearTimeout(revealTimeout); window.clearTimeout(failureTimeout); };
   }, [reduced]);
 
   useEffect(() => {
@@ -158,32 +169,48 @@ export default function Landing() {
   }, [ready]);
 
   useEffect(() => {
-    if (reduced || mediaFailed || !manifest || !stageRef.current || !canvasRef.current) return;
+    if (reduced || mediaFailed || !filmReady || !stageRef.current || !filmRef.current) return;
     const stage = stageRef.current;
-    const canvas = canvasRef.current;
-    const variant: MediaVariant = window.matchMedia("(max-width: 767px)").matches ? "mobile" : "desktop";
-    const renderer = createCinematicFrames(canvas, manifest, variant);
-    if (!renderer) { setMediaFailed(true); return; }
-    renderer.resize();
-    renderer.render(0);
-    const observer = new ResizeObserver(() => renderer.resize());
-    observer.observe(canvas);
+    const video = filmRef.current;
+    video.pause();
+    let wantedTime = 0;
+    let seekFrame = 0;
+    const seek = () => {
+      seekFrame = 0;
+      if (video.seeking || video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return;
+      if (Math.abs(video.currentTime - wantedTime) > 1 / 30) video.currentTime = wantedTime;
+    };
+    const scheduleSeek = () => { if (!seekFrame) seekFrame = requestAnimationFrame(seek); };
+    video.addEventListener("seeked", scheduleSeek);
+    const handleError = () => setMediaFailed(true);
+    video.addEventListener("error", handleError);
     const playhead = { progress: 0 };
     const tween = gsap.to(playhead, {
       progress: 1,
       ease: "none",
-      onUpdate: () => { renderer.render(playhead.progress); setProgress(playhead.progress); },
+      onUpdate: () => {
+        wantedTime = Math.min(video.duration - 1 / 30, playhead.progress * video.duration);
+        scheduleSeek();
+        setProgress(playhead.progress);
+      },
       scrollTrigger: {
         trigger: stage,
         pin: true,
         start: "top top",
         end: () => `+=${Math.round(window.innerHeight * (window.innerWidth < 768 ? 4.2 : 6))}`,
-        scrub: variant === "mobile" ? 0.2 : 0.35,
+        scrub: window.innerWidth < 768 ? 0.4 : 0.7,
         invalidateOnRefresh: true,
       },
     });
-    return () => { observer.disconnect(); tween.scrollTrigger?.kill(); tween.kill(); renderer.dispose(); };
-  }, [manifest, reduced, mediaFailed]);
+    return () => {
+      cancelAnimationFrame(seekFrame);
+      video.removeEventListener("seeked", scheduleSeek);
+      video.removeEventListener("error", handleError);
+      video.pause();
+      tween.scrollTrigger?.kill();
+      tween.kill();
+    };
+  }, [filmReady, reduced, mediaFailed]);
 
   if (reduced || mediaFailed) return <StaticExperience dialogRef={dialogRef} />;
 
@@ -191,15 +218,14 @@ export default function Landing() {
   const chapter = CHAPTERS[chapterIndex < 0 ? 4 : chapterIndex];
   const percent = Math.round(progress * 100);
   const finalActive = progress >= 0.95;
-  const floodFrame = progress < 0.655 ? "BEFORE · 27 JUN 2022" : progress < 0.715 ? "AFTER · 10 SEP 2022" : "SURFACE WATER CHANGE";
+  const floodFrame = progress < 0.657 ? "BEFORE · 27 JUN 2022" : progress < 0.724 ? "AFTER · 10 SEP 2022" : "SURFACE WATER CHANGE";
 
   return (
     <main className="cinematic-landing">
       <section className="cinematic-stage" ref={stageRef} aria-label="Sentinel flood observation introduction">
         <img className="cinematic-poster" src={POSTER} alt="" aria-hidden="true" />
-        <canvas ref={canvasRef} role="img" aria-label={chapter.image} />
+        <video ref={filmRef} className={`cinematic-film${filmReady ? " is-ready" : ""}`} src={filmSource} poster={POSTER} preload="auto" muted playsInline role="img" aria-label={chapter.image} />
         <div className="cinematic-shade" aria-hidden="true" />
-        <div className="cinematic-dip" style={{ opacity: dip(progress) }} aria-hidden="true" />
 
         <header className="cinematic-header">
           <span className="cinematic-header-left">FLOOD OBSERVATION</span>
@@ -245,7 +271,7 @@ export default function Landing() {
           </div>
           <small className="cinematic-historical">Sindh, Pakistan · June–September 2022 · selected 212 km² window</small>
         </div>
-        <span className="cinematic-image-label" style={{ opacity: progress >= 0.58 && progress < 0.8 ? 1 : 0 }} aria-hidden={progress < 0.58 || progress >= 0.8}>COPERNICUS SENTINEL-2 · {floodFrame}</span>
+        <span className="cinematic-image-label" style={{ opacity: progress >= 0.59 && progress < 0.79 ? 1 : 0 }} aria-hidden={progress < 0.59 || progress >= 0.79}>COPERNICUS SENTINEL-2 · {floodFrame}</span>
 
         <div className="cinematic-copy cinematic-copy-finale" style={{ ...reveal(progress, 0.88, 0.92, 1.01, 1.02), pointerEvents: finalActive ? "auto" : "none" }} aria-hidden={progress < 0.88}>
           <span className="cinematic-eyebrow">05 — A NEW PERSPECTIVE</span>
@@ -261,7 +287,7 @@ export default function Landing() {
         {showLoader && <div className={`cinematic-loading${ready ? " is-ready" : ""}`} role="status" aria-label="Initializing experience">
           <Link to="/app" className="cinematic-loading-skip">SKIP INTRO ↗</Link>
           <span className="cinematic-brand">SENTINEL</span>
-          <div className="cinematic-loading-track"><span style={{ width: `${(loaded / 6) * 100}%` }} /></div>
+          <div className="cinematic-loading-track"><span style={{ width: `${(loaded / 5) * 100}%` }} /></div>
           <span className="cinematic-eyebrow">INITIALIZING EXPERIENCE</span>
         </div>}
       </section>

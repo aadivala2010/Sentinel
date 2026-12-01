@@ -27,11 +27,11 @@ npm run build
 npm run preview
 ```
 
-The landing uses optimized WebP frame sequences in `public/media/landing/`. Its
+The landing uses one locally edited H.264 film in desktop and mobile sizes in `public/media/landing/`. Its
 `manifest.json` records the original NASA filenames, source links, durations,
-selected ranges, resolutions and output counts. The downloaded NASA web masters
+selected ranges, resolutions and output frame counts. The downloaded NASA web source clips
 are kept locally in `media/source/` outside the deployment bundle. To regenerate
-the frames, download the source files named in the manifest into that folder,
+the films, download the source files named in the manifest into that folder,
 then run `python scripts/prepare-landing-media.py` with FFmpeg installed.
 Self-hosted font license notices are in `public/media/landing/font-licenses/`.
 
@@ -109,11 +109,11 @@ src/
   workers/              analysis Web Worker
 scripts/
   generate-case-studies.ts
-  prepare-landing-media.py  regenerate optimized scroll frames from local NASA source clips
+  prepare-landing-media.py  regenerate the edited films and stills from local source clips
 e2e/
   sentinel.spec.ts
 public/
-  media/landing/         optimized NASA WebP frames, poster and asset manifest
+  media/landing/         optimized desktop/mobile films, stills, poster and asset manifest
   textures/             legacy local NASA Blue Marble texture
   case-studies/         cached previews and records
 ```
@@ -166,4 +166,4 @@ Read `/methodology` for the full method and `/research` for what the project doe
 
 ## Credits
 
-Satellite imagery: Copernicus Sentinel-2, European Union / ESA. Catalog and hosting: Element 84 Earth Search on AWS Open Data. Basemaps: OpenFreeMap, OpenTopoMap, NASA GIBS and OpenStreetMap contributors. Place search and infrastructure: OpenStreetMap via Nominatim and Overpass. Landing footage: NASA's Goddard Space Flight Center, visualizer Ross K. Walter (SSAI), via [NASA SVS](https://svs.gsfc.nasa.gov/14858/). Scroll animation: GSAP ScrollTrigger and the official image-sequence helper adaptation. NASA, USGS, ESA and Copernicus do not endorse Sentinel.
+Satellite imagery: Copernicus Sentinel-2, European Union / ESA. Catalog and hosting: Element 84 Earth Search on AWS Open Data. Basemaps: OpenFreeMap, OpenTopoMap, NASA GIBS and OpenStreetMap contributors. Place search and infrastructure: OpenStreetMap via Nominatim and Overpass. Landing footage: NASA's Goddard Space Flight Center, visualizer Ross K. Walter (SSAI), via [NASA SVS](https://svs.gsfc.nasa.gov/14858/). Scroll animation: GSAP ScrollTrigger with paused video scrubbing. NASA, USGS, ESA and Copernicus do not endorse Sentinel.

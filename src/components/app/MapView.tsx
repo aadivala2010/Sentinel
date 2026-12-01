@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
 import type { ImageSource, MapMouseEvent } from "maplibre-gl";
+import mapWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import type { FeatureCollection, Geometry } from "geojson";
 import { Crosshair, Eraser, Hexagon, Loader2, Maximize2, Scan, Square } from "lucide-react";
 import { maskBounds } from "@/lib/geo";
@@ -10,6 +11,9 @@ import { cn } from "@/lib/utils";
 import type { AnalysisResult, Bbox, StacItem } from "@/lib/types";
 import type { PolygonGeometry } from "@/lib/geo";
 import type { ExposureResult } from "@/lib/infrastructure";
+
+// MapLibre v6 needs an explicit bundled worker URL when used through Vite.
+maplibregl.setWorkerUrl(mapWorkerUrl);
 
 export type Basemap = "dark" | "street" | "terrain" | "satellite";
 export type DrawMode = "none" | "rect" | "polygon";
@@ -156,6 +160,7 @@ export function MapView({
   const root = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const [ready, setReady] = useState(false);
+  const [loadError, setLoadError] = useState(false);
   const [epoch, setEpoch] = useState(0);
   const [coords, setCoords] = useState<{ lon: number; lat: number } | null>(null);
   const [polyCount, setPolyCount] = useState(0);
@@ -200,6 +205,7 @@ export function MapView({
 
     map.on("load", () => {
       setReady(true);
+      setLoadError(false);
       onMapReady(map);
     });
     map.on("style.load", () => {
@@ -208,6 +214,7 @@ export function MapView({
     });
     map.on("error", event => {
       const message = String((event as unknown as { error?: { message?: string } }).error?.message ?? "");
+      if (/worker failed to load/i.test(message)) setLoadError(true);
       if (/style|sprite|glyphs/i.test(message)) setStyleFailed(true);
     });
     map.on("mousemove", event => setCoords({ lon: event.lngLat.lng, lat: event.lngLat.lat }));
@@ -634,9 +641,16 @@ export function MapView({
 
       {!ready && (
         <div className="absolute inset-0 z-30 flex items-center justify-center bg-[#070a0e]">
-          <span className="mono flex items-center gap-2 text-[9px] tracking-[0.18em] text-[var(--muted)] uppercase">
-            <Loader2 className="h-3 w-3 animate-spin" /> Loading map
-          </span>
+          {loadError ? (
+            <div className="flex flex-col items-center gap-3 text-center">
+              <p className="mono text-[10px] tracking-[0.08em] text-[var(--muted)]">The map could not start.</p>
+              <button type="button" className="mono border border-[var(--line-strong)] px-4 py-2 text-[10px] tracking-[0.08em] text-[var(--text)]" onClick={() => window.location.reload()}>Reload page</button>
+            </div>
+          ) : (
+            <span className="mono flex items-center gap-2 text-[9px] tracking-[0.18em] text-[var(--muted)] uppercase">
+              <Loader2 className="h-3 w-3 animate-spin" /> Loading map
+            </span>
+          )}
         </div>
       )}
       <MapLegend />

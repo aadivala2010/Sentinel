@@ -5,8 +5,7 @@ export default defineConfig({
   fullyParallel: false,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
-  // The suite renders two WebGL contexts (EarthBlaze and MapLibre). Running
-  // tests in parallel on software GL makes the canvases flaky, so serialise.
+  // MapLibre relies on WebGL; serialise tests on software GL for stability.
   workers: 1,
   reporter: [["list"]],
   timeout: 300_000,

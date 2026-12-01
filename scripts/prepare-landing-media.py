@@ -1,7 +1,8 @@
-"""Build local WebP scroll frames from NASA SVS web masters.
+"""Build the scroll-scrubbed film from the original NASA SVS web clips.
 
-Keep the downloaded source movies in media/source, outside Vite's public folder.
-Run this script from the repository root after downloading the named SVS files.
+Downloaded sources stay in media/source/, outside the production bundle. The
+aligned Sindh stills are the existing project's Sentinel-2 case-study imagery.
+Requires FFmpeg with libx264 and libwebp.
 """
 
 import json
@@ -12,98 +13,148 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "media" / "source"
 OUTPUT = ROOT / "public" / "media" / "landing"
+CASE = ROOT / "public" / "case-studies" / "sindh-2022"
 SVS = "https://svs.gsfc.nasa.gov/vis/a010000/a014800/a014858/"
-CLIPS = (
+TRANSITION_SECONDS = 0.5
+
+# Durations place the visual beats near 20, 38, 58, 80 and 100 percent.
+SHOTS = [
     ("arrival", "L9_SlowPush_Web.mp4", 4, 12),
-    ("exploration", "L9_CloseRotation_Web.mp4", 0, 7),
-    ("perspective", "L9_EarthReveal_Web.mp4", 0, 10),
+    ("exploration", "L9_CloseRotation_Web.mp4", 0, 9),
+    ("perspective", "L9_EarthReveal_Web.mp4", 0, 9),
     ("orbital-motion", "L9_SolarPanelView_Web.mp4", 0, 3),
-    ("destination", "L9_Day-NightBoundary_Web.mp4", 4, 13),
-)
-VARIANTS = (("desktop", 1600, 24, 58), ("mobile", 960, 15, 54))
+    ("before", "before.jpg", 0, 4),
+    ("after", "after.jpg", 0, 4),
+    ("analysis", "overlay.jpg", 0, 4),
+    ("destination", "L9_Day-NightBoundary_Web.mp4", 4, 11),
+]
+VARIANTS = [("desktop", 1600, 900, 24, 23, 3), ("mobile", 960, 540, 15, 23, 2)]
 
 
 def probe(path: Path) -> dict:
-    return json.loads(
-        subprocess.check_output(
-            ["ffprobe", "-v", "error", "-show_entries", "format=duration,size:stream=width,height,r_frame_rate", "-of", "json", str(path)],
-            text=True,
-        )
-    )
+    return json.loads(subprocess.check_output([
+        "ffprobe", "-v", "error", "-show_entries",
+        "format=duration,size:stream=width,height,r_frame_rate,nb_frames",
+        "-of", "json", str(path),
+    ], text=True))
 
 
 def run(command: list[str]) -> None:
     subprocess.run(command, check=True)
 
 
+def encode(name: str, width: int, height: int, fps: int, crf: int, keyframe: int) -> dict:
+    inputs = []
+    filters = []
+    clip_metadata = []
+    for index, (key, filename, start, duration) in enumerate(SHOTS):
+        still = filename.endswith(".jpg")
+        path = CASE / filename if still else SOURCE / filename
+        if not path.is_file():
+            raise FileNotFoundError(path)
+        if still:
+            inputs += ["-loop", "1", "-framerate", str(fps), "-t", str(duration), "-i", str(path)]
+            fit = f"scale=-2:{height}:flags=lanczos,pad={width}:{height}:ow-iw:0:black"
+        else:
+            inputs += ["-ss", str(start), "-t", str(duration), "-i", str(path)]
+            fit = f"scale={width}:{height}:flags=lanczos"
+        filters.append(f"[{index}:v]fps={fps},{fit},setsar=1,format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS[v{index}]")
+        if not still:
+            original = probe(path)
+            video = next(stream for stream in original["streams"] if "width" in stream)
+            clip_metadata.append({
+                "beat": key,
+                "originalFilename": filename,
+                "sourceUrl": SVS + filename,
+                "sourceResolution": [video["width"], video["height"]],
+                "sourceDurationSeconds": float(original["format"]["duration"]),
+                "selectedRangeSeconds": [start, start + duration],
+            })
+
+    elapsed = SHOTS[0][3]
+    previous = "v0"
+    for index in range(1, len(SHOTS)):
+        transition = "fade" if SHOTS[index - 1][0] in ("before", "after") else "fadeblack"
+        offset = elapsed - TRANSITION_SECONDS
+        label = f"mix{index}"
+        filters.append(f"[{previous}][v{index}]xfade=transition={transition}:duration={TRANSITION_SECONDS}:offset={offset:.3f}[{label}]")
+        previous = label
+        elapsed += SHOTS[index][3] - TRANSITION_SECONDS
+
+    target = OUTPUT / f"{name}.mp4"
+    run([
+        "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *inputs,
+        "-filter_complex", ";".join(filters), "-map", f"[{previous}]",
+        "-an", "-c:v", "libx264", "-preset", "medium", "-crf", str(crf),
+        "-pix_fmt", "yuv420p", "-g", str(keyframe), "-keyint_min", str(keyframe),
+        "-sc_threshold", "0", "-movflags", "+faststart", str(target),
+    ])
+    info = probe(target)
+    video = next(stream for stream in info["streams"] if "width" in stream)
+    print(f"{name}: {info['format']['duration']}s, {target.stat().st_size / 1_000_000:.1f} MB", flush=True)
+    return {
+        "path": f"/media/landing/{name}.mp4",
+        "optimizedFilename": target.name,
+        "resolution": [video["width"], video["height"]],
+        "fps": fps,
+        "durationSeconds": float(info["format"]["duration"]),
+        "frameCount": int(video["nb_frames"]),
+        "bytes": target.stat().st_size,
+        "sourceClips": clip_metadata,
+    }
+
+
 def main() -> None:
     OUTPUT.mkdir(parents=True, exist_ok=True)
-    manifest = {
-        "credit": "NASA's Goddard Space Flight Center; visualization by Ross K. Walter (SSAI)",
-        "sourcePage": "https://svs.gsfc.nasa.gov/14858/",
-        "usage": "Illustrative Landsat 9 animation. Sentinel's analysis uses Copernicus Sentinel-2 imagery. NASA and USGS do not endorse Sentinel.",
-        "clips": {},
-    }
-    for key, filename, start, length in CLIPS:
-        source = SOURCE / filename
-        if not source.is_file():
-            raise FileNotFoundError(source)
-        metadata = probe(source)
-        video = next(stream for stream in metadata["streams"] if "width" in stream)
-        record = {
-            "originalFilename": filename,
-            "sourceUrl": SVS + filename,
-            "sourceResolution": [video["width"], video["height"]],
-            "sourceDurationSeconds": float(metadata["format"]["duration"]),
-            "selectedRangeSeconds": [start, start + length],
-            "variants": {},
-        }
-        for variant, width, fps, quality in VARIANTS:
-            folder = OUTPUT / variant / key
-            folder.mkdir(parents=True, exist_ok=True)
-            run([
-                "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
-                "-ss", str(start), "-t", str(length), "-i", str(source),
-                "-vf", f"fps={fps},scale={width}:-2:flags=lanczos",
-                "-an", "-c:v", "libwebp", "-quality", str(quality),
-                "-compression_level", "3", "-start_number", "0",
-                str(folder / "%04d.webp"),
-            ])
-            frames = sorted(folder.glob("*.webp"))
-            record["variants"][variant] = {
-                "path": f"/media/landing/{variant}/{key}/",
-                "optimizedFilename": "%04d.webp",
-                "frameCount": len(frames),
-                "fps": fps,
-                "width": width,
-                "bytes": sum(frame.stat().st_size for frame in frames),
-            }
-            print(f"{key} {variant}: {len(frames)} frames", flush=True)
-        manifest["clips"][key] = record
+    variants = {}
+    for args in VARIANTS:
+        name = args[0]
+        variants[name] = encode(*args)
+
+    stills = OUTPUT / "stills"
+    stills.mkdir(exist_ok=True)
+    still_metadata = []
+    for name, second in (("exploration", 15), ("perspective", 25), ("destination", 47)):
+        run([
+            "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+            "-ss", str(second), "-i", str(OUTPUT / "mobile.mp4"),
+            "-frames:v", "1", "-c:v", "libwebp", "-quality", "70", str(stills / f"{name}.webp"),
+        ])
+        still_metadata.append({"filename": f"{name}.webp", "sourceVariant": "mobile", "timeSeconds": second})
 
     poster = SOURCE / "Landsat9-PushIn.jpg"
     if not poster.is_file():
         raise FileNotFoundError(poster)
     run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(poster), "-vf", "scale=1600:-2:flags=lanczos", "-frames:v", "1", "-c:v", "libwebp", "-quality", "72", str(OUTPUT / "poster.webp")])
-    manifest["poster"] = {
-        "originalFilename": poster.name,
-        "sourceUrl": SVS + poster.name,
-        "sourceResolution": [3840, 2160],
-        "optimizedFilename": "poster.webp",
-        "bytes": (OUTPUT / "poster.webp").stat().st_size,
+    manifest = {
+        "credit": "NASA's Goddard Space Flight Center; visualization by Ross K. Walter (SSAI)",
+        "sourcePage": "https://svs.gsfc.nasa.gov/14858/",
+        "usage": "Illustrative Landsat 9 animation. Sentinel analyzes Copernicus Sentinel-2 imagery. NASA and USGS do not endorse Sentinel.",
+        "film": {
+            "transitionSeconds": TRANSITION_SECONDS,
+            "shotOrder": [shot[0] for shot in SHOTS],
+            "variants": variants,
+            "stills": still_metadata,
+        },
+        "poster": {
+            "originalFilename": poster.name,
+            "sourceUrl": SVS + poster.name,
+            "sourceResolution": [3840, 2160],
+            "optimizedFilename": "poster.webp",
+            "bytes": (OUTPUT / "poster.webp").stat().st_size,
+        },
+        "caseStudy": {
+            "name": "Sindh, Pakistan — 2022 monsoon floods",
+            "source": "Copernicus Sentinel-2 Level-2A, European Union / ESA",
+            "beforeAcquisition": "S2B_42RUQ_20220627_0_L2A",
+            "afterAcquisition": "S2A_42RUQ_20220910_0_L2A",
+            "images": [
+                {"originalFilename": name + ".jpg", "path": "/case-studies/sindh-2022/" + name + ".jpg", "resolution": [804, 672]}
+                for name in ("before", "after", "overlay")
+            ],
+        },
     }
-    manifest["caseStudy"] = {
-        "name": "Sindh, Pakistan — 2022 monsoon floods",
-        "source": "Copernicus Sentinel-2 Level-2A, European Union / ESA",
-        "beforeAcquisition": "S2B_42RUQ_20220627_0_L2A",
-        "afterAcquisition": "S2A_42RUQ_20220910_0_L2A",
-        "images": [
-            {"originalFilename": "before.jpg", "path": "/case-studies/sindh-2022/before.jpg", "resolution": [804, 672]},
-            {"originalFilename": "after.jpg", "path": "/case-studies/sindh-2022/after.jpg", "resolution": [804, 672]},
-            {"originalFilename": "overlay.jpg", "path": "/case-studies/sindh-2022/overlay.jpg", "resolution": [804, 672]},
-        ],
-    }
-    (OUTPUT / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    (OUTPUT / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

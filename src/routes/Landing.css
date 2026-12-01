@@ -19,9 +19,8 @@
 }
 
 .cinematic-poster,
-.cinematic-stage canvas,
-.cinematic-shade,
-.cinematic-dip {
+.cinematic-film,
+.cinematic-shade {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -29,7 +28,8 @@
 }
 
 .cinematic-poster { object-fit: cover; }
-.cinematic-stage canvas { display: block; }
+.cinematic-film { display: block; object-fit: cover; opacity: 0; }
+.cinematic-film.is-ready { opacity: 1; transition: opacity .45s ease; }
 .cinematic-shade {
   z-index: 1;
   pointer-events: none;
@@ -38,7 +38,6 @@
     linear-gradient(0deg, rgba(2, 3, 4, .74) 0%, rgba(2, 3, 4, .16) 31%, transparent 60%),
     linear-gradient(180deg, rgba(2, 3, 4, .52) 0%, transparent 20%);
 }
-.cinematic-dip { z-index: 2; pointer-events: none; background: #020304; }
 
 .cinematic-header {
   position: absolute;
@@ -237,6 +236,7 @@
 @media (max-width: 767px) {
   .cinematic-stage { min-height: 0; }
   .cinematic-poster { object-fit: contain; }
+  .cinematic-film { object-fit: contain; }
   .cinematic-shade { background: linear-gradient(0deg, rgba(2, 3, 4, .94) 0%, rgba(2, 3, 4, .54) 33%, transparent 69%), linear-gradient(180deg, rgba(2, 3, 4, .62), transparent 23%); }
   .cinematic-header { min-height: 64px; grid-template-columns: 1fr auto; padding: calc(20px + env(safe-area-inset-top)) 20px 16px; }
   .cinematic-header-left { display: none; }

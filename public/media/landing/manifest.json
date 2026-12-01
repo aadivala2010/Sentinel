@@ -1,163 +1,206 @@
 {
   "credit": "NASA's Goddard Space Flight Center; visualization by Ross K. Walter (SSAI)",
   "sourcePage": "https://svs.gsfc.nasa.gov/14858/",
-  "usage": "Illustrative Landsat 9 animation. Sentinel's analysis uses Copernicus Sentinel-2 imagery. NASA and USGS do not endorse Sentinel.",
-  "clips": {
-    "arrival": {
-      "originalFilename": "L9_SlowPush_Web.mp4",
-      "sourceUrl": "https://svs.gsfc.nasa.gov/vis/a010000/a014800/a014858/L9_SlowPush_Web.mp4",
-      "sourceResolution": [
-        1920,
-        1080
-      ],
-      "sourceDurationSeconds": 16.0,
-      "selectedRangeSeconds": [
-        4,
-        16
-      ],
-      "variants": {
-        "desktop": {
-          "path": "/media/landing/desktop/arrival/",
-          "optimizedFilename": "%04d.webp",
-          "frameCount": 288,
-          "fps": 24,
-          "width": 1600,
-          "bytes": 13432526
-        },
-        "mobile": {
-          "path": "/media/landing/mobile/arrival/",
-          "optimizedFilename": "%04d.webp",
-          "frameCount": 180,
-          "fps": 15,
-          "width": 960,
-          "bytes": 4013820
-        }
+  "usage": "Illustrative Landsat 9 animation. Sentinel analyzes Copernicus Sentinel-2 imagery. NASA and USGS do not endorse Sentinel.",
+  "film": {
+    "transitionSeconds": 0.5,
+    "shotOrder": [
+      "arrival",
+      "exploration",
+      "perspective",
+      "orbital-motion",
+      "before",
+      "after",
+      "analysis",
+      "destination"
+    ],
+    "variants": {
+      "desktop": {
+        "path": "/media/landing/desktop.mp4",
+        "optimizedFilename": "desktop.mp4",
+        "resolution": [
+          1600,
+          900
+        ],
+        "fps": 24,
+        "durationSeconds": 52.5,
+        "frameCount": 1260,
+        "bytes": 33473341,
+        "sourceClips": [
+          {
+            "beat": "arrival",
+            "originalFilename": "L9_SlowPush_Web.mp4",
+            "sourceUrl": "https://svs.gsfc.nasa.gov/vis/a010000/a014800/a014858/L9_SlowPush_Web.mp4",
+            "sourceResolution": [
+              1920,
+              1080
+            ],
+            "sourceDurationSeconds": 16.0,
+            "selectedRangeSeconds": [
+              4,
+              16
+            ]
+          },
+          {
+            "beat": "exploration",
+            "originalFilename": "L9_CloseRotation_Web.mp4",
+            "sourceUrl": "https://svs.gsfc.nasa.gov/vis/a010000/a014800/a014858/L9_CloseRotation_Web.mp4",
+            "sourceResolution": [
+              1920,
+              1080
+            ],
+            "sourceDurationSeconds": 16.0,
+            "selectedRangeSeconds": [
+              0,
+              9
+            ]
+          },
+          {
+            "beat": "perspective",
+            "originalFilename": "L9_EarthReveal_Web.mp4",
+            "sourceUrl": "https://svs.gsfc.nasa.gov/vis/a010000/a014800/a014858/L9_EarthReveal_Web.mp4",
+            "sourceResolution": [
+              1920,
+              1080
+            ],
+            "sourceDurationSeconds": 26.033333,
+            "selectedRangeSeconds": [
+              0,
+              9
+            ]
+          },
+          {
+            "beat": "orbital-motion",
+            "originalFilename": "L9_SolarPanelView_Web.mp4",
+            "sourceUrl": "https://svs.gsfc.nasa.gov/vis/a010000/a014800/a014858/L9_SolarPanelView_Web.mp4",
+            "sourceResolution": [
+              1920,
+              1080
+            ],
+            "sourceDurationSeconds": 16.0,
+            "selectedRangeSeconds": [
+              0,
+              3
+            ]
+          },
+          {
+            "beat": "destination",
+            "originalFilename": "L9_Day-NightBoundary_Web.mp4",
+            "sourceUrl": "https://svs.gsfc.nasa.gov/vis/a010000/a014800/a014858/L9_Day-NightBoundary_Web.mp4",
+            "sourceResolution": [
+              1920,
+              1080
+            ],
+            "sourceDurationSeconds": 26.033333,
+            "selectedRangeSeconds": [
+              4,
+              15
+            ]
+          }
+        ]
+      },
+      "mobile": {
+        "path": "/media/landing/mobile.mp4",
+        "optimizedFilename": "mobile.mp4",
+        "resolution": [
+          960,
+          540
+        ],
+        "fps": 15,
+        "durationSeconds": 52.533333,
+        "frameCount": 788,
+        "bytes": 16919253,
+        "sourceClips": [
+          {
+            "beat": "arrival",
+            "originalFilename": "L9_SlowPush_Web.mp4",
+            "sourceUrl": "https://svs.gsfc.nasa.gov/vis/a010000/a014800/a014858/L9_SlowPush_Web.mp4",
+            "sourceResolution": [
+              1920,
+              1080
+            ],
+            "sourceDurationSeconds": 16.0,
+            "selectedRangeSeconds": [
+              4,
+              16
+            ]
+          },
+          {
+            "beat": "exploration",
+            "originalFilename": "L9_CloseRotation_Web.mp4",
+            "sourceUrl": "https://svs.gsfc.nasa.gov/vis/a010000/a014800/a014858/L9_CloseRotation_Web.mp4",
+            "sourceResolution": [
+              1920,
+              1080
+            ],
+            "sourceDurationSeconds": 16.0,
+            "selectedRangeSeconds": [
+              0,
+              9
+            ]
+          },
+          {
+            "beat": "perspective",
+            "originalFilename": "L9_EarthReveal_Web.mp4",
+            "sourceUrl": "https://svs.gsfc.nasa.gov/vis/a010000/a014800/a014858/L9_EarthReveal_Web.mp4",
+            "sourceResolution": [
+              1920,
+              1080
+            ],
+            "sourceDurationSeconds": 26.033333,
+            "selectedRangeSeconds": [
+              0,
+              9
+            ]
+          },
+          {
+            "beat": "orbital-motion",
+            "originalFilename": "L9_SolarPanelView_Web.mp4",
+            "sourceUrl": "https://svs.gsfc.nasa.gov/vis/a010000/a014800/a014858/L9_SolarPanelView_Web.mp4",
+            "sourceResolution": [
+              1920,
+              1080
+            ],
+            "sourceDurationSeconds": 16.0,
+            "selectedRangeSeconds": [
+              0,
+              3
+            ]
+          },
+          {
+            "beat": "destination",
+            "originalFilename": "L9_Day-NightBoundary_Web.mp4",
+            "sourceUrl": "https://svs.gsfc.nasa.gov/vis/a010000/a014800/a014858/L9_Day-NightBoundary_Web.mp4",
+            "sourceResolution": [
+              1920,
+              1080
+            ],
+            "sourceDurationSeconds": 26.033333,
+            "selectedRangeSeconds": [
+              4,
+              15
+            ]
+          }
+        ]
       }
     },
-    "exploration": {
-      "originalFilename": "L9_CloseRotation_Web.mp4",
-      "sourceUrl": "https://svs.gsfc.nasa.gov/vis/a010000/a014800/a014858/L9_CloseRotation_Web.mp4",
-      "sourceResolution": [
-        1920,
-        1080
-      ],
-      "sourceDurationSeconds": 16.0,
-      "selectedRangeSeconds": [
-        0,
-        7
-      ],
-      "variants": {
-        "desktop": {
-          "path": "/media/landing/desktop/exploration/",
-          "optimizedFilename": "%04d.webp",
-          "frameCount": 168,
-          "fps": 24,
-          "width": 1600,
-          "bytes": 8507914
-        },
-        "mobile": {
-          "path": "/media/landing/mobile/exploration/",
-          "optimizedFilename": "%04d.webp",
-          "frameCount": 105,
-          "fps": 15,
-          "width": 960,
-          "bytes": 2866616
-        }
+    "stills": [
+      {
+        "filename": "exploration.webp",
+        "sourceVariant": "mobile",
+        "timeSeconds": 15
+      },
+      {
+        "filename": "perspective.webp",
+        "sourceVariant": "mobile",
+        "timeSeconds": 25
+      },
+      {
+        "filename": "destination.webp",
+        "sourceVariant": "mobile",
+        "timeSeconds": 47
       }
-    },
-    "perspective": {
-      "originalFilename": "L9_EarthReveal_Web.mp4",
-      "sourceUrl": "https://svs.gsfc.nasa.gov/vis/a010000/a014800/a014858/L9_EarthReveal_Web.mp4",
-      "sourceResolution": [
-        1920,
-        1080
-      ],
-      "sourceDurationSeconds": 26.033333,
-      "selectedRangeSeconds": [
-        0,
-        10
-      ],
-      "variants": {
-        "desktop": {
-          "path": "/media/landing/desktop/perspective/",
-          "optimizedFilename": "%04d.webp",
-          "frameCount": 240,
-          "fps": 24,
-          "width": 1600,
-          "bytes": 4507938
-        },
-        "mobile": {
-          "path": "/media/landing/mobile/perspective/",
-          "optimizedFilename": "%04d.webp",
-          "frameCount": 150,
-          "fps": 15,
-          "width": 960,
-          "bytes": 1461130
-        }
-      }
-    },
-    "orbital-motion": {
-      "originalFilename": "L9_SolarPanelView_Web.mp4",
-      "sourceUrl": "https://svs.gsfc.nasa.gov/vis/a010000/a014800/a014858/L9_SolarPanelView_Web.mp4",
-      "sourceResolution": [
-        1920,
-        1080
-      ],
-      "sourceDurationSeconds": 16.0,
-      "selectedRangeSeconds": [
-        0,
-        3
-      ],
-      "variants": {
-        "desktop": {
-          "path": "/media/landing/desktop/orbital-motion/",
-          "optimizedFilename": "%04d.webp",
-          "frameCount": 72,
-          "fps": 24,
-          "width": 1600,
-          "bytes": 2099788
-        },
-        "mobile": {
-          "path": "/media/landing/mobile/orbital-motion/",
-          "optimizedFilename": "%04d.webp",
-          "frameCount": 45,
-          "fps": 15,
-          "width": 960,
-          "bytes": 694634
-        }
-      }
-    },
-    "destination": {
-      "originalFilename": "L9_Day-NightBoundary_Web.mp4",
-      "sourceUrl": "https://svs.gsfc.nasa.gov/vis/a010000/a014800/a014858/L9_Day-NightBoundary_Web.mp4",
-      "sourceResolution": [
-        1920,
-        1080
-      ],
-      "sourceDurationSeconds": 26.033333,
-      "selectedRangeSeconds": [
-        4,
-        17
-      ],
-      "variants": {
-        "desktop": {
-          "path": "/media/landing/desktop/destination/",
-          "optimizedFilename": "%04d.webp",
-          "frameCount": 312,
-          "fps": 24,
-          "width": 1600,
-          "bytes": 13063898
-        },
-        "mobile": {
-          "path": "/media/landing/mobile/destination/",
-          "optimizedFilename": "%04d.webp",
-          "frameCount": 195,
-          "fps": 15,
-          "width": 960,
-          "bytes": 4164010
-        }
-      }
-    }
+    ]
   },
   "poster": {
     "originalFilename": "Landsat9-PushIn.jpg",
