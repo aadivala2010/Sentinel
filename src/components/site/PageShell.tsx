@@ -1,6 +1,4 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
 import { SiteNav } from "./SiteNav";
 import { SiteFooter } from "./SiteFooter";
 
@@ -32,15 +30,6 @@ export function PageShell({
         </div>
         <div className={`mx-auto px-6 py-16 md:px-10 md:py-24 ${wide ? "max-w-[1440px]" : "max-w-[980px]"}`}>
           {children}
-        </div>
-        <div className="mx-auto max-w-[1180px] px-6 pb-20 md:px-10">
-          <div className="flex flex-col items-start justify-between gap-6 border-t border-white/[0.08] pt-8 sm:flex-row sm:items-center">
-            <p className="mono text-[9px] tracking-[0.18em] text-[#6b7280] uppercase">Open satellite data · transparent methods · no account required</p>
-            <Link to="/app" className="group inline-flex items-center gap-2 border border-[var(--accent)]/50 px-4 py-2.5 text-[10px] tracking-[0.16em] uppercase text-[#f5f5f7] transition-colors hover:bg-[var(--accent)]/10">
-              Launch SENTINEL
-              <ArrowUpRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
-          </div>
         </div>
       </main>
       <SiteFooter />

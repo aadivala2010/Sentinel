@@ -115,6 +115,8 @@ export default function AppPage() {
   const [coordinateInput, setCoordinateInput] = useState("");
   const [regionError, setRegionError] = useState<string | null>(null);
   const regionInput = useRef<HTMLInputElement>(null);
+  const controlsRef = useRef<HTMLElement>(null);
+  const settingsSectionRef = useRef<HTMLElement>(null);
   const [inspect, setInspect] = useState(false);
   const [inspectPoint, setInspectPoint] = useState<{ lon: number; lat: number } | null>(null);
   const [map, setMap] = useState<MapLibreMap | null>(null);
@@ -527,6 +529,28 @@ export default function AppPage() {
     setSavedOpen(false);
   };
 
+  const openControls = (settingsSection = false) => {
+    setLeftCollapsed(false);
+    setControlsOpen(true);
+    requestAnimationFrame(() => {
+      const controls = controlsRef.current;
+      if (!controls) return;
+      const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+      if (!settingsSection) {
+        controls.scrollTo({ top: 0, behavior });
+        return;
+      }
+      const target = settingsSectionRef.current;
+      if (!target) return;
+      const offset = window.matchMedia("(min-width: 1024px)").matches ? 12 : 56;
+      controls.scrollTo({
+        top: controls.scrollTop + target.getBoundingClientRect().top - controls.getBoundingClientRect().top - offset,
+        behavior,
+      });
+      target.focus({ preventScroll: true });
+    });
+  };
+
   return (
     <div
       className={cn("flex min-h-[100svh] flex-col bg-[var(--bg)] text-[var(--text)] lg:h-[100svh] lg:overflow-hidden", theme === "light" && "app-light")}
@@ -536,21 +560,14 @@ export default function AppPage() {
           <Link to="/" className="shrink-0" aria-label="SENTINEL home">
             <Logo />
           </Link>
-          <span className="mono hidden border-l border-[var(--line)] pl-4 text-[8px] tracking-[0.2em] text-[var(--faint)] uppercase sm:block">
-            Workspace
-          </span>
-          <span className="mono hidden items-center gap-1.5 text-[8px] tracking-[0.12em] text-[var(--faint)] uppercase lg:flex">
-            <span className={cn("h-1.5 w-1.5 rounded-full", engine.status === "running" ? "bg-[var(--warn)] animate-pulse" : engine.status === "error" ? "bg-[var(--danger)]" : engine.result ? "bg-[var(--ok)]" : "bg-[var(--faint)]")} />
-            {engine.status === "running" ? "Processing" : engine.result ? "Analysis ready" : "Idle"}
-          </span>
         </div>
 
         <nav aria-label="Workspace" className="mono hidden items-center gap-4 text-[9px] tracking-[0.1em] text-[var(--muted)] uppercase md:flex">
           <a href="#workspace-map" className="hover:text-[var(--text)]">Explore</a>
-          <button type="button" onClick={() => { setLeftCollapsed(false); setControlsOpen(true); }} className="hover:text-[var(--text)]">Analysis</button>
+          <button type="button" onClick={() => openControls()} className="hover:text-[var(--text)]">Analysis</button>
           <Link to="/case-studies" className="hover:text-[var(--text)]">Case studies</Link>
           <Link to="/research" className="hover:text-[var(--text)]">Research</Link>
-          <button type="button" onClick={() => { setLeftCollapsed(false); setControlsOpen(true); }} className="hover:text-[var(--text)]">Settings</button>
+          <button type="button" onClick={() => openControls(true)} aria-controls="detection-settings" className="hover:text-[var(--text)]">Settings</button>
         </nav>
 
         <div className="flex items-center gap-1">
@@ -600,7 +617,7 @@ export default function AppPage() {
 
       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
         {/* ── Controls ─────────────────────────────────────────────── */}
-        <aside id="analysis-controls" className={cn("fixed inset-x-0 bottom-0 z-40 max-h-[80svh] w-full overflow-y-auto rounded-t-lg border-t border-[var(--line)] bg-[var(--panel)] shadow-[0_-15px_45px_rgba(0,0,0,0.5)] scroll-thin lg:static lg:order-1 lg:max-h-none lg:w-[340px] lg:shrink-0 lg:rounded-none lg:border-t-0 lg:border-r lg:shadow-none xl:w-[360px]", controlsOpen ? "block" : "hidden lg:block", leftCollapsed && "lg:hidden") }>
+        <aside id="analysis-controls" ref={controlsRef} className={cn("fixed inset-x-0 bottom-0 z-40 max-h-[80svh] w-full overflow-y-auto rounded-t-lg border-t border-[var(--line)] bg-[var(--panel)] shadow-[0_-15px_45px_rgba(0,0,0,0.5)] scroll-thin lg:static lg:order-1 lg:max-h-none lg:w-[340px] lg:shrink-0 lg:rounded-none lg:border-t-0 lg:border-r lg:shadow-none xl:w-[360px]", controlsOpen ? "block" : "hidden lg:block", leftCollapsed && "lg:hidden") }>
           <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[var(--line)] bg-[var(--panel)] px-4 py-3 lg:hidden">
             <strong className="mono text-[10px] tracking-[0.12em] uppercase">Analysis controls</strong>
             <button type="button" onClick={() => setControlsOpen(false)} aria-label="Close analysis controls" className="flex h-10 w-10 items-center justify-center"><X className="h-4 w-4" /></button>
@@ -786,7 +803,7 @@ export default function AppPage() {
             </div>
           </PanelSection>
 
-          <PanelSection index="03" title="Detection settings">
+          <PanelSection id="detection-settings" sectionRef={settingsSectionRef} index="03" title="Detection settings">
             <Field label="Index combination">
               <Segmented
                 label="Water detection method"
@@ -991,9 +1008,6 @@ export default function AppPage() {
                 <Play className="h-3.5 w-3.5" /> Run flood analysis
               </button>
             )}
-            <p className="mono mt-2 text-center text-[7px] tracking-[0.08em] text-[var(--faint)] uppercase">
-              Free · No account · Pixels fetched via HTTP range requests
-            </p>
           </div>
         </aside>
 

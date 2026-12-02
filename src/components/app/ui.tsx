@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode, Ref } from "react";
 import { cn } from "@/lib/utils";
 
 export function PanelSection({
@@ -7,15 +7,19 @@ export function PanelSection({
   children,
   action,
   className,
+  id,
+  sectionRef,
 }: {
   index: string;
   title: string;
   children: ReactNode;
   action?: ReactNode;
   className?: string;
+  id?: string;
+  sectionRef?: Ref<HTMLElement>;
 }) {
   return (
-    <section className={cn("border-b border-[var(--line)]", className)}>
+    <section id={id} ref={sectionRef} tabIndex={sectionRef ? -1 : undefined} className={cn("border-b border-[var(--line)]", className)}>
       <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-3">
         <h2 className="mono flex items-baseline gap-2.5 text-[9px] tracking-[0.18em] text-[var(--muted)] uppercase">
           <span className="text-[var(--accent)]">{index}</span>
