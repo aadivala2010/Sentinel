@@ -2,6 +2,7 @@ import type { ReactNode, Ref } from "react";
 import { cn } from "@/lib/utils";
 
 export function PanelSection({
+  index,
   title,
   children,
   action,
@@ -9,6 +10,7 @@ export function PanelSection({
   id,
   sectionRef,
 }: {
+  index: string;
   title: string;
   children: ReactNode;
   action?: ReactNode;
@@ -19,7 +21,10 @@ export function PanelSection({
   return (
     <section id={id} ref={sectionRef} tabIndex={sectionRef ? -1 : undefined} className={cn("border-b border-[var(--line)]", className)}>
       <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-3">
-        <h2 className="text-[15px] font-medium text-[var(--text)]">{title}</h2>
+        <h2 className="flex items-baseline gap-2.5 text-[13px] font-medium text-[var(--text)]">
+          <span className="text-[var(--accent)]">{index}</span>
+          {title}
+        </h2>
         {action}
       </div>
       <div className="px-4 pb-5">{children}</div>
@@ -30,7 +35,7 @@ export function PanelSection({
 export function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1.5 flex items-baseline justify-between gap-2 text-[12px] text-[var(--muted)]">
+      <span className="mb-1.5 flex items-baseline justify-between gap-2 text-[11px] text-[var(--muted)]">
         {label}
         {hint && <span className="normal-case tracking-normal text-[var(--faint)]">{hint}</span>}
       </span>
@@ -40,7 +45,7 @@ export function Field({ label, hint, children }: { label: string; hint?: string;
 }
 
 export const inputClass =
-  "w-full min-h-10 rounded-[5px] border border-[var(--line-strong)] bg-[var(--panel-2)] px-2.5 py-2 text-[13px] text-[var(--text)] outline-none transition-colors placeholder:text-[var(--faint)] focus:border-[var(--accent)]";
+  "w-full min-h-10 rounded-none border border-[var(--line-strong)] bg-[var(--panel-2)] px-2.5 py-2 text-[13px] text-[var(--text)] outline-none transition-colors placeholder:text-[var(--faint)] focus:border-[var(--accent)]";
 
 export function Segmented<T extends string>({
   options,
@@ -63,7 +68,7 @@ export function Segmented<T extends string>({
           title={option.title}
           aria-pressed={value === option.value}
           className={cn(
-            "flex min-h-10 flex-1 items-center justify-center px-2 py-1.5 text-center text-[12px] transition-colors",
+            "flex min-h-10 flex-1 items-center justify-center px-2 py-1.5 text-center text-[10px] transition-colors",
             value === option.value
               ? "bg-[var(--accent-soft)] text-[var(--accent)]"
               : "text-[var(--muted)] hover:text-[var(--text)]",
@@ -91,14 +96,14 @@ export function Toggle({ checked, onChange, label, description }: { checked: boo
       </span>
       <span
         className={cn(
-          "relative h-5 w-9 shrink-0 rounded-full border transition-colors",
+          "relative h-4 w-7 shrink-0 rounded-full border transition-colors",
           checked ? "border-[var(--accent)] bg-[var(--accent)]/25" : "border-[var(--line-strong)] bg-[var(--panel-3)]",
         )}
       >
         <span
           className={cn(
-            "absolute top-1/2 h-3.5 w-3.5 -translate-y-1/2 rounded-full transition-all",
-            checked ? "left-[18px] bg-[var(--accent)]" : "left-[3px] bg-[var(--muted)]",
+            "absolute top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full transition-all",
+            checked ? "left-[13px] bg-[var(--accent)]" : "left-[3px] bg-[var(--muted)]",
           )}
         />
       </span>
@@ -115,21 +120,18 @@ export function Badge({ children, tone = "neutral", className }: { children: Rea
     accent: "border-[var(--accent)]/45 text-[var(--accent)]",
   };
   return (
-    <span className={cn("inline-flex items-center gap-1 border px-2 py-0.5 text-[11px]", tones[tone], className)}>
+    <span className={cn("inline-flex items-center gap-1 border px-2 py-0.5 text-[10px]", tones[tone], className)}>
       {children}
     </span>
   );
 }
 
-export function Metric({ label, value, sub, accent, icon }: { label: string; value: string; sub?: string; accent?: boolean; icon: ReactNode }) {
+export function Metric({ label, value, sub, accent }: { label: string; value: string; sub?: string; accent?: boolean }) {
   return (
-    <div className={cn("workspace-metric", accent && "is-primary")}>
-      <span className="workspace-metric-icon" aria-hidden="true">{icon}</span>
-      <div className="workspace-metric-copy">
-        <span className="workspace-metric-label">{label}</span>
-        <strong className="workspace-metric-value">{value}</strong>
-        {sub && <span className="workspace-metric-note">{sub}</span>}
-      </div>
+    <div className="border-t border-[var(--line)] px-3 py-3">
+      <p className="text-[11px] text-[var(--muted)]">{label}</p>
+      <p className={cn("mt-1.5 text-[19px] leading-none tracking-[-0.03em] tabular-nums", accent ? "text-[var(--accent)]" : "text-[var(--text)]")}>{value}</p>
+      {sub && <p className="mt-1.5 text-[11px] leading-snug text-[var(--muted)]">{sub}</p>}
     </div>
   );
 }

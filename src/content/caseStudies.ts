@@ -106,7 +106,7 @@ export const studies: Study[] = [
   },
   {
     slug: "romagna-2023",
-    title: "Emilia-Romagna floods — 2023",
+    title: "Emilia-Romagna floods — 2023 (unsuitable acquisition)",
     shortTitle: "Emilia-Romagna, Italy",
     location: "Faenza plain, Emilia-Romagna",
     country: "Italy",

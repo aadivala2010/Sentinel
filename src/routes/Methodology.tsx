@@ -13,7 +13,7 @@ export default function Methodology() {
         </p>
       }
     >
-      <ArticleSection id="overview" title="Pipeline overview">
+      <ArticleSection id="overview" index="01" title="Pipeline overview">
         <p>
           The workspace performs five steps. Each step is deterministic: given the same scene identifiers, area of interest and settings, it produces the same result.
         </p>
@@ -25,10 +25,10 @@ export default function Methodology() {
             ["Classify", "NDWI and MNDWI are computed per pixel, masked with SCL, thresholded, and compared across dates."],
             ["Report", "Areas are summed from projected cells; reliability, agreement, threshold sensitivity and exports are produced."],
           ].map(([title, body], i) => (
-            <li key={title} className="flex gap-4 border-b border-[var(--site-rule)] pb-3 last:border-b-0">
-              <span className="mono shrink-0 pt-0.5 text-[11px] text-[var(--site-water)]">{String(i + 1).padStart(2, "0")}</span>
+            <li key={title} className="flex gap-4 border-b border-white/[0.07] pb-3 last:border-b-0">
+              <span className="mono shrink-0 pt-0.5 text-[9px] text-[#64c8e7]">{String(i + 1).padStart(2, "0")}</span>
               <div>
-                <p className="text-[13px] text-[var(--site-ink)]">{title}</p>
+                <p className="text-[13px] text-[#e5e7eb]">{title}</p>
                 <p className="mt-1 text-[12.5px] leading-[1.7]">{body}</p>
               </div>
             </li>
@@ -39,9 +39,9 @@ export default function Methodology() {
         </Callout>
       </ArticleSection>
 
-      <ArticleSection id="data" title="Input data">
+      <ArticleSection id="data" index="02" title="Input data">
         <p>
-          The input is <strong className="text-[var(--site-ink)]">Sentinel-2 Level-2A (L2A)</strong> surface reflectance: bottom-of-atmosphere corrected, orthorectified, 100 km × 100 km tiles. L2A is used rather than L1C because the indices assume surface reflectance and the SCL layer provides a per-pixel scene classification.
+          The input is <strong className="text-[#e5e7eb]">Sentinel-2 Level-2A (L2A)</strong> surface reflectance: bottom-of-atmosphere corrected, orthorectified, 100 km × 100 km tiles. L2A is used rather than L1C because the indices assume surface reflectance and the SCL layer provides a per-pixel scene classification.
         </p>
         <DataTable
           head={["Band", "Name", "Native resolution", "Role"]}
@@ -56,14 +56,14 @@ export default function Methodology() {
           ]}
         />
         <p>
-          Reflectance is converted from stored integers with the product scale factor. Earth Search items that report <code className="mono text-[11px] text-[var(--site-ink)]">earthsearch:boa_offset_applied = true</code> need only <code className="mono text-[11px] text-[var(--site-ink)]">DN × 0.0001</code>. For older products without the offset applied, the pipeline subtracts the −1000 BOA offset before scaling. A physical range check rejects implausible values.
+          Reflectance is converted from stored integers with the product scale factor. Earth Search items that report <code className="mono text-[11px] text-[#d1d5db]">earthsearch:boa_offset_applied = true</code> need only <code className="mono text-[11px] text-[#d1d5db]">DN × 0.0001</code>. For older products without the offset applied, the pipeline subtracts the −1000 BOA offset before scaling. A physical range check rejects implausible values.
         </p>
         <p>
           All bands are sampled onto the analysis grid: bilinear resampling for reflectance, nearest-neighbour for SCL so class codes are never blended. The 10 m and 20 m source bands are aligned by geographic coordinates before comparison. A coarser analysis grid is reported at its effective cell size, never as native resolution.
         </p>
       </ArticleSection>
 
-      <ArticleSection id="grid" title="Grid and projection">
+      <ArticleSection id="grid" index="03" title="Grid and projection">
         <p>
           Areas are computed in a projected coordinate system, not in degrees. The centre of the area selects a UTM zone (WGS 84 / UTM, EPSG:326xx north or 327xx south), the area is projected, and a north-up grid is fitted to its bounding box.
         </p>
@@ -79,7 +79,7 @@ height = round(span_y / pixel_size)`}</Formula>
         </Callout>
       </ArticleSection>
 
-      <ArticleSection id="indices" title="Water indices">
+      <ArticleSection id="indices" index="04" title="Water indices">
         <Formula caption="McFeeters (1996) for NDWI; Xu (2006) for MNDWI. Both are normalised differences, so they are dimensionless and lie between −1 and +1 where the denominator is non-zero.">{`NDWI  = (B03 − B08) / (B03 + B08)
 MNDWI = (B03 − B11) / (B03 + B11)
 
@@ -95,7 +95,7 @@ water_default = (NDWI > 0) AND (MNDWI > 0)`}</Formula>
         </Callout>
       </ArticleSection>
 
-      <ArticleSection id="masking" title="Clouds, shadows and missing data">
+      <ArticleSection id="masking" index="05" title="Clouds, shadows and missing data">
         <p>
           The Sentinel-2 Scene Classification Layer labels each 20 m cell. SENTINEL treats the following classes as unusable. No interpolation, gap filling or “probable dry land” substitution is performed.
         </p>
@@ -121,7 +121,7 @@ water_default = (NDWI > 0) AND (MNDWI > 0)`}</Formula>
         </p>
       </ArticleSection>
 
-      <ArticleSection id="classification" title="Temporal classification">
+      <ArticleSection id="classification" index="06" title="Temporal classification">
         <p>
           Each valid cell is classified from its before/after water state:
         </p>
@@ -143,21 +143,21 @@ water_default = (NDWI > 0) AND (MNDWI > 0)`}</Formula>
         </p>
       </ArticleSection>
 
-      <ArticleSection id="area" title="Area and uncertainty">
+      <ArticleSection id="area" index="07" title="Area and uncertainty">
         <Formula caption="Every area figure is a cell count multiplied by the projected area of one cell. Reported values are not derived from smoothed vector outlines.">{`cell_area_km2 = (pixel_size_m²) / 1,000,000
 area_km2      = cells × cell_area_km2`}</Formula>
         <p>
           The GeoJSON export vectorises the raster with marching squares at the half-pixel contour. Those polygon boundaries are for visualisation and GIS use; their geometric area will not exactly equal the reported raster area. The CSV, report and workspace all quote the raster count.
         </p>
         <p>
-          Reliability is a coverage gate with three bands: <strong className="text-[var(--site-ink)]">good</strong> at ≥ 65% valid paired coverage, <strong className="text-[var(--site-ink)]">limited</strong> at 30–65%, and <strong className="text-[var(--site-ink)]">insufficient</strong> below 30%. It reflects how much of the window could be observed, not how accurate the classification is.
+          Reliability is a coverage gate with three bands: <strong className="text-[#e5e7eb]">good</strong> at ≥ 65% valid paired coverage, <strong className="text-[#e5e7eb]">limited</strong> at 30–65%, and <strong className="text-[#e5e7eb]">insufficient</strong> below 30%. It reflects how much of the window could be observed, not how accurate the classification is.
         </p>
         <p>
           Sources of error that are not quantified: 10–20 m mixed pixels; geolocation differences between dates; thin cloud not captured by SCL; sediment and shallow water; wet soil; temporal mismatch between the flood peak and the acquisition; and the arbitrary choice of threshold. No error bars are drawn because the platform has not been validated against an independent reference.
         </p>
       </ArticleSection>
 
-      <ArticleSection id="limitations" title="Known limitations">
+      <ArticleSection id="limitations" index="08" title="Known limitations">
         <ul className="space-y-2.5">
           {[
             "Independent comparison is pending calculation. The Thessaly EMSR692 comparison script is available, but precision, recall, F1 and IoU are not published until it runs on the regenerated mask. Broader validation remains future work.",
@@ -168,7 +168,7 @@ area_km2      = cells × cell_area_km2`}</Formula>
             "No hydrological modelling. The output is a spectral classification of surface water, not a flood forecast, depth estimate or damage assessment.",
             "Infrastructure overlay is spatial only. An OpenStreetMap feature intersecting a water pixel is not evidence of damage, closure or danger.",
           ].map(item => (
-            <li key={item} className="flex gap-3 border-b border-[var(--site-rule)] pb-2.5 last:border-b-0">
+            <li key={item} className="flex gap-3 border-b border-white/[0.06] pb-2.5 last:border-b-0">
               <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#fb923c]" />
               <span>{item}</span>
             </li>
@@ -176,7 +176,7 @@ area_km2      = cells × cell_area_km2`}</Formula>
         </ul>
       </ArticleSection>
 
-      <ArticleSection id="reproducibility" title="Reproducibility">
+      <ArticleSection id="reproducibility" index="09" title="Reproducibility">
         <p>
           Every run can be exported as a JSON configuration containing the area geometry, scene identifiers, acquisition times and full settings. The cached case studies were generated with the same TypeScript engine executed in Node, using the scene pairs printed on the Case Studies page.
         </p>
@@ -188,7 +188,7 @@ area_km2      = cells × cell_area_km2`}</Formula>
         </p>
       </ArticleSection>
 
-      <ArticleSection id="references" title="References">
+      <ArticleSection id="references" index="10" title="References">
         <ul className="space-y-2.5 text-[12.5px]">
           {[
             ["McFeeters, S. K. (1996). The use of the Normalized Difference Water Index (NDWI) in the delineation of open water features. International Journal of Remote Sensing, 17(7), 1425–1432.", "https://doi.org/10.1080/01431169608948714"],
@@ -198,8 +198,8 @@ area_km2      = cells × cell_area_km2`}</Formula>
             ["Element 84. Earth Search STAC API.", "https://github.com/Element84/earth-search"],
             ["NASA JPL. OPERA Dynamic Surface Water eXtent (DSWx) product suite.", "https://www.jpl.nasa.gov/go/opera/products/dswx-product-suite/"],
           ].map(([label, url]) => (
-            <li key={url} className="border-b border-[var(--site-rule)] pb-2.5 last:border-b-0">
-              <a href={url} target="_blank" rel="noreferrer" className="underline decoration-[var(--site-rule)] underline-offset-4 hover:decoration-[var(--site-water)]">{label}</a>
+            <li key={url} className="border-b border-white/[0.06] pb-2.5 last:border-b-0">
+              <a href={url} target="_blank" rel="noreferrer" className="underline decoration-white/20 underline-offset-4 hover:decoration-[#64c8e7]">{label}</a>
             </li>
           ))}
         </ul>

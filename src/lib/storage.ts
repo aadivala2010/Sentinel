@@ -19,7 +19,7 @@ export interface SavedAnalysis {
 }
 
 const KEY = "sentinel.saved-analyses.v1";
-const THEME_KEY = "sentinel.theme.v2";
+const THEME_KEY = "sentinel.theme.v1";
 
 export function loadSaved(): SavedAnalysis[] {
   try {

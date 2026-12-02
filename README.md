@@ -4,8 +4,7 @@ SENTINEL is an open, account-free Earth observation workspace. It compares two S
 
 The point of the project is not another flood-map picture. It is an inspectable chain from public satellite reflectance to a measured extent, including the places where that chain fails.
 
-- **Overview** — real Sentinel-2 before-and-after imagery from Sindh, measured outputs with limitations, and direct access to case studies, methodology, research and sources.
-- **Visual introduction** (`/intro`) — an optional scroll-controlled, silent NASA Landsat 9 visualization. The spacecraft footage is illustrative, not Sentinel's analysis input.
+- **Landing page** — a scroll-controlled, silent NASA Landsat 9 visualization that leads into actual Sentinel-2 imagery from the Sindh flood case study and the workspace. The spacecraft footage is illustrative, not Sentinel's analysis input.
 - **Workspace** — draw or search an area, pair Sentinel-2 acquisitions, run the analysis in a Web Worker, inspect the mask and pixel values, test threshold sensitivity, and export the result.
 - **Case studies** — three usable, reproducible analyses and one event deliberately retained as a rejected acquisition.
 - **Method, research, sources and about pages** — equations, masking tables, uncertainty, attributions, planned validation and independence.
@@ -28,7 +27,7 @@ npm run build
 npm run preview
 ```
 
-The optional introduction uses one locally edited H.264 film in desktop and mobile sizes in `public/media/landing/`. Its
+The landing uses one locally edited H.264 film in desktop and mobile sizes in `public/media/landing/`. Its
 `manifest.json` records the original NASA filenames, source links, durations,
 selected ranges, resolutions and output frame counts. The downloaded NASA web source clips
 are kept locally in `media/source/` outside the deployment bundle. To regenerate
@@ -101,12 +100,12 @@ Results depend on the public archive remaining available and on the product vers
 ```text
 src/
   components/app/       MapLibre map, observation picker, settings, results, exports
-  components/site/      navigation and article primitives
-  components/ui/        legacy EarthBlaze component (not used by the current pages)
+  components/site/      navigation, footer, article primitives
+  components/ui/        legacy EarthBlaze component (not used by the current landing)
   content/              curated case-study records and cached JSON
   hooks/                analysis worker lifecycle
   lib/                  STAC, COG reader, science, geo/raster, exports, types
-  routes/               overview, optional introduction, workspace, case studies, method, research, sources, about, 404
+  routes/               landing, workspace, case studies, method, research, sources, about, 404
   workers/              analysis Web Worker
 scripts/
   generate-case-studies.ts
@@ -145,7 +144,7 @@ npm test          # science and geo unit tests
 npm run test:e2e  # builds, serves the production bundle on :4173, then tests
 ```
 
-The end-to-end suite includes one live deep-linked case (`/app?case=thessaly-2023`) that fetches real pixels and asserts the computed 7.66 km² result. It needs network access to the public archive. Playwright runs serially because the MapLibre workspace uses WebGL.
+The end-to-end suite includes one live deep-linked case (`/app?case=thessaly-2023`) that fetches real pixels and asserts the computed 7.66 km² result. It needs network access to the public archive. Playwright runs serially because both the landing hero and MapLibre use WebGL.
 
 ## Deployment
 

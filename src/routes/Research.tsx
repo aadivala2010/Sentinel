@@ -32,7 +32,7 @@ export default function Research() {
         </p>
       }
     >
-      <ArticleSection id="question" title="Research question">
+      <ArticleSection id="question" index="01" title="Research question">
         <p>
           Can a transparent, browser-only workflow detect newly inundated surface water from Sentinel-2 L2A with enough rigour to support rapid situational awareness — and where does that claim break down?
         </p>
@@ -44,7 +44,7 @@ export default function Research() {
         </p>
       </ArticleSection>
 
-      <ArticleSection id="computed" title="What has been computed">
+      <ArticleSection id="computed" index="02" title="What has been computed">
         <p>
           Four historical windows have been processed with the same engine. Three passed the valid-coverage gate. The figures below are computed outputs from Sentinel-2 reflectance; they are not literature values and not official estimates.
         </p>
@@ -54,12 +54,12 @@ export default function Research() {
           rows={studies.map(study => [
             <span key="name">
               {study.shortTitle}
-              <span className="mt-0.5 block text-[11px] text-[var(--site-muted)]">{study.eventDate}</span>
+              <span className="mt-0.5 block text-[11px] text-[#9ca3af]">{study.eventDate}</span>
             </span>,
-            <span key="status" className={study.status === "unsuitable" ? "text-[var(--site-warning)]" : "text-[var(--site-good)]"}>
+            <span key="status" className={study.status === "unsuitable" ? "text-[#fb923c]" : "text-[#34d399]"}>
               {study.status === "unsuitable" ? "Rejected" : "Usable"}
             </span>,
-            <span key="scenes" className="mono text-[11px]">
+            <span key="scenes" className="mono text-[10px]">
               {study.record.before.id}
               <br />→ {study.record.after.id}
             </span>,
@@ -80,10 +80,10 @@ export default function Research() {
         )}
       </ArticleSection>
 
-      <ArticleSection id="claims" title="Claims, carefully bounded">
+      <ArticleSection id="claims" index="03" title="Claims, carefully bounded">
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="border border-[var(--site-good)] bg-[#e3eee5] p-4">
-            <p className="text-[13px] font-medium text-[var(--site-good)]">Supported by this work</p>
+          <div className="border border-[#34d399]/25 bg-[#34d399]/[0.035] p-4">
+            <p className="mono text-[8px] tracking-[0.14em] text-[#34d399] uppercase">Supported by this work</p>
             <ul className="mt-3 space-y-2 text-[12px] leading-relaxed">
               <li>Two-date NDWI/MNDWI classification can be run end to end in a browser on public COGs, without a server-side processing account.</li>
               <li>The computed new-water area is reproducible from the published scene pair and settings, subject to archive availability.</li>
@@ -91,8 +91,8 @@ export default function Research() {
               <li>Cloud and swath gaps can render an otherwise important event unusable, and a coverage gate detects that.</li>
             </ul>
           </div>
-          <div className="border border-[var(--site-warning)] bg-[#eee5dd] p-4">
-            <p className="text-[13px] font-medium text-[var(--site-warning)]">Not supported</p>
+          <div className="border border-[#fb923c]/25 bg-[#fb923c]/[0.035] p-4">
+            <p className="mono text-[8px] tracking-[0.14em] text-[#fb923c] uppercase">Not supported</p>
             <ul className="mt-3 space-y-2 text-[12px] leading-relaxed">
               <li>That the detected extent is correct across events. {validation.iou == null ? "The independent comparison has not been calculated yet." : "The single-event comparison cannot establish general accuracy."}</li>
               <li>That the area equals the peak flood, the inundation depth, or the number of affected people.</li>
@@ -103,7 +103,7 @@ export default function Research() {
         </div>
       </ArticleSection>
 
-      <ArticleSection id="evaluation" title="Independent reference comparison">
+      <ArticleSection id="evaluation" index="04" title="Independent reference comparison">
         <p>
           The Thessaly comparison uses the public Copernicus EMSR692 AOI05 flood delineation acquired on 10 September 2023 at 09:15, about 15 minutes before SENTINEL's after scene. The reproducible script aligns EMS polygons to the 20 m analysis grid and excludes EMS flood traces, unmapped areas and places outside the reference image footprint.
         </p>
@@ -134,7 +134,7 @@ IoU       = TP / (TP + FP + FN)`}</Formula>
         </p>
       </ArticleSection>
 
-      <ArticleSection id="observations" title="Observations from the case set">
+      <ArticleSection id="observations" index="05" title="Observations from the case set">
         <p>
           Several practical patterns emerged while building the cases. They are qualitative observations from four windows, not general findings.
         </p>
@@ -145,7 +145,7 @@ IoU       = TP / (TP + FP + FN)`}</Formula>
             "A majority filter changes the visual character more than the total area. It removes speckle but also narrows channels, which matters for linear infrastructure.",
             "Acquisition timing is a larger source of uncertainty than the index maths. A clear image one week after the peak can understate the maximum extent substantially.",
           ].map(item => (
-            <li key={item} className="flex gap-3 border-b border-[var(--site-rule)] pb-2.5 last:border-b-0">
+            <li key={item} className="flex gap-3 border-b border-white/[0.06] pb-2.5 last:border-b-0">
               <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#64c8e7]" />
               <span>{item}</span>
             </li>
@@ -153,24 +153,27 @@ IoU       = TP / (TP + FP + FN)`}</Formula>
         </ul>
       </ArticleSection>
 
-      <ArticleSection id="next" title="Next steps">
-        <ul className="space-y-3">
+      <ArticleSection id="next" index="06" title="Next steps">
+        <ol className="space-y-3">
           {[
             ["Complete reference comparisons", "Run the prepared Thessaly EMS comparison, inspect its errors, then add OPERA DSWx and more event-specific EMS masks with the same valid-area rules."],
             ["Expand the case set", "Add events across biomes and seasons, including at least one arid river, one tropical delta and one urban floodplain, selected before running the analysis."],
             ["Quantify sensitivity properly", "Replace the five-point threshold sweep with a full curve and report the range that would change a decision, not just the range of areas."],
             ["Test SAR fusion", "Optical-only analysis fails under cloud. Sentinel-1 backscatter could fill gaps, but only with a separately validated method and explicit false-positive controls."],
             ["Document operational latency", "Measure time from acquisition to usable result on realistic connections, including range-request and decoding costs."],
-          ].map(([title, body]) => (
-            <li key={title} className="border-b border-[var(--site-rule)] pb-3 last:border-b-0">
-              <p className="text-[14px] font-medium text-[var(--site-ink)]">{title}</p>
-              <p className="mt-1 text-[13px] leading-[1.7]">{body}</p>
+          ].map(([title, body], i) => (
+            <li key={title} className="flex gap-4 border-b border-white/[0.07] pb-3 last:border-b-0">
+              <span className="mono shrink-0 pt-0.5 text-[9px] text-[#64c8e7]">{String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <p className="text-[13px] text-[#e5e7eb]">{title}</p>
+                <p className="mt-1 text-[12.5px] leading-[1.7]">{body}</p>
+              </div>
             </li>
           ))}
-        </ul>
+        </ol>
       </ArticleSection>
 
-      <ArticleSection id="reproduce" title="Inspect and reproduce">
+      <ArticleSection id="reproduce" index="07" title="Inspect and reproduce">
         <p>
           The case pages list scene identifiers, acquisition times, thresholds, filter choice, projection and sensitivity ranges. The workspace accepts the same parameters and can export a complete configuration. If a result cannot be regenerated from those inputs, that is a defect worth reporting.
         </p>
@@ -178,9 +181,9 @@ IoU       = TP / (TP + FP + FN)`}</Formula>
           The experiment uses Sentinel-2 MSI Level-2A green, near-infrared and shortwave-infrared reflectance, with the scene classification layer for cloud and missing-pixel rejection. The published cases use zero NDWI/MNDWI thresholds, a 3 × 3 majority filter and a 20 m requested grid; the five-point threshold sweep exposes parameter dependence. Reproduce a case with <code>npm run cases</code>, then run the documented Thessaly comparison script to calculate common-grid agreement.
         </p>
         <div className="flex flex-wrap gap-3">
-          <Link to="/case-studies" className="site-action-link inline-flex min-h-11 items-center border border-[var(--site-water)] px-4 text-[13px] hover:bg-[var(--site-water-soft)]">Review the cases</Link>
-          <Link to="/methodology" className="site-action-link inline-flex min-h-11 items-center border border-[var(--site-rule)] px-4 text-[13px]">Read the method</Link>
-          <Link to="/data-sources" className="site-action-link inline-flex min-h-11 items-center border border-[var(--site-rule)] px-4 text-[13px]">Check the sources</Link>
+          <Link to="/case-studies" className="mono inline-flex h-9 items-center border border-[#64c8e7]/45 px-3.5 text-[8px] tracking-[0.14em] text-[#e5e7eb] uppercase hover:bg-[#64c8e7]/10">Review the cases</Link>
+          <Link to="/methodology" className="mono inline-flex h-9 items-center border border-white/15 px-3.5 text-[8px] tracking-[0.14em] text-[#9ca3af] uppercase hover:text-white">Read the method</Link>
+          <Link to="/data-sources" className="mono inline-flex h-9 items-center border border-white/15 px-3.5 text-[8px] tracking-[0.14em] text-[#9ca3af] uppercase hover:text-white">Check the sources</Link>
         </div>
       </ArticleSection>
     </PageShell>

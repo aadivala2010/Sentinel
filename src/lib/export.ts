@@ -279,6 +279,7 @@ export function openReport({
   img { width:100%; height:auto; border:1px solid #cbd5e1; }
   .warn { border-left:3px solid #b45309; background:#fffbeb; padding:10px 12px; font-size:10px; }
   .note { color:#475569; font-size:9.5px; }
+  footer { margin-top:28px; border-top:1px solid #cbd5e1; padding-top:10px; font-size:9px; color:#475569; }
   .pill { display:inline-block; border:1px solid #94a3b8; padding:2px 7px; font-family:ui-monospace,monospace; font-size:9px; letter-spacing:.08em; text-transform:uppercase; }
 </style></head><body>
 <header>
@@ -305,6 +306,7 @@ ${mapSnapshot ? `<img src="${mapSnapshot}" alt="Map snapshot">` : ""}
 <h2>Attribution &amp; limitations</h2>
 <p class="note">${escapeHtml(ATTRIBUTION)}</p>
 <p class="note">${escapeHtml(DISCLAIMER)} This report was generated from open satellite data without independent ground verification.</p>
+<footer>SENTINEL · self-generated research output · ${escapeHtml(before.id)} → ${escapeHtml(after.id)}</footer>
 </body></html>`;
 
   const win = window.open("", "_blank");
