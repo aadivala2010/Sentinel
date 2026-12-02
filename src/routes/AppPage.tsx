@@ -682,17 +682,17 @@ export default function AppPage() {
                   </div>
                 )}
               </div>
-              <button type="button" onClick={() => void findPlace()} disabled={placeQuery.trim().length < 3 || placeState === "loading"} className="mono mt-2 min-h-10 w-full border border-[var(--line-strong)] text-[8px] tracking-[0.12em] text-[var(--muted)] uppercase hover:text-[var(--text)] disabled:opacity-40">Find place</button>
+              <button type="button" onClick={() => void findPlace()} disabled={placeQuery.trim().length < 3 || placeState === "loading"} className="mt-2 min-h-11 w-full border border-[var(--line-strong)] text-[12px] text-[var(--muted)] hover:text-[var(--text)] disabled:opacity-40">Find place</button>
             </Field>
 
             <div className="mt-3 grid gap-2 sm:grid-cols-[1fr_auto]">
               <Field label="Coordinates" hint="Latitude, longitude">
                 <input type="text" value={coordinateInput} onChange={event => setCoordinateInput(event.target.value)} onKeyDown={event => { if (event.key === "Enter") chooseCoordinates(); }} placeholder="39.39, 22.03" className={inputClass} aria-label="Latitude and longitude" />
               </Field>
-              <button type="button" onClick={chooseCoordinates} className="mono min-h-11 self-end border border-[var(--line-strong)] px-3 py-2 text-[8px] tracking-[0.1em] text-[var(--muted)] uppercase hover:text-[var(--text)]">Go to coordinates</button>
+              <button type="button" onClick={chooseCoordinates} className="min-h-11 self-end border border-[var(--line-strong)] px-3 py-2 text-[11px] text-[var(--muted)] hover:text-[var(--text)]">Go to coordinates</button>
             </div>
             <input ref={regionInput} type="file" accept=".geojson,.json,application/geo+json,application/json" onChange={event => void importRegion(event.target.files?.[0])} className="sr-only" aria-label="Import GeoJSON polygon" />
-            <button type="button" onClick={() => regionInput.current?.click()} className="mono mt-3 inline-flex min-h-11 items-center gap-2 border border-[var(--line-strong)] px-3 text-[8px] tracking-[0.1em] text-[var(--muted)] uppercase hover:text-[var(--text)]"><Upload className="h-3 w-3" /> Import GeoJSON region</button>
+            <button type="button" onClick={() => regionInput.current?.click()} className="mt-3 inline-flex min-h-11 items-center gap-2 border border-[var(--line-strong)] px-3 text-[11px] text-[var(--muted)] hover:text-[var(--text)]"><Upload className="h-3 w-3" /> Import GeoJSON region</button>
             {regionError && <p role="alert" className="mt-2 text-[10px] text-[var(--danger)]">{regionError}</p>}
 
             <div className="mt-3 grid grid-cols-3 gap-1">
@@ -778,7 +778,7 @@ export default function AppPage() {
                 type="button"
                 onClick={() => void runSearch()}
                 disabled={!aoi || searchState === "loading"}
-                className="mono mt-4 inline-flex h-9 shrink-0 items-center gap-1.5 bg-[var(--accent)] px-3 text-[8px] font-medium tracking-[0.12em] text-[var(--accent-ink)] uppercase transition-opacity hover:opacity-90 disabled:opacity-40"
+                className="mt-4 inline-flex min-h-11 shrink-0 items-center gap-1.5 bg-[var(--accent)] px-3 text-[12px] font-medium text-[var(--accent-ink)] transition-opacity hover:opacity-90 disabled:opacity-40"
               >
                 {searchState === "loading" ? <Spinner /> : <Search className="h-3 w-3" />}
                 Search
@@ -1003,7 +1003,7 @@ export default function AppPage() {
                 type="button"
                 onClick={run}
                 disabled={!canRun}
-                className="mono flex h-11 w-full items-center justify-center gap-2 bg-[var(--accent)] text-[9px] font-medium tracking-[0.16em] text-[var(--accent-ink)] uppercase transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:bg-[var(--panel-3)] disabled:text-[var(--faint)]"
+                className="flex min-h-11 w-full items-center justify-center gap-2 bg-[var(--accent)] text-[13px] font-medium text-[var(--accent-ink)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:bg-[var(--panel-3)] disabled:text-[var(--faint)]"
               >
                 <Play className="h-3.5 w-3.5" /> Run flood analysis
               </button>

@@ -19,7 +19,6 @@ const validation = thessalyValidation as {
   coverage_of_selected_area?: number;
 };
 
-const verified = studies.filter(study => study.status === "verified");
 const rejected = studies.find(study => study.status === "unsuitable");
 
 export default function Research() {
@@ -50,36 +49,29 @@ export default function Research() {
           Four historical windows have been processed with the same engine. Three passed the valid-coverage gate. The figures below are computed outputs from Sentinel-2 reflectance; they are not literature values and not official estimates.
         </p>
         <DataTable
-          head={["Window", "Scenes", "New water", "Coverage", "Agreement", "Sensitivity range"]}
+          caption="Four selected windows · Sentinel-2 Level-2A · 20 m analysis grid"
+          head={["Window", "Status", "Scenes", "New water", "Coverage", "Agreement", "Sensitivity range"]}
           rows={studies.map(study => [
             <span key="name">
               {study.shortTitle}
-              <span className="mono mt-0.5 block text-[7.5px] tracking-[0.06em] text-[#5b6673] uppercase">{study.eventDate}</span>
+              <span className="mt-0.5 block text-[11px] text-[#9ca3af]">{study.eventDate}</span>
             </span>,
-            <span key="scenes" className="mono text-[9px]">
+            <span key="status" className={study.status === "unsuitable" ? "text-[#fb923c]" : "text-[#34d399]"}>
+              {study.status === "unsuitable" ? "Rejected" : "Usable"}
+            </span>,
+            <span key="scenes" className="mono text-[10px]">
               {study.record.before.id}
               <br />→ {study.record.after.id}
             </span>,
-            formatArea(study.record.stats.newWaterAreaKm2),
+            study.status === "unsuitable" ? "Not reported" : formatArea(study.record.stats.newWaterAreaKm2),
             formatPercent(study.record.stats.validCoverage),
-            formatPercent(study.record.stats.agreement),
-            `${formatArea(study.record.sensitivity[0].newWaterAreaKm2)} – ${formatArea(study.record.sensitivity[4].newWaterAreaKm2)}`,
+            study.status === "unsuitable" ? "Not reported" : formatPercent(study.record.stats.agreement),
+            study.status === "unsuitable" ? "Not reported" : `${formatArea(study.record.sensitivity[0].newWaterAreaKm2)} – ${formatArea(study.record.sensitivity[4].newWaterAreaKm2)}`,
           ])}
         />
         <p>
           “Agreement” is the fraction of comparable per-date decisions on which NDWI and MNDWI agree. It is an internal consistency check between two indices, <em>not</em> an accuracy metric. A high value does not mean the classification matches reality.
         </p>
-
-        <div className="grid gap-3 sm:grid-cols-3">
-          {verified.map(study => (
-            <div key={study.slug} className="border border-white/[0.09] bg-[#080b0f] p-3.5">
-              <p className="mono text-[7.5px] tracking-[0.12em] text-[#6b7280] uppercase">{study.shortTitle}</p>
-              <p className="mt-2 text-[20px] leading-none tracking-[-0.03em] text-[#22d3ee]">{formatArea(study.record.stats.newWaterAreaKm2)}</p>
-              <p className="mt-1.5 text-[9.5px] text-[#6b7280]">new water · {formatPercent(study.record.stats.newWaterFractionOfAoi)} of window</p>
-              <p className="mono mt-2 text-[7px] tracking-[0.08em] text-[#5b6673] uppercase">{study.record.grid.width}×{study.record.grid.height} px · {study.record.grid.pixelSize} m</p>
-            </div>
-          ))}
-        </div>
 
         {rejected && (
           <Callout tone="warn" title="A negative result kept on the record">

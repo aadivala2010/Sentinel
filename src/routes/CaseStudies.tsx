@@ -25,12 +25,12 @@ export default function CaseStudies() {
         </p>
       </div>
 
-      <div className="mt-12 space-y-16">
+      <div className="mt-12 space-y-20">
         {studies.map((study, index) => {
           const stats = study.record.stats;
           const unsuitable = study.status === "unsuitable";
           return (
-            <article key={study.slug} className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
+            <article key={study.slug} className="grid gap-8 border-t border-white/[0.12] pt-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12 lg:pt-10">
               <div className="order-2 lg:order-1">
                 <CompareSlider
                   before={study.images.before}
@@ -42,19 +42,19 @@ export default function CaseStudies() {
                   alt={`${study.shortTitle} flood comparison`}
                   quality={unsuitable ? "Quality gate failed — preview only" : `${study.record.before.id} → ${study.record.after.id}`}
                 />
-                <p className="mono mt-2 text-[7.5px] tracking-[0.08em] text-[#5b6673] uppercase">
+                <p className="mt-3 text-[12px] leading-relaxed text-[#8b96a3]">
                   True-colour display from B04/B03/B02 · overlay: new water (cyan) and persistent water (blue). Drag to compare.
                 </p>
               </div>
 
               <div className="order-1 lg:order-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="mono text-[8px] tracking-[0.2em] text-[#64c8e7] uppercase">Case {String(index + 1).padStart(2, "0")}</span>
+                  <span className="mono text-[11px] tracking-[0.08em] text-[#64c8e7]">CASE {String(index + 1).padStart(2, "0")} / {String(studies.length).padStart(2, "0")}</span>
                   <Badge tone={unsuitable ? "danger" : "good"}>{unsuitable ? "Rejected" : "Usable"}</Badge>
                 </div>
                 <h2 className="mt-3 text-[clamp(1.4rem,2.6vw,1.9rem)] leading-[1.1] tracking-[-0.03em] text-[#f5f5f7]">{study.title}</h2>
-                <p className="mono mt-2 text-[8.5px] tracking-[0.1em] text-[#6b7280] uppercase">{study.location} · {study.eventDate}</p>
-                <p className="mt-4 text-[12.5px] leading-[1.75] text-[#9ca3af]">{study.summary}</p>
+                <p className="mono mt-2 text-[11px] text-[#aab4bf]">{study.location} · {study.eventDate}</p>
+                <p className="mt-4 text-[14px] leading-[1.7] text-[#aab4bf]">{study.summary}</p>
 
                 {!unsuitable ? (
                   <div className="mt-5 grid grid-cols-2 border-t border-l border-white/[0.09]">
@@ -67,31 +67,31 @@ export default function CaseStudies() {
                   </div>
                 ) : (
                   <div className="mt-5 border border-[#f87171]/30 bg-[#f87171]/[0.05] p-4">
-                    <p className="mono text-[8px] tracking-[0.12em] text-[#f87171] uppercase">{study.statusNote}</p>
-                    <p className="mt-2 text-[11.5px] leading-relaxed text-[#9ca3af]">
+                    <p className="text-[13px] font-medium text-[#f87171]">{study.statusNote}</p>
+                    <p className="mt-2 text-[13px] leading-relaxed text-[#aab4bf]">
                       Cloud / swath loss left only {formatPercent(stats.validCoverage)} of the window usable and {formatPercent(stats.cloudCoverage)} cloud-obscured. No flood extent is claimed. The images document why the quality gate exists.
                     </p>
                   </div>
                 )}
 
-                <p className="mt-4 text-[11.5px] leading-[1.75] text-[#7f8a97]">{study.context}</p>
+                <p className="mt-4 text-[13px] leading-[1.7] text-[#aab4bf]">{study.context}</p>
 
                 <div className="mt-4 border-l border-[#fb923c]/35 pl-3">
-                  <p className="mono text-[7.5px] tracking-[0.14em] text-[#fb923c] uppercase">Limitations</p>
-                  <p className="mt-1.5 text-[10.5px] leading-relaxed text-[#8b96a3]">{study.limitations}</p>
+                  <p className="text-[12px] font-medium text-[#fb923c]">Limitations</p>
+                  <p className="mt-1.5 text-[12px] leading-[1.65] text-[#aab4bf]">{study.limitations}</p>
                 </div>
 
                 <div className="mt-5 flex flex-wrap items-center gap-4">
                   <Link
                     to={`/app?case=${study.slug}`}
-                    className="group mono inline-flex h-9 items-center gap-3 border border-[#64c8e7]/45 px-3.5 text-[8px] tracking-[0.14em] text-[#e5e7eb] uppercase transition-colors hover:bg-[#64c8e7]/10"
+                    className="group inline-flex min-h-11 items-center gap-3 border border-[#64c8e7]/45 px-3.5 text-[12px] text-[#e5e7eb] transition-colors hover:bg-[#64c8e7]/10"
                   >
                     Open area in workspace
                     <ArrowUpRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </Link>
                   <div className="flex flex-wrap gap-x-3 gap-y-1">
                     {study.references.map(reference => (
-                      <a key={reference.url} href={reference.url} target="_blank" rel="noreferrer" className="mono inline-flex items-center gap-1 text-[7.5px] tracking-[0.08em] text-[#6b7280] uppercase underline decoration-white/15 underline-offset-2 hover:text-[#c7d0d9]">
+                      <a key={reference.url} href={reference.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[11px] text-[#9ca3af] underline decoration-white/15 underline-offset-2 hover:text-[#c7d0d9]">
                         {reference.label} <ExternalLink className="h-2 w-2" />
                       </a>
                     ))}
@@ -99,8 +99,8 @@ export default function CaseStudies() {
                 </div>
 
                 <details className="mt-5 border border-white/[0.08] bg-[#080b0f]">
-                  <summary className="mono cursor-pointer px-3 py-2 text-[7.5px] tracking-[0.12em] text-[#8b96a3] uppercase">Reproduction parameters</summary>
-                  <dl className="space-y-1.5 border-t border-white/[0.07] px-3 py-2.5 text-[10px]">
+                  <summary className="cursor-pointer px-3 py-3 text-[12px] text-[#aab4bf]">Reproduction parameters</summary>
+                  <dl className="space-y-1.5 border-t border-white/[0.07] px-3 py-3 text-[11px]">
                     <Row label="AOI" value={`${study.aoi[0]}, ${study.aoi[1]}, ${study.aoi[2]}, ${study.aoi[3]}`} />
                     <Row label="Before" value={`${study.record.before.id} · ${formatDate(study.record.before.datetime)}`} />
                     <Row label="After" value={`${study.record.after.id} · ${formatDate(study.record.after.datetime)}`} />
@@ -117,8 +117,8 @@ export default function CaseStudies() {
       </div>
 
       <div className="mt-20 border-t border-white/[0.08] pt-8">
-        <p className="mono text-[9px] tracking-[0.18em] text-[#6b7280] uppercase">What “usable” means here</p>
-        <p className="mt-3 max-w-[760px] text-[12.5px] leading-[1.8] text-[#9ca3af]">
+        <p className="text-[14px] font-medium text-[#e5e7eb]">What “usable” means here</p>
+        <p className="mt-3 max-w-[760px] text-[14px] leading-[1.7] text-[#aab4bf]">
           The gate is a data-quality check, not an accuracy score. A comparison is marked usable when at least 65% of the selected window had valid, cloud-free observations in both acquisitions. This says nothing about whether the water classification is correct — only that there are enough observations to attempt one. Accuracy against an independent reference remains future work.
         </p>
       </div>
@@ -129,8 +129,8 @@ export default function CaseStudies() {
 function Cell({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
   return (
     <div className="border-r border-b border-white/[0.09] px-3 py-2.5">
-      <p className="mono text-[7px] tracking-[0.1em] text-[#6b7280] uppercase">{label}</p>
-      <p className={`mt-1 text-[13px] leading-tight tabular-nums ${accent ? "text-[#22d3ee]" : "text-[#e5e7eb]"}`}>{value}</p>
+      <p className="text-[11px] text-[#9ca3af]">{label}</p>
+      <p className={`mt-1 text-[15px] leading-tight tabular-nums ${accent ? "text-[#22d3ee]" : "text-[#e5e7eb]"}`}>{value}</p>
     </div>
   );
 }

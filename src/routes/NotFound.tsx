@@ -7,10 +7,8 @@ export default function NotFound() {
   return (
     <div className="min-h-screen bg-[#050608] text-[#f5f5f7]">
       <SiteNav />
-      <main className="relative flex min-h-[76svh] items-center overflow-hidden pt-[68px]">
-        <div className="pointer-events-none absolute inset-0 grid-lines opacity-40" />
-        <div className="pointer-events-none absolute -top-40 right-0 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(100,200,231,0.1),transparent_65%)]" />
-        <div className="landing-section relative w-full">
+      <main className="flex min-h-[76svh] items-center border-b border-white/[0.12] pt-[68px]">
+        <div className="landing-section w-full">
           <p className="eyebrow">Error 404 / No observation found</p>
           <h1 className="mt-6 text-[clamp(3rem,9vw,7rem)] leading-[0.9] font-medium tracking-[-0.055em]">
             Off the
