@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { SiteNav } from "./SiteNav";
-import { SiteFooter } from "./SiteFooter";
 
 export function PageShell({
   eyebrow,
@@ -87,7 +86,6 @@ export function PageShell({
           </div>
         </div>
       </main>
-      <SiteFooter />
     </div>
   );
 }

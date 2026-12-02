@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, Compass } from "lucide-react";
 import { SiteNav } from "@/components/site/SiteNav";
-import { SiteFooter } from "@/components/site/SiteFooter";
 
 export default function NotFound() {
   return (
@@ -32,7 +31,6 @@ export default function NotFound() {
           </div>
         </div>
       </main>
-      <SiteFooter />
     </div>
   );
 }

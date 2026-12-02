@@ -18,6 +18,13 @@ const CHAPTERS = [
   { end: 0.79, label: "FLOODPLAIN", image: "Actual Sentinel-2 before, after and analysis imagery of flooding in Sindh, Pakistan." },
   { end: 1, label: "DESTINATION", image: "The same illustrative spacecraft passes above Earth at the day-night boundary." },
 ];
+const DESTINATIONS = [
+  { to: "/case-studies", title: "Case studies", detail: "Four real flood windows, including one rejected acquisition." },
+  { to: "/methodology", title: "Methodology", detail: "How imagery becomes a measured surface-water extent." },
+  { to: "/research", title: "Research", detail: "Computed findings, validation, and the limits of the work." },
+  { to: "/data-sources", title: "Data sources", detail: "Imagery, maps, software, and attribution." },
+  { to: "/about", title: "About", detail: "The project's purpose, principles, and roadmap." },
+];
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 const easeOut = (value: number) => 1 - (1 - value) ** 2;
@@ -80,7 +87,37 @@ function Credits({ dialogRef }: { dialogRef: React.RefObject<HTMLDialogElement |
   );
 }
 
-function StaticExperience({ dialogRef }: { dialogRef: React.RefObject<HTMLDialogElement | null> }) {
+function ProjectIndex() {
+  return (
+    <section id="explore" className="cinematic-index" aria-labelledby="cinematic-index-title">
+      <div className="cinematic-index-inner">
+        <div className="cinematic-index-intro">
+          <span className="cinematic-eyebrow">SENTINEL / EXPLORE</span>
+          <h2 id="cinematic-index-title">Follow the evidence.</h2>
+          <p>Read the case studies, inspect the method and research, or work with the data yourself.</p>
+          <Link className="cinematic-index-app" to="/app">Open the workspace <span aria-hidden="true">↗</span></Link>
+        </div>
+        <nav className="cinematic-index-nav" aria-label="Explore Sentinel">
+          {DESTINATIONS.map((item, index) => (
+            <Link key={item.to} to={item.to} className="cinematic-index-link">
+              <span className="cinematic-index-number">{String(index + 1).padStart(2, "0")}</span>
+              <span className="cinematic-index-link-copy"><strong>{item.title}</strong><small>{item.detail}</small></span>
+              <span className="cinematic-index-arrow" aria-hidden="true">↗</span>
+            </Link>
+          ))}
+        </nav>
+      </div>
+    </section>
+  );
+}
+
+function StaticExperience({ dialogRef, startAtIndex = false }: { dialogRef: React.RefObject<HTMLDialogElement | null>; startAtIndex?: boolean }) {
+  useEffect(() => {
+    if (!startAtIndex) return;
+    const frame = requestAnimationFrame(() => document.getElementById("explore")?.scrollIntoView());
+    return () => cancelAnimationFrame(frame);
+  }, [startAtIndex]);
+
   const stills = [
     { image: POSTER, alt: "Illustrative Landsat 9 spacecraft above Earth", eyebrow: "01 — FLOOD OBSERVATION", title: "SENTINEL", text: "See floods from above. Compare satellite observations to understand where surface water has changed." },
     { image: "/media/landing/stills/exploration.webp", alt: "A close view of Landsat 9 above Earth", eyebrow: "02 — THE SPACECRAFT", title: "Every observation matters.", text: "Cloud cover, timing and resolution shape what an image can reveal." },
@@ -90,7 +127,7 @@ function StaticExperience({ dialogRef }: { dialogRef: React.RefObject<HTMLDialog
   ];
   return (
     <main className="cinematic-static">
-      <header className="cinematic-static-header"><span className="cinematic-brand">SENTINEL</span><Link to="/app">OPEN APP ↗</Link></header>
+      <header className="cinematic-static-header"><span className="cinematic-brand">SENTINEL</span><a href="#explore">SKIP INTRO ↓</a></header>
       {stills.map((scene, index) => (
         <section className="cinematic-static-scene" key={scene.eyebrow}>
           <img src={scene.image} alt={scene.alt} loading={index === 0 ? "eager" : "lazy"} />
@@ -99,10 +136,16 @@ function StaticExperience({ dialogRef }: { dialogRef: React.RefObject<HTMLDialog
             <span className="cinematic-eyebrow">{scene.eyebrow}</span>
             {index === 0 ? <h1>{scene.title}</h1> : <h2>{scene.title}</h2>}
             <p>{scene.text}</p>
-            {index === stills.length - 1 && <Link className="cinematic-cta" to="/app">Open Sentinel <span aria-hidden="true">↗</span></Link>}
+            {index === stills.length - 1 && (
+              <div className="cinematic-final-actions">
+                <Link className="cinematic-cta" to="/app">Open Sentinel <span aria-hidden="true">↗</span></Link>
+                <a className="cinematic-explore" href="#explore">Explore the project <span aria-hidden="true">↓</span></a>
+              </div>
+            )}
           </div>
         </section>
       ))}
+      <ProjectIndex />
       <button className="cinematic-static-credits" type="button" onClick={() => dialogRef.current?.showModal()}>Credits</button>
       <Credits dialogRef={dialogRef} />
     </main>
@@ -111,6 +154,7 @@ function StaticExperience({ dialogRef }: { dialogRef: React.RefObject<HTMLDialog
 
 export default function Landing() {
   const reduced = useReducedMotion();
+  const [skippedIntro, setSkippedIntro] = useState(false);
   const [filmSource] = useState(() => window.matchMedia("(max-width: 767px)").matches ? FILM.mobile : FILM.desktop);
   const [mediaFailed, setMediaFailed] = useState(false);
   const [ready, setReady] = useState(false);
@@ -123,7 +167,7 @@ export default function Landing() {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    if (reduced) return;
+    if (reduced || skippedIntro) return;
     let cancelled = false;
     let settled = 0;
     const complete = () => { settled += 1; if (!cancelled) setLoaded(settled); };
@@ -160,7 +204,7 @@ export default function Landing() {
     const revealTimeout = window.setTimeout(() => { if (!cancelled) setReady(true); }, 4000);
     const failureTimeout = window.setTimeout(() => { if (!cancelled && !videoLoaded) setMediaFailed(true); }, 8000);
     return () => { cancelled = true; stopWaiting(); window.clearTimeout(revealTimeout); window.clearTimeout(failureTimeout); };
-  }, [reduced]);
+  }, [reduced, skippedIntro]);
 
   useEffect(() => {
     if (!ready) return;
@@ -169,7 +213,7 @@ export default function Landing() {
   }, [ready]);
 
   useEffect(() => {
-    if (reduced || mediaFailed || !filmReady || !stageRef.current || !filmRef.current) return;
+    if (reduced || mediaFailed || skippedIntro || !filmReady || !stageRef.current || !filmRef.current) return;
     const stage = stageRef.current;
     const video = filmRef.current;
     video.pause();
@@ -210,9 +254,9 @@ export default function Landing() {
       tween.scrollTrigger?.kill();
       tween.kill();
     };
-  }, [filmReady, reduced, mediaFailed]);
+  }, [filmReady, reduced, mediaFailed, skippedIntro]);
 
-  if (reduced || mediaFailed) return <StaticExperience dialogRef={dialogRef} />;
+  if (reduced || mediaFailed || skippedIntro) return <StaticExperience dialogRef={dialogRef} startAtIndex={skippedIntro} />;
 
   const chapterIndex = CHAPTERS.findIndex((chapter) => progress < chapter.end);
   const chapter = CHAPTERS[chapterIndex < 0 ? 4 : chapterIndex];
@@ -230,7 +274,7 @@ export default function Landing() {
         <header className="cinematic-header">
           <span className="cinematic-header-left">FLOOD OBSERVATION</span>
           <span className="cinematic-brand">SENTINEL</span>
-          <Link className="cinematic-skip" to="/app">SKIP INTRO <span aria-hidden="true">↗</span></Link>
+          <a className="cinematic-skip" href="#explore" onClick={event => { event.preventDefault(); setSkippedIntro(true); }}>SKIP INTRO <span aria-hidden="true">↓</span></a>
         </header>
 
         <div className="cinematic-progress" aria-label={`${percent}% through introduction`}>
@@ -277,7 +321,10 @@ export default function Landing() {
           <span className="cinematic-eyebrow">05 — A NEW PERSPECTIVE</span>
           <h2><span>See floods</span><span>clearly.</span></h2>
           <p>Explore surface-water change with Sentinel.</p>
-          <Link className="cinematic-cta" to="/app" style={reveal(progress, 0.95, 0.96, 1.01, 1.02)} tabIndex={finalActive ? 0 : -1} aria-hidden={!finalActive}>Open Sentinel <span aria-hidden="true">↗</span></Link>
+          <div className="cinematic-final-actions" style={reveal(progress, 0.95, 0.96, 1.01, 1.02)}>
+            <Link className="cinematic-cta" to="/app" tabIndex={finalActive ? 0 : -1}>Open Sentinel <span aria-hidden="true">↗</span></Link>
+            <a className="cinematic-explore" href="#explore" tabIndex={finalActive ? 0 : -1}>Explore the project <span aria-hidden="true">↓</span></a>
+          </div>
         </div>
 
         <div className="cinematic-chapter">{String(Math.max(0, chapterIndex) + 1).padStart(2, "0")} / 05 — {chapter.label}</div>
@@ -285,12 +332,13 @@ export default function Landing() {
         <button className="cinematic-credits-link" type="button" onClick={() => dialogRef.current?.showModal()} style={{ opacity: progress >= 0.88 ? 1 : 0, pointerEvents: progress >= 0.88 ? "auto" : "none" }} tabIndex={progress >= 0.88 ? 0 : -1}>Credits</button>
 
         {showLoader && <div className={`cinematic-loading${ready ? " is-ready" : ""}`} role="status" aria-label="Initializing experience">
-          <Link to="/app" className="cinematic-loading-skip">SKIP INTRO ↗</Link>
+          <a href="#explore" className="cinematic-loading-skip" onClick={event => { event.preventDefault(); setSkippedIntro(true); }}>SKIP INTRO ↓</a>
           <span className="cinematic-brand">SENTINEL</span>
           <div className="cinematic-loading-track"><span style={{ width: `${(loaded / 5) * 100}%` }} /></div>
           <span className="cinematic-eyebrow">INITIALIZING EXPERIENCE</span>
         </div>}
       </section>
+      <ProjectIndex />
       <Credits dialogRef={dialogRef} />
     </main>
   );
