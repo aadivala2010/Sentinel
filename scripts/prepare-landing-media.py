@@ -130,6 +130,13 @@ def main() -> None:
         "credit": "NASA's Goddard Space Flight Center; visualization by Ross K. Walter (SSAI)",
         "sourcePage": "https://svs.gsfc.nasa.gov/14858/",
         "usage": "Illustrative Landsat 9 animation. Sentinel analyzes Copernicus Sentinel-2 imagery. NASA and USGS do not endorse Sentinel.",
+        "model": {
+            "filename": "landsat-9.glb",
+            "sourceUrl": "https://assets.science.nasa.gov/content/dam/science/missions/landsat/2026/05/Landsat9Kit_Assembled_final.glb",
+            "sourcePage": "https://science.nasa.gov/mission/landsat/outreach/landsat-9-3d-model/",
+            "bytes": (ROOT / "public" / "models" / "landsat-9.glb").stat().st_size,
+            "usage": "Illustrative NASA 3D model. Sentinel flood analysis uses Copernicus Sentinel-2 imagery.",
+        },
         "film": {
             "transitionSeconds": TRANSITION_SECONDS,
             "shotOrder": [shot[0] for shot in SHOTS],
