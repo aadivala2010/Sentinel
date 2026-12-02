@@ -19,11 +19,10 @@ const CHAPTERS = [
   { end: 1, label: "DESTINATION", image: "The same illustrative spacecraft passes above Earth at the day-night boundary." },
 ];
 const DESTINATIONS = [
-  { to: "/case-studies", title: "Case studies", detail: "Four real flood windows, including one rejected acquisition." },
-  { to: "/methodology", title: "Methodology", detail: "How imagery becomes a measured surface-water extent." },
-  { to: "/research", title: "Research", detail: "Computed findings, validation, and the limits of the work." },
-  { to: "/data-sources", title: "Data sources", detail: "Imagery, maps, software, and attribution." },
-  { to: "/about", title: "About", detail: "The project's purpose, principles, and roadmap." },
+  { to: "/methodology", title: "How it works" },
+  { to: "/research", title: "What the evidence supports" },
+  { to: "/data-sources", title: "Where the data comes from" },
+  { to: "/about", title: "About the project" },
 ];
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
@@ -91,21 +90,31 @@ function ProjectIndex() {
   return (
     <section id="explore" className="cinematic-index" aria-labelledby="cinematic-index-title">
       <div className="cinematic-index-inner">
-        <div className="cinematic-index-intro">
-          <span className="cinematic-eyebrow">SENTINEL / EXPLORE</span>
-          <h2 id="cinematic-index-title">Follow the evidence.</h2>
-          <p>Read the case studies, inspect the method and research, or work with the data yourself.</p>
-          <Link className="cinematic-index-app" to="/app">Open the workspace <span aria-hidden="true">↗</span></Link>
-        </div>
         <nav className="cinematic-index-nav" aria-label="Explore Sentinel">
-          {DESTINATIONS.map((item, index) => (
+          {DESTINATIONS.map(item => (
             <Link key={item.to} to={item.to} className="cinematic-index-link">
-              <span className="cinematic-index-number">{String(index + 1).padStart(2, "0")}</span>
-              <span className="cinematic-index-link-copy"><strong>{item.title}</strong><small>{item.detail}</small></span>
+              <span className="cinematic-index-link-copy"><strong>{item.title}</strong></span>
               <span className="cinematic-index-arrow" aria-hidden="true">↗</span>
             </Link>
           ))}
         </nav>
+        <div className="cinematic-index-heading">
+          <h2 id="cinematic-index-title">Start with a real flood case.</h2>
+          <p>See the observations first, then inspect how the result was measured.</p>
+        </div>
+        <div className="cinematic-index-feature">
+          <Link to="/case-studies/sindh-2022" className="cinematic-index-image" aria-label="Explore the Sindh, Pakistan case study">
+            <span className="cinematic-index-image-half"><img src="/case-studies/sindh-2022/before.jpg" alt="Selected area in Sindh before the 2022 monsoon floods" width="1200" height="800" loading="lazy" /><span>Before</span></span>
+            <span className="cinematic-index-image-half"><img src="/case-studies/sindh-2022/after.jpg" alt="The same selected area in Sindh during the 2022 floods" width="1200" height="800" loading="lazy" /><span>After</span></span>
+            <span className="cinematic-index-image-caption">Sindh, Pakistan · June–September 2022 · Copernicus Sentinel-2</span>
+          </Link>
+          <div className="cinematic-index-intro">
+            <h3>Sindh, Pakistan</h3>
+            <p>Compare two satellite observations of the same selected area. Then see the measured change, the source images, and what the analysis cannot establish.</p>
+            <Link className="cinematic-index-primary" to="/case-studies/sindh-2022">Explore the Sindh case <span aria-hidden="true">↗</span></Link>
+            <Link className="cinematic-index-app" to="/app">Analyze another area <span aria-hidden="true">↗</span></Link>
+          </div>
+        </div>
       </div>
     </section>
   );

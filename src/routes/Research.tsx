@@ -24,12 +24,32 @@ const rejected = studies.find(study => study.status === "unsuitable");
 export default function Research() {
   return (
     <PageShell
-      eyebrow="Research / Working notes"
-      title={<>What this platform can <br />and cannot claim.</>}
-      intro={
-        <p>
-          SENTINEL is a methods-first research project. Its purpose is to make a satellite-to-area workflow inspectable, reproducible and honest about uncertainty — not to present another unvalidated flood map as ground truth. This page separates what has actually been computed from what is still planned.
-        </p>
+      wide
+      hero={
+        <div className="mx-auto max-w-[1440px] px-6 pb-10 pt-14 md:px-10 md:pb-16 md:pt-20">
+          <div className="grid gap-7 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-12">
+            <div>
+              <h1 className="text-[clamp(2.5rem,4.6vw,4.2rem)] leading-[1.06] font-medium tracking-[-0.045em]">Evidence and limits</h1>
+              <p className="mt-5 max-w-[800px] text-[17px] leading-[1.65] text-[#c7d2d6]">Four historical windows were processed. Three had enough clear observations to report a result; one was rejected.</p>
+            </div>
+            <p className="border-l-2 border-[#fbbf74] pl-5 text-[16px] leading-[1.6] text-[#f4c995] lg:self-center">{validation.iou == null ? "Independent accuracy comparison is pending." : "One independent comparison has been calculated. It cannot establish accuracy across other places or seasons."}</p>
+          </div>
+          <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_210px] lg:gap-12">
+            <div className="divide-y divide-white/15 border-y border-white/15">
+              {studies.map(study => (
+                <Link key={study.slug} to={`/case-studies/${study.slug}`} className="group grid gap-4 py-4 sm:grid-cols-[160px_minmax(0,1fr)] sm:items-center sm:gap-7">
+                  <img src={study.images.after} alt="" width="160" height="100" loading="lazy" className="aspect-[8/5] w-full object-cover sm:w-[160px]" />
+                  <span className="min-w-0">
+                    <strong className="block text-[19px] font-medium text-[#e9f0f1] group-hover:text-[#8ee2e4]">{study.shortTitle}</strong>
+                    <span className={`mt-1 block text-[14px] ${study.status === "unsuitable" ? "text-[#f4c995]" : "text-[#aab9c0]"}`}>{study.status === "unsuitable" ? "Rejected: insufficient observation coverage" : "Usable observation · selected area"}</span>
+                  </span>
+                </Link>
+              ))}
+            </div>
+            <p className="border-t border-white/15 pt-4 text-[14px] leading-[1.7] text-[#b5c3c8]">These are selected observation windows, not complete flood extents. “Usable” describes coverage, not classification accuracy.</p>
+          </div>
+          <Link to="/case-studies" className="mt-5 inline-flex min-h-11 items-center text-[14px] text-[#8ee2e4] underline underline-offset-4 hover:text-white">Explore the cases</Link>
+        </div>
       }
     >
       <ArticleSection id="question" index="01" title="Research question">
@@ -54,12 +74,12 @@ export default function Research() {
           rows={studies.map(study => [
             <span key="name">
               {study.shortTitle}
-              <span className="mt-0.5 block text-[11px] text-[#9ca3af]">{study.eventDate}</span>
+              <span className="mt-0.5 block text-[13px] text-[#aab9c0]">{study.eventDate}</span>
             </span>,
             <span key="status" className={study.status === "unsuitable" ? "text-[#fb923c]" : "text-[#34d399]"}>
               {study.status === "unsuitable" ? "Rejected" : "Usable"}
             </span>,
-            <span key="scenes" className="mono text-[10px]">
+            <span key="scenes" className="mono text-[12px]">
               {study.record.before.id}
               <br />→ {study.record.after.id}
             </span>,
@@ -83,8 +103,8 @@ export default function Research() {
       <ArticleSection id="claims" index="03" title="Claims, carefully bounded">
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="border border-[#34d399]/25 bg-[#34d399]/[0.035] p-4">
-            <p className="mono text-[8px] tracking-[0.14em] text-[#34d399] uppercase">Supported by this work</p>
-            <ul className="mt-3 space-y-2 text-[12px] leading-relaxed">
+            <p className="text-[14px] font-medium text-[#34d399]">Supported by this work</p>
+            <ul className="mt-3 space-y-2 text-[14px] leading-relaxed">
               <li>Two-date NDWI/MNDWI classification can be run end to end in a browser on public COGs, without a server-side processing account.</li>
               <li>The computed new-water area is reproducible from the published scene pair and settings, subject to archive availability.</li>
               <li>Threshold choice materially changes the extent; the sensitivity band makes that dependence visible.</li>
@@ -92,8 +112,8 @@ export default function Research() {
             </ul>
           </div>
           <div className="border border-[#fb923c]/25 bg-[#fb923c]/[0.035] p-4">
-            <p className="mono text-[8px] tracking-[0.14em] text-[#fb923c] uppercase">Not supported</p>
-            <ul className="mt-3 space-y-2 text-[12px] leading-relaxed">
+            <p className="text-[14px] font-medium text-[#fb923c]">Not supported</p>
+            <ul className="mt-3 space-y-2 text-[14px] leading-relaxed">
               <li>That the detected extent is correct across events. {validation.iou == null ? "The independent comparison has not been calculated yet." : "The single-event comparison cannot establish general accuracy."}</li>
               <li>That the area equals the peak flood, the inundation depth, or the number of affected people.</li>
               <li>That infrastructure shown as intersecting water is damaged or impassable.</li>
@@ -163,10 +183,10 @@ IoU       = TP / (TP + FP + FN)`}</Formula>
             ["Document operational latency", "Measure time from acquisition to usable result on realistic connections, including range-request and decoding costs."],
           ].map(([title, body], i) => (
             <li key={title} className="flex gap-4 border-b border-white/[0.07] pb-3 last:border-b-0">
-              <span className="mono shrink-0 pt-0.5 text-[9px] text-[#64c8e7]">{String(i + 1).padStart(2, "0")}</span>
+              <span className="shrink-0 pt-0.5 text-[13px] text-[#8ee2e4]">{String(i + 1).padStart(2, "0")}</span>
               <div>
                 <p className="text-[13px] text-[#e5e7eb]">{title}</p>
-                <p className="mt-1 text-[12.5px] leading-[1.7]">{body}</p>
+                <p className="mt-1 text-[14px] leading-[1.7]">{body}</p>
               </div>
             </li>
           ))}
@@ -181,9 +201,9 @@ IoU       = TP / (TP + FP + FN)`}</Formula>
           The experiment uses Sentinel-2 MSI Level-2A green, near-infrared and shortwave-infrared reflectance, with the scene classification layer for cloud and missing-pixel rejection. The published cases use zero NDWI/MNDWI thresholds, a 3 × 3 majority filter and a 20 m requested grid; the five-point threshold sweep exposes parameter dependence. Reproduce a case with <code>npm run cases</code>, then run the documented Thessaly comparison script to calculate common-grid agreement.
         </p>
         <div className="flex flex-wrap gap-3">
-          <Link to="/case-studies" className="mono inline-flex h-9 items-center border border-[#64c8e7]/45 px-3.5 text-[8px] tracking-[0.14em] text-[#e5e7eb] uppercase hover:bg-[#64c8e7]/10">Review the cases</Link>
-          <Link to="/methodology" className="mono inline-flex h-9 items-center border border-white/15 px-3.5 text-[8px] tracking-[0.14em] text-[#9ca3af] uppercase hover:text-white">Read the method</Link>
-          <Link to="/data-sources" className="mono inline-flex h-9 items-center border border-white/15 px-3.5 text-[8px] tracking-[0.14em] text-[#9ca3af] uppercase hover:text-white">Check the sources</Link>
+          <Link to="/case-studies" className="inline-flex min-h-11 items-center border border-[#41c6ce]/60 px-4 text-[14px] text-[#e9f0f1] hover:bg-[#41c6ce]/10">Review the cases</Link>
+          <Link to="/methodology" className="inline-flex min-h-11 items-center border border-white/15 px-4 text-[14px] text-[#b5c3c8] hover:text-white">Read the method</Link>
+          <Link to="/data-sources" className="inline-flex min-h-11 items-center border border-white/15 px-4 text-[14px] text-[#b5c3c8] hover:text-white">Check the sources</Link>
         </div>
       </ArticleSection>
     </PageShell>

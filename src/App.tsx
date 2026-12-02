@@ -6,7 +6,8 @@ const AppPage = lazy(() => import("./routes/AppPage"));
 const Methodology = lazy(() => import("./routes/Methodology"));
 const Research = lazy(() => import("./routes/Research"));
 const DataSources = lazy(() => import("./routes/DataSources"));
-const CaseStudies = lazy(() => import("./routes/CaseStudies"));
+const CaseStudyDetail = lazy(() => import("./routes/CaseStudyDetail"));
+const CaseStudyIndex = lazy(() => import("./routes/CaseStudyIndex"));
 const About = lazy(() => import("./routes/About"));
 const NotFound = lazy(() => import("./routes/NotFound"));
 
@@ -40,7 +41,8 @@ export default function App() {
           <Route path="/methodology" element={<Methodology />} />
           <Route path="/research" element={<Research />} />
           <Route path="/data-sources" element={<DataSources />} />
-          <Route path="/case-studies" element={<CaseStudies />} />
+          <Route path="/case-studies" element={<CaseStudyIndex />} />
+          <Route path="/case-studies/:slug" element={<CaseStudyDetail />} />
           <Route path="/about" element={<About />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

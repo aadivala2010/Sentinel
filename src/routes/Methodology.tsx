@@ -1,16 +1,45 @@
 import { Link } from "react-router-dom";
 import { PageShell } from "@/components/site/PageShell";
 import { ArticleSection, Callout, DataTable, Formula } from "@/components/site/Article";
+import { featuredStudy } from "@/content/caseStudies";
+import { formatArea, formatPercent } from "@/lib/utils";
 
 export default function Methodology() {
   return (
     <PageShell
-      eyebrow="Methodology / v1.0"
-      title={<>How a satellite image <br />becomes a measured extent.</>}
-      intro={
-        <p>
-          SENTINEL compares two Sentinel-2 Level-2A acquisitions over the same area on the same projected grid. Water is identified from surface reflectance, clouds and missing data are excluded rather than filled, and every reported area comes from counting raster cells. This page documents that chain end to end, including where it is weak.
-        </p>
+      wide
+      hero={
+        <div className="mx-auto max-w-[1440px] px-6 pb-10 pt-14 md:px-10 md:pb-16 md:pt-20">
+          <h1 className="max-w-[1080px] text-[clamp(2.5rem,4.6vw,4.2rem)] leading-[1.06] font-medium tracking-[-0.045em]">How Sentinel measures new surface water</h1>
+          <p className="mt-5 max-w-[820px] text-[17px] leading-[1.65] text-[#c7d2d6]">It compares two optical satellite observations of the same area. Cloud and missing pixels are excluded before water is counted.</p>
+          <ol className="mt-10 divide-y divide-white/15 border-y border-white/15 lg:grid lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+            <li className="py-5 lg:pr-5">
+              <p className="text-[15px] font-medium"><span className="mr-2 text-[#8ee2e4]">1.</span> Choose two images</p>
+              <div className="mt-4 grid grid-cols-2 gap-1">
+                <img src={featuredStudy.images.before} alt="Sindh before observation" width="300" height="180" loading="eager" className="aspect-[4/3] w-full object-cover" />
+                <img src={featuredStudy.images.after} alt="Sindh after observation" width="300" height="180" loading="eager" className="aspect-[4/3] w-full object-cover" />
+              </div>
+              <p className="mt-3 text-[13px] leading-relaxed text-[#aab9c0]">The same selected Sindh area, before and during the 2022 floods.</p>
+            </li>
+            <li className="py-5 lg:px-5">
+              <p className="text-[15px] font-medium"><span className="mr-2 text-[#8ee2e4]">2.</span> Check what is visible</p>
+              <div className="mt-7 text-[33px] leading-none font-medium tabular-nums">{formatPercent(featuredStudy.record.stats.validCoverage)}</div>
+              <div className="mt-4 h-2 bg-white/15"><div className="h-full bg-[#41c6ce]" style={{ width: `${featuredStudy.record.stats.validCoverage * 100}%` }} /></div>
+              <p className="mt-3 text-[13px] leading-relaxed text-[#aab9c0]">Usable coverage in this selected case. Missing and cloudy cells are not treated as land.</p>
+            </li>
+            <li className="py-5 lg:px-5">
+              <p className="text-[15px] font-medium"><span className="mr-2 text-[#8ee2e4]">3.</span> Compare water</p>
+              <img src={featuredStudy.images.overlay} alt="Sindh satellite image with computed water classes overlaid" width="300" height="180" loading="lazy" className="mt-4 aspect-[8/5] w-full object-cover" />
+              <p className="mt-3 text-[13px] leading-relaxed text-[#aab9c0]">The same water rule is applied to both dates on one grid.</p>
+            </li>
+            <li className="py-5 lg:pl-5">
+              <p className="text-[15px] font-medium"><span className="mr-2 text-[#8ee2e4]">4.</span> Count observed cells</p>
+              <div className="mt-7 text-[33px] leading-none font-medium text-[#8ee2e4] tabular-nums">{formatArea(featuredStudy.record.stats.newWaterAreaKm2)}</div>
+              <p className="mt-4 text-[13px] leading-relaxed text-[#aab9c0]">Newly classified water in this selected Sindh window. This is not the full flood extent.</p>
+            </li>
+          </ol>
+          <p className="mt-6 max-w-[970px] border-l-2 border-[#fbbf74] pl-4 text-[14px] leading-[1.65] text-[#f4c995]">A detected water pixel is a spectral observation. It does not establish flood depth, damage, or danger. The technical choices and failure cases are documented below.</p>
+        </div>
       }
     >
       <ArticleSection id="overview" index="01" title="Pipeline overview">
@@ -26,10 +55,10 @@ export default function Methodology() {
             ["Report", "Areas are summed from projected cells; reliability, agreement, threshold sensitivity and exports are produced."],
           ].map(([title, body], i) => (
             <li key={title} className="flex gap-4 border-b border-white/[0.07] pb-3 last:border-b-0">
-              <span className="mono shrink-0 pt-0.5 text-[9px] text-[#64c8e7]">{String(i + 1).padStart(2, "0")}</span>
+              <span className="shrink-0 pt-0.5 text-[13px] text-[#8ee2e4]">{String(i + 1).padStart(2, "0")}</span>
               <div>
                 <p className="text-[13px] text-[#e5e7eb]">{title}</p>
-                <p className="mt-1 text-[12.5px] leading-[1.7]">{body}</p>
+                <p className="mt-1 text-[14px] leading-[1.7]">{body}</p>
               </div>
             </li>
           ))}
@@ -189,7 +218,7 @@ area_km2      = cells × cell_area_km2`}</Formula>
       </ArticleSection>
 
       <ArticleSection id="references" index="10" title="References">
-        <ul className="space-y-2.5 text-[12.5px]">
+        <ul className="space-y-2.5 text-[14px]">
           {[
             ["McFeeters, S. K. (1996). The use of the Normalized Difference Water Index (NDWI) in the delineation of open water features. International Journal of Remote Sensing, 17(7), 1425–1432.", "https://doi.org/10.1080/01431169608948714"],
             ["Xu, H. (2006). Modification of normalised difference water index (NDWI) to enhance open water features in remotely sensed imagery. International Journal of Remote Sensing, 27(14), 3025–3033.", "https://doi.org/10.1080/01431160600589179"],

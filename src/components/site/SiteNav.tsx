@@ -5,10 +5,10 @@ import { Logo } from "./Logo";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { to: "/case-studies", label: "Case studies" },
-  { to: "/methodology", label: "Methodology" },
-  { to: "/research", label: "Research" },
-  { to: "/data-sources", label: "Data sources" },
+  { to: "/case-studies", label: "Cases" },
+  { to: "/methodology", label: "How it works" },
+  { to: "/research", label: "Evidence" },
+  { to: "/data-sources", label: "Data & credits" },
   { to: "/about", label: "About" },
 ];
 
@@ -32,9 +32,10 @@ export function SiteNav() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-500",
-        scrolled ? "border-b border-white/[0.12] bg-[#050608]/95" : "border-b border-transparent",
+        scrolled ? "border-b border-white/[0.12] bg-[#071118]/95" : "border-b border-transparent bg-[#071118]",
       )}
     >
+      <a href="#site-main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:bg-[#e9f0f1] focus:px-4 focus:py-2 focus:text-[#071118]">Skip to content</a>
       <div className="mx-auto flex h-[68px] max-w-[1440px] items-center justify-between px-6 md:px-10">
         <Link to="/" className="relative z-10 flex items-center" aria-label="SENTINEL home" onClick={() => setOpen(false)}>
           <Logo />
@@ -47,7 +48,7 @@ export function SiteNav() {
               to={link.to}
               className={({ isActive }) => cn(
                 "text-[13px] transition-colors duration-200",
-                isActive ? "text-[#f5f5f7]" : "text-[#9ca3af] hover:text-[#f5f5f7]",
+                isActive ? "text-[#41c6ce] underline underline-offset-8" : "text-[#b5c3c8] hover:text-[#f5f5f7]",
               )}
             >
               {link.label}
@@ -55,9 +56,9 @@ export function SiteNav() {
           ))}
           <Link
             to="/app"
-            className="group ml-2 inline-flex h-10 items-center gap-2 border border-white/20 px-4 text-[12px] text-[#f5f5f7] transition-colors hover:border-[var(--accent)]/60 hover:bg-[var(--accent)]/10"
+            className="group ml-2 inline-flex h-10 items-center gap-2 border border-[#41c6ce]/60 px-4 text-[13px] text-[#e9f0f1] transition-colors hover:bg-[#41c6ce]/10"
           >
-            Launch app
+            Open workspace
             <ArrowUpRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </nav>
@@ -75,14 +76,14 @@ export function SiteNav() {
       </div>
 
       {open && (
-        <div id="mobile-nav" className="fixed inset-0 top-[68px] z-40 flex flex-col justify-between overflow-y-auto bg-[#050608] px-6 pb-10 pt-8 lg:hidden">
+        <div id="mobile-nav" className="fixed inset-0 top-[68px] z-40 flex flex-col justify-between overflow-y-auto bg-[#071118] px-6 pb-10 pt-8 lg:hidden">
           <nav className="flex flex-col gap-1" aria-label="Mobile">
             {links.map((link, i) => (
               <NavLink
                 key={link.to}
                 to={link.to}
                 onClick={() => setOpen(false)}
-                className="flex items-baseline justify-between border-b border-white/[0.07] py-5 text-[26px] tracking-[-0.03em] text-[#f5f5f7]"
+                className={({ isActive }) => cn("flex items-baseline justify-between border-b border-white/[0.07] py-5 text-[26px] tracking-[-0.03em]", isActive ? "text-[#41c6ce]" : "text-[#f5f5f7]")}
               >
                 {link.label}
                 <span className="mono text-[9px] text-[#6b7280]">0{i + 1}</span>
@@ -92,9 +93,9 @@ export function SiteNav() {
           <Link
             to="/app"
             onClick={() => setOpen(false)}
-            className="flex h-13 items-center justify-between border border-[var(--accent)] bg-[var(--accent)] px-5 py-4 text-[12px] font-medium tracking-[0.14em] uppercase text-[#04212b]"
+            className="flex min-h-13 items-center justify-between border border-[#41c6ce] bg-[#41c6ce] px-5 py-4 text-[14px] font-medium text-[#04212b]"
           >
-            Launch SENTINEL
+            Open workspace
             <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>

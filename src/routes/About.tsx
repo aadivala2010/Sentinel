@@ -1,16 +1,35 @@
 import { Link } from "react-router-dom";
 import { PageShell } from "@/components/site/PageShell";
 import { ArticleSection, Callout } from "@/components/site/Article";
+import { featuredStudy } from "@/content/caseStudies";
 
 export default function About() {
   return (
     <PageShell
-      eyebrow="About / Independence"
-      title={<>An instrument for looking, <br />not an oracle for deciding.</>}
-      intro={
-        <p>
-          SENTINEL is an independent, open-science Earth observation project. It exists to show that a careful satellite analysis can be transparent, reproducible and free — and to be explicit about the point where a spectral measurement stops being a fact about people.
-        </p>
+      wide
+      hero={
+        <div className="mx-auto grid max-w-[1440px] gap-8 px-6 pb-10 pt-14 md:px-10 md:pb-16 md:pt-20 lg:grid-cols-[minmax(280px,0.68fr)_minmax(0,1.32fr)] lg:gap-14">
+          <div className="flex flex-col justify-between">
+            <div>
+              <h1 className="max-w-[540px] text-[clamp(2.5rem,4.4vw,4rem)] leading-[1.06] font-medium tracking-[-0.045em]">Why Sentinel exists</h1>
+              <p className="mt-6 max-w-[500px] text-[17px] leading-[1.65] text-[#c7d2d6]">Sentinel is an independent project by Aadi Vala. It makes the steps behind a satellite water map visible.</p>
+            </div>
+            <div className="mt-10 text-[14px] leading-[1.6]">
+              <p className="text-[#e9f0f1]">Aadi Vala · Creator</p>
+              <a href="https://github.com/aadivala2010" target="_blank" rel="noreferrer" className="mt-1 inline-flex min-h-10 items-center text-[#8ee2e4] underline underline-offset-4 hover:text-white">View public work on GitHub</a>
+            </div>
+          </div>
+          <div>
+            <figure>
+              <img src={featuredStudy.images.after} alt="Satellite view of the selected Sindh case area during the 2022 floods" width="1200" height="800" loading="eager" className="aspect-[16/9] w-full object-cover" />
+              <figcaption className="mt-2 text-[13px] leading-relaxed text-[#aab9c0]">Sindh, Pakistan · 10 September 2022 · Copernicus Sentinel-2 Level-2A. <Link to={`/case-studies/${featuredStudy.slug}`} className="text-[#8ee2e4] underline underline-offset-4">Explore this case</Link></figcaption>
+            </figure>
+            <div className="mt-8 grid gap-7 border-t border-white/15 pt-7 sm:grid-cols-2">
+              <div><h2 className="text-[20px] font-medium">The problem</h2><p className="mt-2 text-[14px] leading-[1.7] text-[#b5c3c8]">A flood map can hide which image, cloud mask, and threshold shaped its outline. Sentinel keeps those choices visible.</p></div>
+              <div><h2 className="text-[20px] font-medium">The scope</h2><p className="mt-2 text-[14px] leading-[1.7] text-[#b5c3c8]">It observes surface water in selected areas. It does not forecast floods or assess depth, damage, or danger.</p></div>
+            </div>
+          </div>
+        </div>
       }
     >
       <ArticleSection id="why" index="01" title="Why this exists">
@@ -37,7 +56,7 @@ export default function About() {
           ].map(([title, body]) => (
             <div key={title} className="grid gap-2 border-b border-white/[0.07] pb-4 last:border-b-0 sm:grid-cols-[190px_1fr] sm:gap-6">
               <h3 className="text-[13px] text-[#e5e7eb]">{title}</h3>
-              <p className="text-[12.5px] leading-[1.75]">{body}</p>
+              <p className="text-[14px] leading-[1.75]">{body}</p>
             </div>
           ))}
         </div>
@@ -95,15 +114,15 @@ export default function About() {
             ["Accessibility", "Add richer screen-reader descriptions of map layers and a keyboard-operated polygon editor."],
           ].map(([title, body], i) => (
             <li key={title} className="flex gap-4 border-b border-white/[0.07] pb-3 last:border-b-0">
-              <span className="mono shrink-0 pt-0.5 text-[9px] text-[#64c8e7]">{String(i + 1).padStart(2, "0")}</span>
+              <span className="shrink-0 pt-0.5 text-[13px] text-[#8ee2e4]">{String(i + 1).padStart(2, "0")}</span>
               <div>
                 <p className="text-[13px] text-[#e5e7eb]">{title}</p>
-                <p className="mt-1 text-[12.5px] leading-[1.7]">{body}</p>
+                <p className="mt-1 text-[14px] leading-[1.7]">{body}</p>
               </div>
             </li>
           ))}
         </ol>
-        <p className="mt-5 text-[12px] text-[#6b7280]">
+        <p className="mt-5 text-[13px] text-[#aab9c0]">
           Items on this list are intentions, not delivered features.
         </p>
       </ArticleSection>

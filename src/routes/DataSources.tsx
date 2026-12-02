@@ -2,26 +2,43 @@ import { Link } from "react-router-dom";
 import { ExternalLink } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
 import { ArticleSection, Callout, DataTable } from "@/components/site/Article";
+import { featuredStudy } from "@/content/caseStudies";
 
 export default function DataSources() {
   return (
     <PageShell
-      eyebrow="Data sources / Attribution"
-      title={<>Public data, <br />named and linked.</>}
-      intro={
-        <p>
-          SENTINEL uses free, open Earth observation and mapping services. This page records every external dependency, what it is used for, how it is accessed and the attribution it requires. No paid API, proprietary imagery or commercial geocoder is involved.
-        </p>
+      wide
+      hero={
+        <div className="mx-auto max-w-[1440px] px-6 pb-10 pt-14 md:px-10 md:pb-16 md:pt-20">
+          <h1 className="text-[clamp(2.5rem,4.6vw,4.2rem)] leading-[1.06] font-medium tracking-[-0.045em]">Where the data comes from</h1>
+          <p className="mt-5 max-w-[860px] text-[17px] leading-[1.65] text-[#c7d2d6]">Satellite observations, scene search, image files, and map context come from different public providers. Here is what each one contributes.</p>
+          <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(260px,0.7fr)_minmax(0,1.3fr)] lg:gap-12">
+            <dl className="divide-y divide-white/15 border-y border-white/15">
+              <Provider name="Sentinel-2" source="European Union / ESA" role="Optical satellite observations" />
+              <Provider name="Earth Search" source="Element 84" role="Searches scene metadata" />
+              <Provider name="AWS Open Data" role="Hosts the image files" />
+              <Provider name="OpenStreetMap contributors" role="Map and place context" />
+            </dl>
+            <div>
+              <figure>
+                <img src={featuredStudy.images.after} alt="Copernicus Sentinel-2 observation of the selected Sindh case area" width="1200" height="800" loading="eager" className="aspect-[16/9] w-full object-cover" />
+                <figcaption className="mt-2 text-[13px] leading-relaxed text-[#aab9c0]">Sindh, Pakistan · Copernicus Sentinel-2 Level-2A, European Union / ESA. <Link to={`/case-studies/${featuredStudy.slug}`} className="text-[#8ee2e4] underline underline-offset-4">View the case</Link></figcaption>
+              </figure>
+              <p className="mt-6 border-l-2 border-[#fbbf74] pl-4 text-[14px] leading-[1.7] text-[#c7d2d6]">Your browser contacts public services when you use the site. Those providers receive your IP address and request metadata as part of normal web requests.</p>
+              <a href="#imagery" className="mt-5 inline-flex min-h-11 items-center text-[14px] text-[#8ee2e4] underline underline-offset-4 hover:text-white">Full attribution and terms</a>
+            </div>
+          </div>
+        </div>
       }
     >
       <ArticleSection id="imagery" index="01" title="Satellite imagery">
         <div className="border border-white/[0.1] bg-[#080b0f] p-4">
-          <p className="mono text-[8px] tracking-[0.16em] text-[#64c8e7] uppercase">Primary observation</p>
+          <p className="text-[13px] font-medium text-[#8ee2e4]">Primary observation</p>
           <h3 className="mt-2 text-[16px] text-[#f5f5f7]">Sentinel-2 Level-2A</h3>
-          <p className="mt-2 text-[12.5px] leading-[1.75] text-[#9ca3af]">
+          <p className="mt-2 text-[14px] leading-[1.75] text-[#b5c3c8]">
             Multispectral surface reflectance from the Copernicus programme, operated by ESA and the European Union. L2A products are atmospherically corrected and include a Scene Classification Layer.
           </p>
-          <dl className="mt-4 grid gap-x-6 gap-y-2 text-[11px] sm:grid-cols-2">
+          <dl className="mt-4 grid gap-x-6 gap-y-2 text-[13px] sm:grid-cols-2">
             <Row label="Provider" value="European Union / ESA — Copernicus" />
             <Row label="Collection" value="sentinel-2-l2a" />
             <Row label="Access" value="Free, open, no authentication" />
@@ -30,8 +47,8 @@ export default function DataSources() {
             <Row label="Revisit" value="5 days with both satellites" />
           </dl>
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-            <a href="https://dataspace.copernicus.eu/" target="_blank" rel="noreferrer" className="mono inline-flex items-center gap-1 text-[7.5px] tracking-[0.1em] text-[#8b96a3] uppercase underline decoration-white/15 underline-offset-2 hover:text-[#f5f5f7]">Copernicus Data Space <ExternalLink className="h-2 w-2" /></a>
-            <a href="https://sentinel.esa.int/web/sentinel/terms-conditions" target="_blank" rel="noreferrer" className="mono inline-flex items-center gap-1 text-[7.5px] tracking-[0.1em] text-[#8b96a3] uppercase underline decoration-white/15 underline-offset-2 hover:text-[#f5f5f7]">Legal notice <ExternalLink className="h-2 w-2" /></a>
+            <a href="https://dataspace.copernicus.eu/" target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-1 text-[13px] text-[#8ee2e4] underline underline-offset-2 hover:text-white">Copernicus Data Space <ExternalLink className="h-3 w-3" aria-hidden="true" /></a>
+            <a href="https://sentinel.esa.int/web/sentinel/terms-conditions" target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-1 text-[13px] text-[#8ee2e4] underline underline-offset-2 hover:text-white">Legal notice <ExternalLink className="h-3 w-3" aria-hidden="true" /></a>
           </div>
         </div>
 
@@ -46,13 +63,13 @@ export default function DataSources() {
           rows={[
             [
               <span key="es">Element 84 Earth Search</span>,
-              <code key="url" className="mono text-[9.5px] text-[#c7d0d9]">earth-search.aws.element84.com/v1</code>,
+              <code key="url" className="mono text-[12px] text-[#c7d0d9]">earth-search.aws.element84.com/v1</code>,
               "STAC 1.0 search over Sentinel-2 metadata; returns item IDs, dates, cloud cover, tile and asset URLs.",
               <a key="link" href="https://github.com/Element84/earth-search" target="_blank" rel="noreferrer" className="underline decoration-white/20 underline-offset-2 hover:decoration-[#64c8e7]">Open source / public</a>,
             ],
             [
               <span key="aws">AWS Open Data</span>,
-              <code key="url" className="mono text-[9.5px] text-[#c7d0d9]">sentinel-cogs.s3.us-west-2.amazonaws.com</code>,
+              <code key="url" className="mono text-[12px] text-[#c7d0d9]">sentinel-cogs.s3.us-west-2.amazonaws.com</code>,
               "Hosts the public Sentinel-2 L2A COG bucket read via HTTP range requests.",
               <a key="link" href="https://registry.opendata.aws/sentinel-2-l2a-cogs/" target="_blank" rel="noreferrer" className="underline decoration-white/20 underline-offset-2 hover:decoration-[#64c8e7]">Registry entry</a>,
             ],
@@ -193,8 +210,18 @@ export default function DataSources() {
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col gap-0.5 border-b border-white/[0.06] pb-1.5">
-      <dt className="mono text-[7px] tracking-[0.1em] text-[#6b7280] uppercase">{label}</dt>
+      <dt className="text-[12px] text-[#aab9c0]">{label}</dt>
       <dd className="text-[#c7d0d9]">{value}</dd>
+    </div>
+  );
+}
+
+function Provider({ name, source, role }: { name: string; source?: string; role: string }) {
+  return (
+    <div className="py-4">
+      <dt className="text-[19px] font-medium text-[#e9f0f1]">{name}</dt>
+      {source && <dd className="mt-0.5 text-[14px] text-[#c7d2d6]">{source}</dd>}
+      <dd className="mt-1 text-[13px] text-[#aab9c0]">{role}</dd>
     </div>
   );
 }
