@@ -33,7 +33,7 @@ export function CompareSlider({
       <div className="relative aspect-[4/3] w-full sm:aspect-[16/10]">
         <img src={before} alt={`${alt} — before`} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} decoding="async" className="absolute inset-0 h-full w-full select-none object-cover" draggable={false} />
         <div className="absolute inset-0" style={{ clipPath: `inset(0 0 0 ${position}%)` }}>
-          <img src={after} alt={`${alt} — after`} loading={priority ? "eager" : "lazy" decoding="async" className="absolute inset-0 h-full w-full select-none object-cover" draggable={false} />
+          <img src={after} alt={`${alt} — after`} loading={priority ? "eager" : "lazy"} decoding="async" className="absolute inset-0 h-full w-full select-none object-cover" draggable={false} />
           {overlay && overlayVisible && (
             <img src={overlay} alt="Detected water extent overlay" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full select-none object-cover opacity-[0.92]" draggable={false} />
           )}
