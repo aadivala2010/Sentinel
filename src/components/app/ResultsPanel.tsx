@@ -1,9 +1,11 @@
 import { useState } from "react";
 import {
   AlertTriangle,
+  Activity,
   BookmarkPlus,
   Building2,
   Download,
+  Droplets,
   FileJson,
   FileSpreadsheet,
   FileText,
@@ -11,8 +13,10 @@ import {
   Info,
   MapPinned,
   Route,
+  Scan,
   School,
   Stethoscope,
+  Waves,
   X,
 } from "lucide-react";
 import type { Map as MapLibreMap } from "maplibre-gl";
@@ -103,10 +107,10 @@ export function ResultsPanel({
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-start justify-between gap-3 border-b border-[var(--line)] px-4 py-3">
+      <div className="workspace-result-heading flex items-start justify-between gap-3 border-b border-[var(--line)] px-4 py-4">
         <div>
-          <p className="mono text-[11px] tracking-[0.16em] text-[var(--accent)] uppercase">Analysis result</p>
-          <p className="mt-1 text-[12px] leading-snug text-[var(--text)]">{aoiName}</p>
+          <h2 className="text-[17px] font-semibold text-[var(--text)]">Flood analysis</h2>
+          <p className="mt-1 text-[12px] leading-snug text-[var(--muted)]">{aoiName} · {formatDateTime(after.datetime)}</p>
         </div>
         <div className="flex items-center gap-2">
           <Badge tone={reliabilityTone[result.reliability]}>{result.reliability}</Badge>
@@ -128,11 +132,11 @@ export function ResultsPanel({
           </div>
         )}
 
-        <div className="grid grid-cols-2">
-          <Metric label="Newly inundated" value={formatArea(stats.newWaterAreaKm2)} sub={`${formatPercent(stats.newWaterFractionOfAoi)} of selected area`} accent />
-          <Metric label="Persistent water" value={formatArea(stats.persistentAreaKm2)} sub="Wet in both scenes" />
-          <Metric label="Valid coverage" value={formatPercent(stats.validCoverage)} sub={`${formatPercent(stats.cloudCoverage)} cloud-obscured`} />
-          <Metric label="Index agreement" value={formatPercent(stats.agreement)} sub="NDWI vs MNDWI pixels" />
+        <div className="workspace-metric-list">
+          <Metric icon={<Waves />} label="Newly detected water" value={formatArea(stats.newWaterAreaKm2)} sub={`${formatPercent(stats.newWaterFractionOfAoi)} of selected area`} accent />
+          <Metric icon={<Droplets />} label="Persistent water" value={formatArea(stats.persistentAreaKm2)} sub="Wet in both scenes" />
+          <Metric icon={<Scan />} label="Valid coverage" value={formatPercent(stats.validCoverage)} sub={`${formatPercent(stats.cloudCoverage)} cloud-obscured`} />
+          <Metric icon={<Activity />} label="Index agreement" value={formatPercent(stats.agreement)} sub="NDWI vs MNDWI pixels" />
         </div>
 
         <div className="border-t border-[var(--line)] px-4 py-3">
@@ -143,7 +147,7 @@ export function ResultsPanel({
         </div>
 
         <section className="border-t border-[var(--line)] px-4 py-4">
-          <h3 className="mono text-[11px] tracking-[0.16em] text-[var(--faint)] uppercase">Detected extent</h3>
+          <h3 className="text-[13px] font-semibold text-[var(--text)]">Detected extent</h3>
           <table className="mt-2.5 w-full text-[11px]">
             <tbody>
               {[
@@ -164,7 +168,7 @@ export function ResultsPanel({
 
         <section className="border-t border-[var(--line)] px-4 py-4">
           <div className="flex items-baseline justify-between gap-2">
-            <h3 className="mono text-[11px] tracking-[0.16em] text-[var(--faint)] uppercase">Threshold sensitivity</h3>
+            <h3 className="text-[13px] font-semibold text-[var(--text)]">Threshold sensitivity</h3>
             <span className="mono text-[11px] text-[var(--faint)]">±0.2 offset</span>
           </div>
           <div className="mt-3 flex h-16 items-end gap-1.5">
@@ -189,7 +193,7 @@ export function ResultsPanel({
         </section>
 
         <section className="border-t border-[var(--line)] px-4 py-4">
-          <h3 className="mono text-[11px] tracking-[0.16em] text-[var(--faint)] uppercase">Mapped infrastructure</h3>
+          <h3 className="text-[13px] font-semibold text-[var(--text)]">Mapped infrastructure</h3>
           <p className="mt-1.5 text-[11px] leading-relaxed text-[var(--faint)]">
             Intersects OpenStreetMap features with detected water. Indicates spatial overlap only — not damage.
           </p>
@@ -197,7 +201,7 @@ export function ResultsPanel({
             <button
               type="button"
               onClick={onAssessExposure}
-              className="mono mt-2.5 inline-flex w-full items-center justify-center gap-2 border border-[var(--line-strong)] px-3 py-2 text-[11px] tracking-[0.14em] text-[var(--muted)] uppercase transition-colors hover:border-[var(--accent)]/50 hover:text-[var(--text)]"
+              className="mt-2.5 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-[5px] border border-[var(--line-strong)] px-3 text-[12px] text-[var(--muted)] transition-colors hover:border-[var(--accent)]/50 hover:text-[var(--text)]"
             >
               <MapPinned className="h-3 w-3" /> Assess mapped exposure
             </button>
@@ -225,7 +229,7 @@ export function ResultsPanel({
         </section>
 
         <section className="border-t border-[var(--line)] px-4 py-4">
-          <h3 className="mono text-[11px] tracking-[0.16em] text-[var(--faint)] uppercase">Method & provenance</h3>
+          <h3 className="text-[13px] font-semibold text-[var(--text)]">Method &amp; provenance</h3>
           <dl className="mt-2.5 space-y-1.5 text-[11px]">
             <Row label="Thresholds" value={`NDWI > ${settings.ndwiThreshold.toFixed(2)} · MNDWI > ${settings.mndwiThreshold.toFixed(2)}`} />
             <Row label="Detection" value={settings.method === "combined" ? "NDWI ∧ MNDWI" : settings.method.toUpperCase()} />
@@ -235,10 +239,11 @@ export function ResultsPanel({
             <Row label="Before" value={`${before.id} · ${formatDateTime(before.datetime)}`} />
             <Row label="After" value={`${after.id} · ${formatDateTime(after.datetime)}`} />
           </dl>
+          <p className="mt-3 text-[11px] leading-relaxed text-[var(--faint)]">Experimental estimate, not an official warning or validated flood map. Follow local guidance during emergencies. Wet soil, sediment and mixed pixels may be misclassified.</p>
         </section>
 
         <section className="border-t border-[var(--line)] px-4 py-4">
-          <h3 className="mono text-[11px] tracking-[0.16em] text-[var(--faint)] uppercase">Export</h3>
+          <h3 className="text-[13px] font-semibold text-[var(--text)]">Export</h3>
           <div className="mt-2.5 grid grid-cols-2 gap-1.5">
             <ExportButton icon={<FileJson className="h-3 w-3" />} label="GeoJSON" busy={busy === "geojson"} onClick={() => run("geojson", () => { exportGeoJSON(result, before, after, settings); }, "GeoJSON downloaded.")} />
             <ExportButton icon={<FileSpreadsheet className="h-3 w-3" />} label="Statistics CSV" busy={busy === "csv"} onClick={() => run("csv", () => exportStatisticsCsv(result, before, after, settings), "Statistics CSV downloaded.")} />
@@ -250,11 +255,6 @@ export function ResultsPanel({
           {notice && <p className="mt-2 text-[11px] leading-relaxed text-[var(--accent)]">{notice}</p>}
         </section>
 
-        <div className="border-t border-[var(--line)] px-4 py-4">
-          <p className="text-[11px] leading-relaxed text-[var(--faint)]">
-            SENTINEL is an experimental Earth observation and research platform. Its outputs are preliminary estimates and should not replace official emergency guidance, professional assessments or evacuation instructions. This result has not been validated against ground observations or an independent reference mask. Wet soil, sediment-laden water and mixed pixels can be misclassified.
-          </p>
-        </div>
       </div>
     </div>
   );
@@ -274,7 +274,7 @@ function ExposureCell({ icon, value, label }: { icon: React.ReactNode; value: st
     <div className="bg-[var(--panel-2)] px-2.5 py-2">
       <span className="text-[var(--exposed)]">{icon}</span>
       <p className="mt-1 text-[13px] leading-none text-[var(--text)] tabular-nums">{value}</p>
-      <p className="mono mt-1 text-[11px] tracking-[0.08em] text-[var(--faint)] uppercase">{label}</p>
+      <p className="mt-1 text-[11px] text-[var(--faint)]">{label}</p>
     </div>
   );
 }
@@ -285,7 +285,7 @@ function ExportButton({ icon, label, onClick, busy }: { icon: React.ReactNode; l
       type="button"
       onClick={onClick}
       disabled={busy}
-      className="mono flex items-center gap-1.5 border border-[var(--line-strong)] px-2 py-2 text-[11px] tracking-[0.08em] text-[var(--muted)] uppercase transition-colors hover:border-[var(--accent)]/45 hover:text-[var(--text)] disabled:opacity-60"
+      className="flex min-h-10 items-center gap-1.5 rounded-[5px] border border-[var(--line-strong)] px-2 py-2 text-[11px] text-[var(--muted)] transition-colors hover:border-[var(--accent)]/45 hover:text-[var(--text)] disabled:opacity-60"
     >
       {busy ? <Spinner className="h-3 w-3" /> : icon}
       {label}

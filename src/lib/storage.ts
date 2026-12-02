@@ -19,7 +19,7 @@ export interface SavedAnalysis {
 }
 
 const KEY = "sentinel.saved-analyses.v1";
-const THEME_KEY = "sentinel.theme.v1";
+const THEME_KEY = "sentinel.theme.v2";
 
 export function loadSaved(): SavedAnalysis[] {
   try {
@@ -55,7 +55,7 @@ export function deleteSaved(id: string): SavedAnalysis[] {
 
 export function loadTheme(): "dark" | "light" {
   const stored = localStorage.getItem(THEME_KEY);
-  return stored === "dark" ? "dark" : "light";
+  return stored === "light" ? "light" : "dark";
 }
 
 export function persistTheme(theme: "dark" | "light") {

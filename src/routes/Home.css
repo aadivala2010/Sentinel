@@ -1,3 +1,21 @@
+.site-page.home-page {
+  --site-paper: #071118;
+  --site-ink: #ecf4f3;
+  --site-muted: #a2b9bd;
+  --site-rule: #253b45;
+  --site-water: #2dc6cf;
+  --site-water-soft: #102a33;
+  --site-warning: #f2b984;
+  color-scheme: dark;
+}
+.home-page .site-nav { background: rgba(13, 27, 36, 0.97); }
+.home-page .site-nav-links > .site-nav-app:hover,
+.home-page .site-mobile-nav .site-mobile-app { background: var(--site-water); color: #072028; }
+.home-page .home-skip { background: var(--site-water); color: #072028; }
+.home-page .home-primary { background: var(--site-water); color: #072028; }
+.home-page .home-primary:hover { background: #68dde0; }
+.home-page .home-case-image { background: #18303a; }
+
 .home-page main { padding-top: 72px; }
 .home-page h1, .home-page h2, .home-page h3 { font-family: "IBM Plex Sans", sans-serif; }
 .home-section-label, .home-kicker {

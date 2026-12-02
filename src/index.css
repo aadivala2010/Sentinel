@@ -57,7 +57,28 @@
   color-scheme: light;
 }
 
-.app-dark { color-scheme: dark; }
+.app-dark {
+  --bg: #071118;
+  --panel: #0d1b24;
+  --panel-2: #10222d;
+  --panel-3: #162c37;
+  --text: #ecf4f3;
+  --muted: #a2b9bd;
+  --faint: #779198;
+  --line: #253b45;
+  --line-strong: #36525e;
+  --accent: #2dc6cf;
+  --accent-soft: rgba(45, 198, 207, 0.13);
+  --accent-ink: #072028;
+  --new-water: #22d3ee;
+  --persistent-water: #1b6694;
+  --exposed: #efae69;
+  --unknown: #879ba4;
+  --danger: #f18e83;
+  --warn: #f2c479;
+  --ok: #67d3b3;
+  color-scheme: dark;
+}
 
 * {
   border-color: var(--line);

@@ -2,12 +2,12 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import { Link, useSearchParams } from "react-router-dom";
 import {
   AlertTriangle,
+  ArrowUpRight,
   Bookmark,
   CircleHelp,
   Eraser,
   Hexagon,
   Layers,
-  LocateFixed,
   LogOut,
   Moon,
   Play,
@@ -50,6 +50,7 @@ import { studies } from "@/content/caseStudies";
 import { clamp, cn, formatArea, formatDate, formatPercent, uid } from "@/lib/utils";
 import { parseGeoJsonRegion } from "@/lib/region-import";
 import type { WaterLayer } from "@/lib/export";
+import "./Workspace.css";
 
 const DEFAULT_SETTINGS: AnalysisSettings = {
   ndwiThreshold: 0,
@@ -553,17 +554,18 @@ export default function AppPage() {
 
   return (
     <div
-      className={cn("flex min-h-[100svh] flex-col bg-[var(--bg)] text-[var(--text)] lg:h-[100svh] lg:overflow-hidden", theme === "light" ? "app-light" : "app-dark")}
+      className={cn("workspace-shell flex min-h-[100svh] flex-col bg-[var(--bg)] text-[var(--text)] lg:h-[100svh] lg:overflow-hidden", theme === "light" ? "app-light" : "app-dark")}
     >
-      <header className="z-30 flex h-14 shrink-0 items-center justify-between gap-4 border-b border-[var(--line)] bg-[var(--panel)] px-3 sm:px-4">
+      <header className="workspace-header z-30 flex h-14 shrink-0 items-center justify-between gap-4 border-b border-[var(--line)] bg-[var(--panel)] px-3 sm:px-4">
         <div className="flex min-w-0 items-center gap-4">
           <Link to="/" className="shrink-0" aria-label="SENTINEL home">
             <Logo />
           </Link>
+          <span className="workspace-subtitle hidden text-[12px] text-[var(--faint)] lg:inline">Flood observation</span>
         </div>
 
-        <nav aria-label="Workspace" className="hidden items-center gap-4 text-[12px] text-[var(--muted)] md:flex">
-          <a href="#workspace-map" className="hover:text-[var(--text)]">Map</a>
+        <nav aria-label="Workspace" className="workspace-nav hidden items-center gap-4 text-[12px] text-[var(--muted)] md:flex">
+          <a href="#workspace-map" aria-current="page" className="hover:text-[var(--text)]">Workspace</a>
           <button type="button" onClick={() => openControls()} className="hover:text-[var(--text)]">Analysis</button>
           <Link to="/case-studies" className="hover:text-[var(--text)]">Case studies</Link>
           <Link to="/research" className="hover:text-[var(--text)]">Research</Link>
@@ -571,6 +573,9 @@ export default function AppPage() {
         </nav>
 
         <div className="flex items-center gap-1">
+          <span className="workspace-sensor hidden text-[11px] text-[var(--muted)] xl:inline-flex">Sentinel-2 L2A</span>
+          {aoi && <span className="workspace-area hidden max-w-32 truncate text-[11px] text-[var(--muted)] 2xl:inline-flex" title={aoiName}>{aoiName}</span>}
+          <span className={cn("workspace-status hidden text-[11px] xl:inline-flex", engine.status === "done" ? "is-done" : engine.status === "error" ? "is-error" : "")}>{engine.status === "running" ? "Analyzing" : engine.status === "done" ? "Analysis complete" : engine.status === "error" ? "Analysis stopped" : "Ready to analyze"}</span>
           <button type="button" onClick={() => setLeftCollapsed(value => !value)} className="hidden h-8 items-center border border-[var(--line-strong)] px-2 text-[11px] text-[var(--muted)] hover:text-[var(--text)] lg:inline-flex" aria-label={leftCollapsed ? "Show analysis controls" : "Hide analysis controls"}>{leftCollapsed ? "Show controls" : "Hide controls"}</button>
           <button type="button" onClick={() => setRightCollapsed(value => !value)} className="hidden h-8 items-center border border-[var(--line-strong)] px-2 text-[11px] text-[var(--muted)] hover:text-[var(--text)] xl:inline-flex" aria-label={rightCollapsed ? "Show results panel" : "Hide results panel"}>{rightCollapsed ? "Show results" : "Hide results"}</button>
           {engine.result && (
@@ -617,7 +622,7 @@ export default function AppPage() {
 
       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
         {/* ── Controls ─────────────────────────────────────────────── */}
-        <aside id="analysis-controls" ref={controlsRef} className={cn("fixed inset-x-0 bottom-0 z-40 max-h-[80svh] w-full overflow-y-auto rounded-t-lg border-t border-[var(--line)] bg-[var(--panel)] shadow-[0_-15px_45px_rgba(0,0,0,0.5)] scroll-thin lg:static lg:order-1 lg:max-h-none lg:w-[340px] lg:shrink-0 lg:rounded-none lg:border-t-0 lg:border-r lg:shadow-none xl:w-[360px]", controlsOpen ? "block" : "hidden lg:block", leftCollapsed && "lg:hidden") }>
+        <aside id="analysis-controls" ref={controlsRef} className={cn("workspace-controls fixed inset-x-0 bottom-0 z-40 max-h-[80svh] w-full overflow-y-auto rounded-t-lg border-t border-[var(--line)] bg-[var(--panel)] shadow-[0_-15px_45px_rgba(0,0,0,0.5)] scroll-thin lg:static lg:order-1 lg:max-h-none lg:w-[288px] lg:shrink-0 lg:rounded-none lg:border-t-0 lg:border-r lg:shadow-none xl:w-[300px]", controlsOpen ? "block" : "hidden lg:block", leftCollapsed && "lg:hidden") }>
           <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[var(--line)] bg-[var(--panel)] px-4 py-3 lg:hidden">
             <strong className="mono text-[11px] tracking-[0.12em] uppercase">Analysis controls</strong>
             <button type="button" onClick={() => setControlsOpen(false)} aria-label="Close analysis controls" className="flex h-10 w-10 items-center justify-center"><X className="h-4 w-4" /></button>
@@ -746,6 +751,22 @@ export default function AppPage() {
                 </p>
               )}
             </div>
+          </PanelSection>
+
+          <PanelSection title="Layers">
+            <Toggle checked={imageryVisible} onChange={setImageryVisible} label="Satellite imagery" />
+            <Toggle checked={maskVisible} onChange={setMaskVisible} label="Detected water" />
+            <div className="mt-2 border-t border-[var(--line)] pt-3">
+              <Field label="Water overlay opacity" hint={formatPercent(maskOpacity, 0)}>
+                <input type="range" min={10} max={100} value={Math.round(maskOpacity * 100)} onChange={event => setMaskOpacity(Number(event.target.value) / 100)} className="sci-range" aria-label="Water extent overlay opacity" />
+              </Field>
+            </div>
+            {engine.result && (
+              <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 border-t border-[var(--line)] pt-3 text-[11px] text-[var(--muted)]">
+                <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 bg-[#22d3ee]" /> New water</span>
+                <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 bg-[#1e40af]" /> Persistent</span>
+              </div>
+            )}
           </PanelSection>
 
           <PanelSection
@@ -912,8 +933,6 @@ export default function AppPage() {
               />
             </Field>
             <div className="mt-3 border-t border-[var(--line)] pt-2">
-              <Toggle checked={imageryVisible} onChange={setImageryVisible} label="Satellite imagery" />
-              <Toggle checked={maskVisible} onChange={setMaskVisible} label="Water extent overlay" />
               <Toggle
                 checked={inspect}
                 onChange={value => {
@@ -923,19 +942,6 @@ export default function AppPage() {
                 label="Pixel inspector"
                 description="Click the map to read indices and reflectance."
               />
-            </div>
-            <div className="mt-3">
-              <Field label="Overlay opacity" hint={formatPercent(maskOpacity, 0)}>
-                <input
-                  type="range"
-                  min={10}
-                  max={100}
-                  value={Math.round(maskOpacity * 100)}
-                  onChange={event => setMaskOpacity(Number(event.target.value) / 100)}
-                  className="sci-range"
-                  aria-label="Water extent overlay opacity"
-                />
-              </Field>
             </div>
             <div className="mt-3 grid grid-cols-2 gap-2">
               <Field label="Imagery opacity" hint={formatPercent(imageryOpacity, 0)}>
@@ -965,7 +971,7 @@ export default function AppPage() {
             )}
           </PanelSection>
 
-          <div className="sticky bottom-0 z-10 border-t border-[var(--line)] bg-[var(--panel)]/97 p-4 backdrop-blur">
+          <div className="workspace-run sticky bottom-0 z-10 border-t border-[var(--line)] bg-[var(--panel)]/97 p-4 backdrop-blur">
             {engine.error && (
               <div className="mb-3 border border-[var(--danger)]/40 bg-[var(--danger)]/[0.07] p-2.5">
                 <p className="mono text-[11px] tracking-[0.12em] text-[var(--danger)] uppercase">{engine.error.code}</p>
@@ -1011,7 +1017,7 @@ export default function AppPage() {
         </aside>
 
         {/* ── Map ──────────────────────────────────────────────────── */}
-        <main id="workspace-map" className="relative order-1 h-[calc(100svh-3.5rem)] min-h-0 flex-1 bg-[#070a0e] lg:order-2 lg:h-auto">
+        <main id="workspace-map" className="workspace-map relative order-1 h-[calc(100svh-3.5rem)] min-h-0 flex-1 bg-[#070a0e] lg:order-2 lg:h-auto">
           <Suspense fallback={<div className="mono flex h-full items-center justify-center text-[11px] tracking-[0.12em] text-[var(--muted)] uppercase">Loading map</div>}><MapView
             theme={theme}
             basemap={basemap}
@@ -1059,8 +1065,15 @@ export default function AppPage() {
           <button type="button" onClick={() => setControlsOpen(true)} aria-controls="analysis-controls" aria-expanded={controlsOpen} className="mono absolute bottom-4 left-1/2 z-30 flex h-11 -translate-x-1/2 items-center border border-[var(--accent)] bg-[var(--panel)] px-5 text-[11px] tracking-[0.12em] text-[var(--text)] uppercase shadow-lg lg:hidden">Analysis controls</button>
 
           {observations.length > 0 && (
-            <div aria-label="Observation timeline" className="absolute right-3 bottom-3 left-3 z-20 hidden h-16 items-center gap-2 overflow-x-auto border border-[var(--line)] bg-[var(--panel)]/95 px-3 backdrop-blur lg:flex">
-              <span className="mono shrink-0 pr-2 text-[11px] tracking-[0.1em] text-[var(--faint)] uppercase">Timeline</span>
+            <div aria-label="Observation timeline" className="workspace-timeline absolute right-3 bottom-3 left-3 z-20 hidden h-16 items-center gap-2 overflow-x-auto border border-[var(--line)] bg-[var(--panel)]/95 px-3 backdrop-blur lg:flex">
+              <span className="shrink-0 pr-2 text-[12px] font-medium text-[var(--muted)]">Acquisitions</span>
+              {engine.result && (
+                <div className="workspace-mode-switch flex shrink-0 items-center border border-[var(--line-strong)]" role="group" aria-label="Map image mode">
+                  {(["before", "after", "swipe"] as MapMode[]).map(option => (
+                    <button key={option} type="button" onClick={() => setMode(option)} aria-pressed={mode === option} className={cn("px-2 py-1 text-[11px] capitalize", mode === option ? "bg-[var(--accent-soft)] text-[var(--accent)]" : "text-[var(--muted)] hover:text-[var(--text)]")}>{option === "swipe" ? "Compare" : option}</button>
+                  ))}
+                </div>
+              )}
               {observations.map(item => (
                 <div key={item.id} className="flex shrink-0 items-center gap-1 border-l border-[var(--line)] pl-2">
                   <span className="mono mr-1 text-[11px] text-[var(--muted)]">{formatDate(item.datetime)} · {item.cloud.toFixed(0)}% cloud</span>
@@ -1117,7 +1130,7 @@ export default function AppPage() {
         </main>
 
         {/* ── Results ──────────────────────────────────────────────── */}
-        <aside className={cn("order-3 hidden w-[360px] shrink-0 overflow-hidden border-l border-[var(--line)] bg-[var(--panel)] xl:block", rightCollapsed && "xl:hidden")}>
+        <aside className={cn("workspace-results order-3 hidden w-[320px] shrink-0 overflow-hidden border-l border-[var(--line)] bg-[var(--panel)] xl:block", rightCollapsed && "xl:hidden")}>
           {engine.result && before && after && aoi ? (
             <ResultsPanel
               result={engine.result}
@@ -1254,6 +1267,7 @@ function DrawButton({ icon, label, active, onClick }: { icon: React.ReactNode; l
 }
 
 function EmptyResults({ onClose }: { onClose?: () => void }) {
+  const sample = studies[0];
   return (
     <div className="flex h-full flex-col">
       {onClose && (
@@ -1261,33 +1275,20 @@ function EmptyResults({ onClose }: { onClose?: () => void }) {
           <button type="button" onClick={onClose} aria-label="Close results" className="text-[var(--faint)] hover:text-[var(--text)]"><X className="h-4 w-4" /></button>
         </div>
       )}
-      <div className="flex flex-1 flex-col items-center justify-center px-8 py-16 text-center">
-        <LocateFixed className="h-5 w-5 text-[var(--faint)]" />
-        <p className="mono mt-4 text-[11px] tracking-[0.16em] text-[var(--muted)] uppercase">No analysis yet</p>
-        <p className="mt-2 max-w-[240px] text-[11px] leading-relaxed text-[var(--faint)]">
-          Select an area and two acquisitions, then run the flood engine. Results, uncertainty and exports appear here.
-        </p>
-        <div className="mt-6 grid w-full max-w-[240px] grid-cols-2 gap-px border border-[var(--line)] bg-[var(--line)]">
-          <Mini label="Indices" value="NDWI · MNDWI" />
-          <Mini label="Resolution" value="10–20 m" />
-          <Mini label="Masking" value="SCL classes" />
-          <Mini label="Output" value="GeoJSON · CSV" />
+      <div className="min-h-0 flex-1 overflow-y-auto px-4 py-5 scroll-thin">
+        <p className="text-[12px] font-medium text-[var(--accent)]">Ready for analysis</p>
+        <h2 className="mt-2 text-[20px] font-semibold leading-tight text-[var(--text)]">Start with a place.</h2>
+        <p className="mt-2 text-[13px] leading-relaxed text-[var(--muted)]">Draw an area, choose two Sentinel-2 acquisitions, and run the analysis. Or begin with a recorded flood window.</p>
+        <div className="mt-6 border-t border-[var(--line)] pt-5">
+          <p className="mb-3 text-[12px] font-semibold text-[var(--text)]">From the case archive</p>
+          <img className="workspace-sample-image" src={sample.images.overlay} alt="Sentinel-2 flood analysis preview from Sindh, Pakistan" loading="lazy" decoding="async" />
+          <p className="mt-3 text-[14px] font-medium text-[var(--text)]">{sample.shortTitle}</p>
+          <p className="mt-1 text-[12px] text-[var(--muted)]">{sample.location} · {sample.eventDate}</p>
+          <Link to={`/app?case=${sample.slug}`} className="mt-4 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-[5px] bg-[var(--accent)] px-3 text-[13px] font-medium text-[var(--accent-ink)] hover:opacity-90">Open this case <ArrowUpRight className="h-4 w-4" /></Link>
+          <p className="mt-3 text-[11px] leading-relaxed text-[var(--faint)]">The preview is cached. Opening the case fetches its named scenes and recomputes the result.</p>
         </div>
+        <p className="mt-6 border-t border-[var(--line)] pt-4 text-[11px] leading-relaxed text-[var(--faint)]">Experimental surface-water estimates. Follow official guidance during emergencies.</p>
       </div>
-      <div className="border-t border-[var(--line)] px-4 py-3">
-        <p className="text-[11px] leading-relaxed text-[var(--faint)]">
-          SENTINEL is an experimental Earth observation and research platform. Its outputs are preliminary estimates and should not replace official emergency guidance, professional assessments or evacuation instructions.
-        </p>
-      </div>
-    </div>
-  );
-}
-
-function Mini({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="bg-[var(--panel)] px-2 py-2 text-left">
-      <p className="mono text-[11px] tracking-[0.1em] text-[var(--faint)] uppercase">{label}</p>
-      <p className="mt-1 text-[11px] text-[var(--muted)]">{value}</p>
     </div>
   );
 }

@@ -522,7 +522,7 @@ export function MapView({
       <div ref={container} className="h-full w-full" aria-label="Interactive satellite analysis map" />
 
       {/* Drawing tools */}
-      <div className="absolute top-3 left-3 z-20 flex flex-col gap-1 border border-[var(--line)] bg-[var(--panel)]/95 p-1 shadow-[0_10px_30px_rgba(0,0,0,0.25)] backdrop-blur">
+      <div className="map-toolstrip absolute top-3 left-3 z-20 flex gap-1 border border-[var(--line)] bg-[var(--panel)]/95 p-1 backdrop-blur">
         <MapTool label="Draw rectangle" active={drawMode === "rect"} onClick={() => onDrawModeChange(drawMode === "rect" ? "none" : "rect")}>
           <Square className="h-3.5 w-3.5" />
         </MapTool>
@@ -544,7 +544,7 @@ export function MapView({
         <MapTool label="Clear area of interest" onClick={() => onAoiChange(null)}>
           <Eraser className="h-3.5 w-3.5" />
         </MapTool>
-        <div className="my-0.5 h-px bg-[var(--line)]" />
+        <div className="map-tool-separator bg-[var(--line)]" />
         <MapTool label="Inspect pixel values" active={inspect} onClick={() => onInspectChange(!inspect)}>
           <Crosshair className="h-3.5 w-3.5" />
         </MapTool>
@@ -577,7 +577,7 @@ export function MapView({
       </div>
 
       {drawMode !== "none" && (
-        <div className="absolute top-3 left-16 z-20 max-w-[260px] border border-[var(--line)] bg-[var(--panel)]/95 px-3 py-2 backdrop-blur">
+        <div className="absolute top-16 left-3 z-20 max-w-[260px] border border-[var(--line)] bg-[var(--panel)]/95 px-3 py-2 backdrop-blur">
           <p className="text-[11px] leading-relaxed text-[var(--muted)]">
             {drawMode === "rect" ? "Drag on the map to define a rectangle." : "Click to place vertices. Double-click or press Enter to close. Esc cancels."}
           </p>
@@ -585,7 +585,7 @@ export function MapView({
       )}
 
       {/* Basemap selector */}
-      <div className="absolute top-3 right-14 z-20 hidden flex-col border border-[var(--line)] bg-[var(--panel)]/92 backdrop-blur sm:flex">
+      <div className="map-basemap-switcher absolute top-3 z-20 hidden border border-[var(--line)] bg-[var(--panel)]/92 backdrop-blur sm:flex">
         {(["dark", "street", "terrain", "satellite"] as Basemap[]).map(option => (
           <button
             key={option}
@@ -602,11 +602,11 @@ export function MapView({
           </button>
         ))}
       </div>
-      {basemap === "satellite" && <p className="pointer-events-none absolute top-3 right-3 z-20 mt-40 max-w-48 bg-[#050608]/80 px-2 py-1 text-[11px] text-white">NASA Blue Marble · historical map context, not analysis data</p>}
+      {basemap === "satellite" && <p className="pointer-events-none absolute top-14 left-3 z-20 max-w-64 bg-[#050608]/90 px-2 py-1 text-[11px] text-white">NASA Blue Marble · historical map context, not analysis data</p>}
 
       {/* Coordinates */}
       {coords && (
-        <div className="pointer-events-none absolute bottom-6 left-1/2 z-20 -translate-x-1/2 border border-[var(--line)] bg-[#050608]/72 px-4 py-1.5 backdrop-blur">
+        <div className="map-coordinates pointer-events-none absolute bottom-6 left-1/2 z-20 -translate-x-1/2 border border-[var(--line)] bg-[#050608]/72 px-4 py-1.5 backdrop-blur">
           <span className="mono text-[11px] tracking-[0.08em] text-[#cbd5e1]">
             {Math.abs(coords.lat).toFixed(5)}° {coords.lat < 0 ? "S" : "N"} · {Math.abs(coords.lon).toFixed(5)}° {coords.lon < 0 ? "W" : "E"}
           </span>
@@ -626,7 +626,7 @@ export function MapView({
 
       {/* Image date badges */}
       {analysis && before && after && (
-        <div className="pointer-events-none absolute top-3 left-1/2 z-20 hidden -translate-x-1/2 items-center gap-3 border border-[var(--line)] bg-[var(--panel)]/90 px-3 py-1.5 backdrop-blur md:flex">
+        <div className="pointer-events-none absolute right-3 bottom-20 z-20 hidden items-center gap-3 border border-[var(--line)] bg-[var(--panel)]/90 px-3 py-1.5 backdrop-blur md:flex">
           <span className="mono text-[11px] tracking-[0.1em] text-[var(--muted)] uppercase">
             {mode === "before" ? "Before" : mode === "after" ? "After" : "Compare"} · {mode === "before" ? formatDate(before.datetime) : formatDate(after.datetime)}
           </span>

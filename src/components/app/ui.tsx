@@ -40,7 +40,7 @@ export function Field({ label, hint, children }: { label: string; hint?: string;
 }
 
 export const inputClass =
-  "w-full min-h-10 rounded-none border border-[var(--line-strong)] bg-[var(--panel-2)] px-2.5 py-2 text-[13px] text-[var(--text)] outline-none transition-colors placeholder:text-[var(--faint)] focus:border-[var(--accent)]";
+  "w-full min-h-10 rounded-[5px] border border-[var(--line-strong)] bg-[var(--panel-2)] px-2.5 py-2 text-[13px] text-[var(--text)] outline-none transition-colors placeholder:text-[var(--faint)] focus:border-[var(--accent)]";
 
 export function Segmented<T extends string>({
   options,
@@ -91,14 +91,14 @@ export function Toggle({ checked, onChange, label, description }: { checked: boo
       </span>
       <span
         className={cn(
-          "relative h-4 w-7 shrink-0 rounded-full border transition-colors",
+          "relative h-5 w-9 shrink-0 rounded-full border transition-colors",
           checked ? "border-[var(--accent)] bg-[var(--accent)]/25" : "border-[var(--line-strong)] bg-[var(--panel-3)]",
         )}
       >
         <span
           className={cn(
-            "absolute top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full transition-all",
-            checked ? "left-[13px] bg-[var(--accent)]" : "left-[3px] bg-[var(--muted)]",
+            "absolute top-1/2 h-3.5 w-3.5 -translate-y-1/2 rounded-full transition-all",
+            checked ? "left-[18px] bg-[var(--accent)]" : "left-[3px] bg-[var(--muted)]",
           )}
         />
       </span>
@@ -121,12 +121,15 @@ export function Badge({ children, tone = "neutral", className }: { children: Rea
   );
 }
 
-export function Metric({ label, value, sub, accent }: { label: string; value: string; sub?: string; accent?: boolean }) {
+export function Metric({ label, value, sub, accent, icon }: { label: string; value: string; sub?: string; accent?: boolean; icon: ReactNode }) {
   return (
-    <div className="border-t border-[var(--line)] px-3 py-3">
-      <p className="text-[11px] text-[var(--muted)]">{label}</p>
-      <p className={cn("mt-1.5 text-[19px] leading-none tracking-[-0.03em] tabular-nums", accent ? "text-[var(--accent)]" : "text-[var(--text)]")}>{value}</p>
-      {sub && <p className="mt-1.5 text-[11px] leading-snug text-[var(--muted)]">{sub}</p>}
+    <div className={cn("workspace-metric", accent && "is-primary")}>
+      <span className="workspace-metric-icon" aria-hidden="true">{icon}</span>
+      <div className="workspace-metric-copy">
+        <span className="workspace-metric-label">{label}</span>
+        <strong className="workspace-metric-value">{value}</strong>
+        {sub && <span className="workspace-metric-note">{sub}</span>}
+      </div>
     </div>
   );
 }
