@@ -1,5 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import type { ComponentType } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -7,23 +6,17 @@ import "./Landing.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-type SceneView = ComponentType<{
-  description: string;
-  onReady: (renderAt: (progress: number) => void) => void;
-  onError: () => void;
-}>;
-
 const POSTER = "/media/landing/poster.webp";
 const FILM = {
   desktop: "/media/landing/desktop.mp4",
   mobile: "/media/landing/mobile.mp4",
 };
 const CHAPTERS = [
-  { end: 0.22, label: "ARRIVAL", image: "An illustrative Landsat 9 spacecraft above Earth." },
+  { end: 0.22, label: "ARRIVAL", image: "A NASA visualization of Landsat 9 above Earth." },
   { end: 0.38, label: "OBSERVATION", image: "A close view of the illustrative Landsat 9 spacecraft." },
-  { end: 0.59, label: "PERSPECTIVE", image: "The camera pulls away from the spacecraft to reveal Earth." },
-  { end: 0.79, label: "FLOODPLAIN", image: "Actual Sentinel-2 before, after and analysis imagery of Sindh, Pakistan." },
-  { end: 1, label: "DESTINATION", image: "The camera returns to the same illustrative spacecraft above Earth." },
+  { end: 0.59, label: "PERSPECTIVE", image: "The camera moves away from a satellite to reveal Earth." },
+  { end: 0.79, label: "FLOODPLAIN", image: "Actual Sentinel-2 before, after and analysis imagery of flooding in Sindh, Pakistan." },
+  { end: 1, label: "DESTINATION", image: "The same illustrative spacecraft passes above Earth at the day-night boundary." },
 ];
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
@@ -71,13 +64,12 @@ function Credits({ dialogRef }: { dialogRef: React.RefObject<HTMLDialogElement |
         <h2 id="cinematic-credits-title">Media credits</h2>
         <button type="button" onClick={() => dialogRef.current?.close()} aria-label="Close credits">×</button>
       </div>
-      <p>The interactive spacecraft uses NASA’s Landsat 9 3D model. Fallback animations are NASA visualizations credited to NASA’s Goddard Space Flight Center and Ross K. Walter (SSAI). Landsat 9 is not the imagery source used by Sentinel’s flood analysis.</p>
+      <p>Landsat 9 animations are illustrative NASA visualizations. Credit: NASA’s Goddard Space Flight Center; visualizer Ross K. Walter (SSAI). Landsat 9 is not the imagery source used by Sentinel’s flood analysis.</p>
       <p>Sindh before, after and analysis imagery comes from this project’s 2022 case study using Copernicus Sentinel-2 Level-2A data (European Union / ESA). Figures describe only its selected analysis window.</p>
       <p>Sentinel is an independent research project. NASA, USGS, ESA and Copernicus do not operate or endorse it.</p>
       <p>Typography uses Space Grotesk, Inter and IBM Plex Mono under the SIL Open Font License.</p>
       <p className="cinematic-credits-links">
         <a href="https://svs.gsfc.nasa.gov/14858/" target="_blank" rel="noreferrer">NASA SVS source ↗</a>
-        <a href="https://science.nasa.gov/mission/landsat/outreach/landsat-9-3d-model/" target="_blank" rel="noreferrer">NASA 3D model ↗</a>
         <a href="https://dataspace.copernicus.eu/" target="_blank" rel="noreferrer">Copernicus data ↗</a>
         <a href="https://gsap.com/docs/v3/Plugins/ScrollTrigger/" target="_blank" rel="noreferrer">GSAP ScrollTrigger ↗</a>
         <a href="/media/landing/font-licenses/Space-Grotesk-OFL.txt">Space Grotesk license ↗</a>
@@ -121,9 +113,6 @@ export default function Landing() {
   const reduced = useReducedMotion();
   const [filmSource] = useState(() => window.matchMedia("(max-width: 767px)").matches ? FILM.mobile : FILM.desktop);
   const [mediaFailed, setMediaFailed] = useState(false);
-  const [sceneFailed, setSceneFailed] = useState(false);
-  const [sceneReady, setSceneReady] = useState(false);
-  const [SceneComponent, setSceneComponent] = useState<SceneView | null>(null);
   const [ready, setReady] = useState(false);
   const [showLoader, setShowLoader] = useState(true);
   const [loaded, setLoaded] = useState(0);
@@ -131,37 +120,10 @@ export default function Landing() {
   const [progress, setProgress] = useState(0);
   const stageRef = useRef<HTMLElement>(null);
   const filmRef = useRef<HTMLVideoElement>(null);
-  const renderSceneRef = useRef<((progress: number) => void) | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const handleSceneReady = useCallback((renderAt: (progress: number) => void) => {
-    renderSceneRef.current = renderAt;
-    setSceneReady(true);
-    setLoaded(5);
-    setReady(true);
-  }, []);
-  const handleSceneError = useCallback(() => {
-    renderSceneRef.current = null;
-    setSceneReady(false);
-    setSceneFailed(true);
-  }, []);
 
   useEffect(() => {
-    if (reduced || sceneFailed) return;
-    let active = true;
-    import("../components/landing/ContinuumScene")
-      .then(({ default: component }) => { if (active) setSceneComponent(() => component); })
-      .catch(() => { if (active) setSceneFailed(true); });
-    return () => { active = false; };
-  }, [reduced, sceneFailed]);
-
-  useEffect(() => {
-    if (reduced || sceneFailed || sceneReady) return;
-    const timeout = window.setTimeout(() => setSceneFailed(true), 12000);
-    return () => window.clearTimeout(timeout);
-  }, [reduced, sceneFailed, sceneReady]);
-
-  useEffect(() => {
-    if (reduced || !sceneFailed) return;
+    if (reduced) return;
     let cancelled = false;
     let settled = 0;
     const complete = () => { settled += 1; if (!cancelled) setLoaded(settled); };
@@ -198,7 +160,7 @@ export default function Landing() {
     const revealTimeout = window.setTimeout(() => { if (!cancelled) setReady(true); }, 4000);
     const failureTimeout = window.setTimeout(() => { if (!cancelled && !videoLoaded) setMediaFailed(true); }, 8000);
     return () => { cancelled = true; stopWaiting(); window.clearTimeout(revealTimeout); window.clearTimeout(failureTimeout); };
-  }, [reduced, sceneFailed]);
+  }, [reduced]);
 
   useEffect(() => {
     if (!ready) return;
@@ -207,33 +169,28 @@ export default function Landing() {
   }, [ready]);
 
   useEffect(() => {
-    if (reduced || mediaFailed || (sceneFailed ? !filmReady : !sceneReady) || !stageRef.current) return;
+    if (reduced || mediaFailed || !filmReady || !stageRef.current || !filmRef.current) return;
     const stage = stageRef.current;
-    const video = sceneFailed ? filmRef.current : null;
-    if (sceneFailed && !video) return;
-    video?.pause();
+    const video = filmRef.current;
+    video.pause();
     let wantedTime = 0;
     let seekFrame = 0;
     const seek = () => {
       seekFrame = 0;
-      if (!video || video.seeking || video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return;
+      if (video.seeking || video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return;
       if (Math.abs(video.currentTime - wantedTime) > 1 / 30) video.currentTime = wantedTime;
     };
     const scheduleSeek = () => { if (!seekFrame) seekFrame = requestAnimationFrame(seek); };
-    video?.addEventListener("seeked", scheduleSeek);
+    video.addEventListener("seeked", scheduleSeek);
     const handleError = () => setMediaFailed(true);
-    video?.addEventListener("error", handleError);
+    video.addEventListener("error", handleError);
     const playhead = { progress: 0 };
     const tween = gsap.to(playhead, {
       progress: 1,
       ease: "none",
       onUpdate: () => {
-        if (video) {
-          wantedTime = Math.min(video.duration - 1 / 30, playhead.progress * video.duration);
-          scheduleSeek();
-        } else {
-          renderSceneRef.current?.(playhead.progress);
-        }
+        wantedTime = Math.min(video.duration - 1 / 30, playhead.progress * video.duration);
+        scheduleSeek();
         setProgress(playhead.progress);
       },
       scrollTrigger: {
@@ -247,13 +204,13 @@ export default function Landing() {
     });
     return () => {
       cancelAnimationFrame(seekFrame);
-      video?.removeEventListener("seeked", scheduleSeek);
-      video?.removeEventListener("error", handleError);
-      video?.pause();
+      video.removeEventListener("seeked", scheduleSeek);
+      video.removeEventListener("error", handleError);
+      video.pause();
       tween.scrollTrigger?.kill();
       tween.kill();
     };
-  }, [sceneReady, sceneFailed, filmReady, reduced, mediaFailed]);
+  }, [filmReady, reduced, mediaFailed]);
 
   if (reduced || mediaFailed) return <StaticExperience dialogRef={dialogRef} />;
 
@@ -267,8 +224,7 @@ export default function Landing() {
     <main className="cinematic-landing">
       <section className="cinematic-stage" ref={stageRef} aria-label="Sentinel flood observation introduction">
         <img className="cinematic-poster" src={POSTER} alt="" aria-hidden="true" />
-        {!sceneFailed && !reduced && SceneComponent && <SceneComponent description={chapter.image} onReady={handleSceneReady} onError={handleSceneError} />}
-        {sceneFailed && <video ref={filmRef} className={`cinematic-film${filmReady ? " is-ready" : ""}`} src={filmSource} poster={POSTER} preload="auto" muted playsInline role="img" aria-label={chapter.image} />}
+        <video ref={filmRef} className={`cinematic-film${filmReady ? " is-ready" : ""}`} src={filmSource} poster={POSTER} preload="auto" muted playsInline role="img" aria-label={chapter.image} />
         <div className="cinematic-shade" aria-hidden="true" />
 
         <header className="cinematic-header">

@@ -5,7 +5,7 @@ test.describe("public pages", () => {
   test("landing renders the flood introduction and opens the workspace", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("h1")).toContainText("SENTINEL");
-    await expect(page.locator(".cinematic-scene canvas, video.cinematic-film").first()).toBeVisible({ timeout: 20_000 });
+    await expect(page.locator("video.cinematic-film")).toBeVisible();
     await page.getByRole("link", { name: /skip intro/i }).last().click();
     await expect(page).toHaveURL(/\/app$/);
     await expect(page.locator("canvas.maplibregl-canvas")).toBeVisible({ timeout: 45_000 });

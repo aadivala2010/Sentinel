@@ -27,12 +27,8 @@ npm run build
 npm run preview
 ```
 
-The landing uses one continuous Three.js scene driven by GSAP ScrollTrigger. It loads NASA's
-assembled Landsat 9 model from `public/models/`, an optimized copy of the existing Blue Marble Earth texture,
-and this project's real Sentinel-2 Sindh imagery. The camera moves through the same scene
-from arrival to the flood imagery and back to the spacecraft. If WebGL is unavailable,
-the existing locally edited H.264 film is used; reduced-motion visitors get a static version.
-The media `manifest.json` records the NASA model and original film filenames, source links, durations,
+The landing uses one locally edited H.264 film in desktop and mobile sizes in `public/media/landing/`. Its
+`manifest.json` records the original NASA filenames, source links, durations,
 selected ranges, resolutions and output frame counts. The downloaded NASA web source clips
 are kept locally in `media/source/` outside the deployment bundle. To regenerate
 the films, download the source files named in the manifest into that folder,
@@ -170,4 +166,4 @@ Read `/methodology` for the full method and `/research` for what the project doe
 
 ## Credits
 
-Satellite imagery: Copernicus Sentinel-2, European Union / ESA. Catalog and hosting: Element 84 Earth Search on AWS Open Data. Basemaps: OpenFreeMap, OpenTopoMap, NASA GIBS and OpenStreetMap contributors. Place search and infrastructure: OpenStreetMap via Nominatim and Overpass. Interactive spacecraft: [NASA Landsat 9 3D model](https://science.nasa.gov/mission/landsat/outreach/landsat-9-3d-model/). Fallback footage: NASA's Goddard Space Flight Center, visualizer Ross K. Walter (SSAI), via [NASA SVS](https://svs.gsfc.nasa.gov/14858/). Scroll animation: GSAP ScrollTrigger, with Three.js for the continuous camera scene. NASA, USGS, ESA and Copernicus do not endorse Sentinel.
+Satellite imagery: Copernicus Sentinel-2, European Union / ESA. Catalog and hosting: Element 84 Earth Search on AWS Open Data. Basemaps: OpenFreeMap, OpenTopoMap, NASA GIBS and OpenStreetMap contributors. Place search and infrastructure: OpenStreetMap via Nominatim and Overpass. Landing footage: NASA's Goddard Space Flight Center, visualizer Ross K. Walter (SSAI), via [NASA SVS](https://svs.gsfc.nasa.gov/14858/). Scroll animation: GSAP ScrollTrigger with paused video scrubbing. NASA, USGS, ESA and Copernicus do not endorse Sentinel.

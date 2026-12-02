@@ -19,7 +19,6 @@
 }
 
 .cinematic-poster,
-.cinematic-scene,
 .cinematic-film,
 .cinematic-shade {
   position: absolute;
@@ -29,7 +28,6 @@
 }
 
 .cinematic-poster { object-fit: cover; }
-.cinematic-scene canvas { display: block; width: 100%; height: 100%; }
 .cinematic-film { display: block; object-fit: cover; opacity: 0; }
 .cinematic-film.is-ready { opacity: 1; transition: opacity .45s ease; }
 .cinematic-shade {
