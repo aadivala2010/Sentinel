@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --color-ink: #050608;
   --color-ink-2: #0d1015;
   --color-paper: #f5f5f7;
@@ -34,42 +34,44 @@
   --danger: #f87171;
   --warn: #fbbf24;
   --ok: #34d399;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 .app-light {
-  --bg: #eef1f5;
-  --panel: #ffffff;
-  --panel-2: #f6f8fa;
-  --panel-3: #e9edf2;
-  --text: #0a0f16;
-  --muted: #5b6673;
-  --faint: #7a8592;
-  --line: rgba(10, 15, 22, 0.11);
-  --line-strong: rgba(10, 15, 22, 0.22);
-  --accent: #0e7490;
-  --accent-soft: rgba(14, 116, 144, 0.1);
+  --bg: #f0f2ed;
+  --panel: #f9faf7;
+  --panel-2: #edf1ec;
+  --panel-3: #e3e9e4;
+  --text: #173039;
+  --muted: #53666a;
+  --faint: #64777a;
+  --line: #d4dbd6;
+  --line-strong: #bdcac3;
+  --accent: #245f70;
+  --accent-soft: #dfe9e7;
   --accent-ink: #ffffff;
-  --unknown: #64748b;
-  --danger: #b91c1c;
-  --warn: #a16207;
-  --ok: #047857;
+  --unknown: #657b80;
+  --danger: #91533d;
+  --warn: #89622d;
+  --ok: #3e7059;
   color-scheme: light;
 }
+
+.app-dark { color-scheme: dark; }
 
 * {
   border-color: var(--line);
 }
 
 html {
-  background: #050608;
+  background: #f0f2ed;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  background: #050608;
-  color: #f5f5f7;
+  background: #f0f2ed;
+  color: #173039;
   font-family: var(--font-sans);
   font-feature-settings: "cv11", "ss01";
   -webkit-font-smoothing: antialiased;

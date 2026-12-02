@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import Landing from "./routes/Landing";
+import Home from "./routes/Home";
 
 const AppPage = lazy(() => import("./routes/AppPage"));
 const Methodology = lazy(() => import("./routes/Methodology"));
@@ -11,20 +12,37 @@ const About = lazy(() => import("./routes/About"));
 const NotFound = lazy(() => import("./routes/NotFound"));
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-  }, [pathname]);
+    if (!hash) return;
+    const scrollToSection = () => {
+      const target = document.getElementById(hash.slice(1));
+      if (!target) return false;
+      target.scrollIntoView();
+      return true;
+    };
+    if (scrollToSection()) return;
+    const observer = new MutationObserver(() => {
+      if (scrollToSection()) {
+        observer.disconnect();
+        window.clearTimeout(timeout);
+      }
+    });
+    const timeout = window.setTimeout(() => observer.disconnect(), 5000);
+    observer.observe(document.getElementById("root") ?? document.body, { childList: true, subtree: true });
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(timeout);
+    };
+  }, [pathname, hash]);
   return null;
 }
 
 function Loading() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#050608]">
-      <div className="mono flex items-center gap-3 text-[10px] tracking-[0.22em] text-[#9ca3af] uppercase">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#64c8e7]" style={{ animation: "pulse-dot 1.4s ease-in-out infinite" }} />
-        Initialising
-      </div>
+    <div className="flex min-h-screen items-center justify-center bg-[#f0f2ed] text-[#53666a]">
+      <p className="text-[14px]">Loading Sentinel…</p>
     </div>
   );
 }
@@ -35,7 +53,8 @@ export default function App() {
       <ScrollToTop />
       <Suspense fallback={<Loading />}>
         <Routes>
-          <Route path="/" element={<Landing />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/intro" element={<Landing />} />
           <Route path="/app" element={<AppPage />} />
           <Route path="/methodology" element={<Methodology />} />
           <Route path="/research" element={<Research />} />

@@ -48,12 +48,12 @@ export function PixelInspector({ result, point, onClose }: PixelInspectorProps) 
     return (
       <div className="absolute right-3 bottom-3 z-30 w-[248px] border border-[var(--line-strong)] bg-[var(--panel)]/97 p-3 shadow-[0_16px_50px_rgba(0,0,0,0.45)] backdrop-blur">
         <div className="flex items-start justify-between gap-2">
-          <p className="mono text-[8px] tracking-[0.14em] text-[var(--warn)] uppercase">Outside analysis grid</p>
+          <p className="mono text-[11px] tracking-[0.14em] text-[var(--warn)] uppercase">Outside analysis grid</p>
           <button type="button" onClick={onClose} aria-label="Close pixel inspector" className="text-[var(--faint)] hover:text-[var(--text)]">
             <X className="h-3 w-3" />
           </button>
         </div>
-        <p className="mt-2 text-[10.5px] leading-relaxed text-[var(--muted)]">
+        <p className="mt-2 text-[11px] leading-relaxed text-[var(--muted)]">
           This point falls outside the analysed window. Move the crosshair inside the raster extent.
         </p>
       </div>
@@ -80,8 +80,8 @@ export function PixelInspector({ result, point, onClose }: PixelInspectorProps) 
     <div className="absolute right-3 bottom-3 z-30 w-[270px] border border-[var(--line-strong)] bg-[var(--panel)]/97 shadow-[0_16px_50px_rgba(0,0,0,0.45)] backdrop-blur">
       <div className="flex items-start justify-between gap-2 border-b border-[var(--line)] px-3 py-2.5">
         <div>
-          <p className="mono text-[7.5px] tracking-[0.14em] text-[var(--faint)] uppercase">Pixel inspector</p>
-          <p className="mono mt-0.5 text-[8.5px] text-[var(--muted)]">
+          <p className="mono text-[11px] tracking-[0.14em] text-[var(--faint)] uppercase">Pixel inspector</p>
+          <p className="mono mt-0.5 text-[11px] text-[var(--muted)]">
             col {x} · row {y} · {point.lat.toFixed(5)}, {point.lon.toFixed(5)}
           </p>
         </div>
@@ -92,12 +92,12 @@ export function PixelInspector({ result, point, onClose }: PixelInspectorProps) 
 
       <div className="flex items-center justify-between gap-2 border-b border-[var(--line)] px-3 py-2">
         <Badge tone={info.tone}>{info.label}</Badge>
-        <span className="mono text-[7.5px] text-[var(--faint)] uppercase">{result.grid.pixelSize} m cell</span>
+        <span className="mono text-[11px] text-[var(--faint)] uppercase">{result.grid.pixelSize} m cell</span>
       </div>
 
-      <table className="w-full px-1 text-[9.5px]">
+      <table className="w-full px-1 text-[11px]">
         <thead>
-          <tr className="mono text-[7px] tracking-[0.1em] text-[var(--faint)] uppercase">
+          <tr className="mono text-[11px] tracking-[0.1em] text-[var(--faint)] uppercase">
             <th className="py-1.5 pl-3 text-left font-normal">Band / index</th>
             <th className="py-1.5 text-right font-normal">Before</th>
             <th className="py-1.5 pr-3 text-right font-normal">After</th>
@@ -114,7 +114,7 @@ export function PixelInspector({ result, point, onClose }: PixelInspectorProps) 
         </tbody>
       </table>
 
-      <p className="border-t border-[var(--line)] px-3 py-2 text-[8.5px] leading-relaxed text-[var(--faint)]">
+      <p className="border-t border-[var(--line)] px-3 py-2 text-[11px] leading-relaxed text-[var(--faint)]">
         Indices and reflectance are read from the same {result.grid.pixelSize} m grid used for classification. SCL is the Sentinel-2 scene class.
       </p>
     </div>

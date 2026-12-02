@@ -105,7 +105,7 @@ export function ResultsPanel({
     <div className="flex h-full flex-col">
       <div className="flex items-start justify-between gap-3 border-b border-[var(--line)] px-4 py-3">
         <div>
-          <p className="mono text-[8px] tracking-[0.16em] text-[var(--accent)] uppercase">Analysis result</p>
+          <p className="mono text-[11px] tracking-[0.16em] text-[var(--accent)] uppercase">Analysis result</p>
           <p className="mt-1 text-[12px] leading-snug text-[var(--text)]">{aoiName}</p>
         </div>
         <div className="flex items-center gap-2">
@@ -122,7 +122,7 @@ export function ResultsPanel({
         {insufficient && (
           <div className="flex items-start gap-2 border-b border-[var(--danger)]/30 bg-[var(--danger)]/[0.07] px-4 py-3">
             <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--danger)]" />
-            <p className="text-[10.5px] leading-relaxed text-[var(--text)]">
+            <p className="text-[11px] leading-relaxed text-[var(--text)]">
               This comparison did not pass the minimum valid-observation threshold. Do not read the extent as a flood map.
             </p>
           </div>
@@ -136,15 +136,15 @@ export function ResultsPanel({
         </div>
 
         <div className="border-t border-[var(--line)] px-4 py-3">
-          <p className="flex items-start gap-2 text-[10px] leading-relaxed text-[var(--muted)]">
+          <p className="flex items-start gap-2 text-[11px] leading-relaxed text-[var(--muted)]">
             <Info className="mt-0.5 h-3 w-3 shrink-0 text-[var(--accent)]" />
             {result.reliabilityNote} Areas are summed from {result.grid.pixelSize} m projected cells, not interpolated.
           </p>
         </div>
 
         <section className="border-t border-[var(--line)] px-4 py-4">
-          <h3 className="mono text-[8px] tracking-[0.16em] text-[var(--faint)] uppercase">Detected extent</h3>
-          <table className="mt-2.5 w-full text-[10.5px]">
+          <h3 className="mono text-[11px] tracking-[0.16em] text-[var(--faint)] uppercase">Detected extent</h3>
+          <table className="mt-2.5 w-full text-[11px]">
             <tbody>
               {[
                 ["Selected area", formatArea(stats.totalAreaKm2)],
@@ -164,8 +164,8 @@ export function ResultsPanel({
 
         <section className="border-t border-[var(--line)] px-4 py-4">
           <div className="flex items-baseline justify-between gap-2">
-            <h3 className="mono text-[8px] tracking-[0.16em] text-[var(--faint)] uppercase">Threshold sensitivity</h3>
-            <span className="mono text-[7.5px] text-[var(--faint)]">±0.2 offset</span>
+            <h3 className="mono text-[11px] tracking-[0.16em] text-[var(--faint)] uppercase">Threshold sensitivity</h3>
+            <span className="mono text-[11px] text-[var(--faint)]">±0.2 offset</span>
           </div>
           <div className="mt-3 flex h-16 items-end gap-1.5">
             {result.sensitivity.map(point => {
@@ -173,7 +173,7 @@ export function ResultsPanel({
               const height = Math.max(6, (point.newWaterAreaKm2 / max) * 100);
               return (
                 <div key={point.offset} className="group flex h-full flex-1 flex-col justify-end">
-                  <span className="mono mb-1 text-center text-[7px] text-[var(--faint)] tabular-nums">{(point.offset > 0 ? "+" : "") + point.offset}</span>
+                  <span className="mono mb-1 text-center text-[11px] text-[var(--faint)] tabular-nums">{(point.offset > 0 ? "+" : "") + point.offset}</span>
                   <span
                     title={`${formatArea(point.newWaterAreaKm2)} (${(point.deltaPct * 100).toFixed(1)}% vs baseline)`}
                     className={cn("w-full", point.offset === 0 ? "bg-[var(--accent)]" : "bg-[var(--accent)]/35")}
@@ -183,32 +183,32 @@ export function ResultsPanel({
               );
             })}
           </div>
-          <p className="mt-2 text-[9px] leading-relaxed text-[var(--faint)]">
+          <p className="mt-2 text-[11px] leading-relaxed text-[var(--faint)]">
             New water area moves between {formatArea(result.sensitivity[0].newWaterAreaKm2)} and {formatArea(result.sensitivity[4].newWaterAreaKm2)} across the sensitivity range.
           </p>
         </section>
 
         <section className="border-t border-[var(--line)] px-4 py-4">
-          <h3 className="mono text-[8px] tracking-[0.16em] text-[var(--faint)] uppercase">Mapped infrastructure</h3>
-          <p className="mt-1.5 text-[9.5px] leading-relaxed text-[var(--faint)]">
+          <h3 className="mono text-[11px] tracking-[0.16em] text-[var(--faint)] uppercase">Mapped infrastructure</h3>
+          <p className="mt-1.5 text-[11px] leading-relaxed text-[var(--faint)]">
             Intersects OpenStreetMap features with detected water. Indicates spatial overlap only — not damage.
           </p>
           {exposureState === "idle" && (
             <button
               type="button"
               onClick={onAssessExposure}
-              className="mono mt-2.5 inline-flex w-full items-center justify-center gap-2 border border-[var(--line-strong)] px-3 py-2 text-[8px] tracking-[0.14em] text-[var(--muted)] uppercase transition-colors hover:border-[var(--accent)]/50 hover:text-[var(--text)]"
+              className="mono mt-2.5 inline-flex w-full items-center justify-center gap-2 border border-[var(--line-strong)] px-3 py-2 text-[11px] tracking-[0.14em] text-[var(--muted)] uppercase transition-colors hover:border-[var(--accent)]/50 hover:text-[var(--text)]"
             >
               <MapPinned className="h-3 w-3" /> Assess mapped exposure
             </button>
           )}
           {exposureState === "loading" && (
-            <div className="mono mt-2.5 flex items-center gap-2 text-[8px] tracking-[0.14em] text-[var(--faint)] uppercase">
+            <div className="mono mt-2.5 flex items-center gap-2 text-[11px] tracking-[0.14em] text-[var(--faint)] uppercase">
               <Spinner /> Querying Overpass
             </div>
           )}
           {exposureState === "error" && (
-            <p className="mt-2 border-l-2 border-[var(--danger)]/60 pl-2 text-[9.5px] leading-relaxed text-[var(--danger)]">{exposureError}</p>
+            <p className="mt-2 border-l-2 border-[var(--danger)]/60 pl-2 text-[11px] leading-relaxed text-[var(--danger)]">{exposureError}</p>
           )}
           {exposure && (
             <div className="mt-2.5 grid grid-cols-2 gap-px border border-[var(--line)] bg-[var(--line)]">
@@ -220,13 +220,13 @@ export function ResultsPanel({
             </div>
           )}
           {exposure && (
-            <p className="mt-2 text-[8.5px] leading-relaxed text-[var(--faint)]">{exposure.note}</p>
+            <p className="mt-2 text-[11px] leading-relaxed text-[var(--faint)]">{exposure.note}</p>
           )}
         </section>
 
         <section className="border-t border-[var(--line)] px-4 py-4">
-          <h3 className="mono text-[8px] tracking-[0.16em] text-[var(--faint)] uppercase">Method & provenance</h3>
-          <dl className="mt-2.5 space-y-1.5 text-[9.5px]">
+          <h3 className="mono text-[11px] tracking-[0.16em] text-[var(--faint)] uppercase">Method & provenance</h3>
+          <dl className="mt-2.5 space-y-1.5 text-[11px]">
             <Row label="Thresholds" value={`NDWI > ${settings.ndwiThreshold.toFixed(2)} · MNDWI > ${settings.mndwiThreshold.toFixed(2)}`} />
             <Row label="Detection" value={settings.method === "combined" ? "NDWI ∧ MNDWI" : settings.method.toUpperCase()} />
             <Row label="Filter" value={settings.denoise ? "3×3 majority" : "None"} />
@@ -238,7 +238,7 @@ export function ResultsPanel({
         </section>
 
         <section className="border-t border-[var(--line)] px-4 py-4">
-          <h3 className="mono text-[8px] tracking-[0.16em] text-[var(--faint)] uppercase">Export</h3>
+          <h3 className="mono text-[11px] tracking-[0.16em] text-[var(--faint)] uppercase">Export</h3>
           <div className="mt-2.5 grid grid-cols-2 gap-1.5">
             <ExportButton icon={<FileJson className="h-3 w-3" />} label="GeoJSON" busy={busy === "geojson"} onClick={() => run("geojson", () => { exportGeoJSON(result, before, after, settings); }, "GeoJSON downloaded.")} />
             <ExportButton icon={<FileSpreadsheet className="h-3 w-3" />} label="Statistics CSV" busy={busy === "csv"} onClick={() => run("csv", () => exportStatisticsCsv(result, before, after, settings), "Statistics CSV downloaded.")} />
@@ -247,11 +247,11 @@ export function ResultsPanel({
             <ExportButton icon={<FileText className="h-3 w-3" />} label="Printable report" busy={busy === "report"} onClick={report} />
             <ExportButton icon={<BookmarkPlus className="h-3 w-3" />} label="Save config" busy={false} onClick={() => run("config", () => { exportConfig(aoi, before, after, settings, result); onSave(); }, "Configuration saved locally and downloaded.")} />
           </div>
-          {notice && <p className="mt-2 text-[9px] leading-relaxed text-[var(--accent)]">{notice}</p>}
+          {notice && <p className="mt-2 text-[11px] leading-relaxed text-[var(--accent)]">{notice}</p>}
         </section>
 
         <div className="border-t border-[var(--line)] px-4 py-4">
-          <p className="text-[8.5px] leading-relaxed text-[var(--faint)]">
+          <p className="text-[11px] leading-relaxed text-[var(--faint)]">
             SENTINEL is an experimental Earth observation and research platform. Its outputs are preliminary estimates and should not replace official emergency guidance, professional assessments or evacuation instructions. This result has not been validated against ground observations or an independent reference mask. Wet soil, sediment-laden water and mixed pixels can be misclassified.
           </p>
         </div>
@@ -274,7 +274,7 @@ function ExposureCell({ icon, value, label }: { icon: React.ReactNode; value: st
     <div className="bg-[var(--panel-2)] px-2.5 py-2">
       <span className="text-[var(--exposed)]">{icon}</span>
       <p className="mt-1 text-[13px] leading-none text-[var(--text)] tabular-nums">{value}</p>
-      <p className="mono mt-1 text-[7px] tracking-[0.08em] text-[var(--faint)] uppercase">{label}</p>
+      <p className="mono mt-1 text-[11px] tracking-[0.08em] text-[var(--faint)] uppercase">{label}</p>
     </div>
   );
 }
@@ -285,7 +285,7 @@ function ExportButton({ icon, label, onClick, busy }: { icon: React.ReactNode; l
       type="button"
       onClick={onClick}
       disabled={busy}
-      className="mono flex items-center gap-1.5 border border-[var(--line-strong)] px-2 py-2 text-[7.5px] tracking-[0.08em] text-[var(--muted)] uppercase transition-colors hover:border-[var(--accent)]/45 hover:text-[var(--text)] disabled:opacity-60"
+      className="mono flex items-center gap-1.5 border border-[var(--line-strong)] px-2 py-2 text-[11px] tracking-[0.08em] text-[var(--muted)] uppercase transition-colors hover:border-[var(--accent)]/45 hover:text-[var(--text)] disabled:opacity-60"
     >
       {busy ? <Spinner className="h-3 w-3" /> : icon}
       {label}

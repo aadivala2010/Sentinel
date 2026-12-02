@@ -55,7 +55,7 @@ export function deleteSaved(id: string): SavedAnalysis[] {
 
 export function loadTheme(): "dark" | "light" {
   const stored = localStorage.getItem(THEME_KEY);
-  return stored === "light" ? "light" : "dark";
+  return stored === "dark" ? "dark" : "light";
 }
 
 export function persistTheme(theme: "dark" | "light") {

@@ -14,11 +14,11 @@ export default function DataSources() {
         </p>
       }
     >
-      <ArticleSection id="imagery" index="01" title="Satellite imagery">
-        <div className="border border-white/[0.1] bg-[#080b0f] p-4">
-          <p className="mono text-[8px] tracking-[0.16em] text-[#64c8e7] uppercase">Primary observation</p>
-          <h3 className="mt-2 text-[16px] text-[#f5f5f7]">Sentinel-2 Level-2A</h3>
-          <p className="mt-2 text-[12.5px] leading-[1.75] text-[#9ca3af]">
+      <ArticleSection id="imagery" title="Satellite imagery">
+        <div className="border border-[var(--site-rule)] bg-[var(--site-water-soft)] p-4">
+          <p className="text-[13px] font-medium text-[var(--site-water)]">Primary observation</p>
+          <h3 className="mt-2 text-[16px] text-[var(--site-ink)]">Sentinel-2 Level-2A</h3>
+          <p className="mt-2 text-[12.5px] leading-[1.75] text-[var(--site-muted)]">
             Multispectral surface reflectance from the Copernicus programme, operated by ESA and the European Union. L2A products are atmospherically corrected and include a Scene Classification Layer.
           </p>
           <dl className="mt-4 grid gap-x-6 gap-y-2 text-[11px] sm:grid-cols-2">
@@ -30,8 +30,8 @@ export default function DataSources() {
             <Row label="Revisit" value="5 days with both satellites" />
           </dl>
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-            <a href="https://dataspace.copernicus.eu/" target="_blank" rel="noreferrer" className="mono inline-flex items-center gap-1 text-[7.5px] tracking-[0.1em] text-[#8b96a3] uppercase underline decoration-white/15 underline-offset-2 hover:text-[#f5f5f7]">Copernicus Data Space <ExternalLink className="h-2 w-2" /></a>
-            <a href="https://sentinel.esa.int/web/sentinel/terms-conditions" target="_blank" rel="noreferrer" className="mono inline-flex items-center gap-1 text-[7.5px] tracking-[0.1em] text-[#8b96a3] uppercase underline decoration-white/15 underline-offset-2 hover:text-[#f5f5f7]">Legal notice <ExternalLink className="h-2 w-2" /></a>
+            <a href="https://dataspace.copernicus.eu/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[13px] text-[var(--site-water)] underline underline-offset-2">Copernicus Data Space <ExternalLink className="h-3 w-3" /></a>
+            <a href="https://sentinel.esa.int/web/sentinel/terms-conditions" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[13px] text-[var(--site-water)] underline underline-offset-2">Legal notice <ExternalLink className="h-3 w-3" /></a>
           </div>
         </div>
 
@@ -40,21 +40,21 @@ export default function DataSources() {
         </p>
       </ArticleSection>
 
-      <ArticleSection id="catalog" index="02" title="Catalog and storage">
+      <ArticleSection id="catalog" title="Catalog and storage">
         <DataTable
           head={["Service", "Endpoint", "Role", "Terms"]}
           rows={[
             [
               <span key="es">Element 84 Earth Search</span>,
-              <code key="url" className="mono text-[9.5px] text-[#c7d0d9]">earth-search.aws.element84.com/v1</code>,
+              <code key="url" className="mono text-[11px] text-[var(--site-ink)]">earth-search.aws.element84.com/v1</code>,
               "STAC 1.0 search over Sentinel-2 metadata; returns item IDs, dates, cloud cover, tile and asset URLs.",
-              <a key="link" href="https://github.com/Element84/earth-search" target="_blank" rel="noreferrer" className="underline decoration-white/20 underline-offset-2 hover:decoration-[#64c8e7]">Open source / public</a>,
+              <a key="link" href="https://github.com/Element84/earth-search" target="_blank" rel="noreferrer" className="underline decoration-[var(--site-rule)] underline-offset-2 hover:decoration-[var(--site-water)]">Open source / public</a>,
             ],
             [
               <span key="aws">AWS Open Data</span>,
-              <code key="url" className="mono text-[9.5px] text-[#c7d0d9]">sentinel-cogs.s3.us-west-2.amazonaws.com</code>,
+              <code key="url" className="mono text-[11px] text-[var(--site-ink)]">sentinel-cogs.s3.us-west-2.amazonaws.com</code>,
               "Hosts the public Sentinel-2 L2A COG bucket read via HTTP range requests.",
-              <a key="link" href="https://registry.opendata.aws/sentinel-2-l2a-cogs/" target="_blank" rel="noreferrer" className="underline decoration-white/20 underline-offset-2 hover:decoration-[#64c8e7]">Registry entry</a>,
+              <a key="link" href="https://registry.opendata.aws/sentinel-2-l2a-cogs/" target="_blank" rel="noreferrer" className="underline decoration-[var(--site-rule)] underline-offset-2 hover:decoration-[var(--site-water)]">Registry entry</a>,
             ],
           ]}
         />
@@ -63,14 +63,14 @@ export default function DataSources() {
         </Callout>
       </ArticleSection>
 
-      <ArticleSection id="mapping" index="03" title="Basemaps and geocoding">
+      <ArticleSection id="mapping" title="Basemaps and geocoding">
         <DataTable
           head={["Service", "Used for", "Attribution / terms"]}
           rows={[
             [
               <span key="ofm">OpenFreeMap</span>,
               "Dark and Liberty vector basemaps in the workspace (MapLibre GL).",
-              <span key="t">Map data © OpenStreetMap contributors (ODbL). Styles served by OpenFreeMap. <a href="https://openfreemap.org/" target="_blank" rel="noreferrer" className="underline decoration-white/20 underline-offset-2">openfreemap.org</a></span>,
+              <span key="t">Map data © OpenStreetMap contributors (ODbL). Styles served by OpenFreeMap. <a href="https://openfreemap.org/" target="_blank" rel="noreferrer" className="underline decoration-[var(--site-rule)] underline-offset-2">openfreemap.org</a></span>,
             ],
             [
               <span key="otm">OpenTopoMap</span>,
@@ -85,7 +85,7 @@ export default function DataSources() {
             [
               <span key="nom">Nominatim</span>,
               "Place-name search that converts a query into a bounding box.",
-              <span key="t">© OpenStreetMap contributors. Public instance used under the <a href="https://operations.osmfoundation.org/policies/nominatim/" target="_blank" rel="noreferrer" className="underline decoration-white/20 underline-offset-2">usage policy</a>: explicit searches only, at most one request per second, with short-lived in-session caching.</span>,
+              <span key="t">© OpenStreetMap contributors. Public instance used under the <a href="https://operations.osmfoundation.org/policies/nominatim/" target="_blank" rel="noreferrer" className="underline decoration-[var(--site-rule)] underline-offset-2">usage policy</a>: explicit searches only, at most one request per second, with short-lived in-session caching.</span>,
             ],
             [
               <span key="ovp">Overpass API</span>,
@@ -99,7 +99,7 @@ export default function DataSources() {
         </p>
       </ArticleSection>
 
-      <ArticleSection id="reference" index="04" title="Reference and validation data">
+      <ArticleSection id="reference" title="Reference and validation data">
         <p>
           These sources inform the method and independent evaluation. Copernicus EMSR692 AOI05 is used by the reproducible Thessaly comparison script; NASA OPERA DSWx is planned. No score is published until the script has calculated it against the regenerated mask.
         </p>
@@ -107,17 +107,17 @@ export default function DataSources() {
           head={["Source", "Why it is listed", "Status"]}
           rows={[
             [
-              <a key="op" href="https://www.jpl.nasa.gov/go/opera/products/dswx-product-suite/" target="_blank" rel="noreferrer" className="underline decoration-white/20 underline-offset-2 hover:decoration-[#64c8e7]">NASA JPL OPERA DSWx</a>,
+              <a key="op" href="https://www.jpl.nasa.gov/go/opera/products/dswx-product-suite/" target="_blank" rel="noreferrer" className="underline decoration-[var(--site-rule)] underline-offset-2 hover:decoration-[var(--site-water)]">NASA JPL OPERA DSWx</a>,
               "Independent dynamic surface water extent product, intended as the primary comparison mask for precision, recall, F1 and IoU.",
               "Planned — not yet used",
             ],
             [
-              <a key="ems" href="https://emergency.copernicus.eu/" target="_blank" rel="noreferrer" className="underline decoration-white/20 underline-offset-2 hover:decoration-[#64c8e7]">Copernicus Emergency Management Service</a>,
+              <a key="ems" href="https://emergency.copernicus.eu/" target="_blank" rel="noreferrer" className="underline decoration-[var(--site-rule)] underline-offset-2 hover:decoration-[var(--site-water)]">Copernicus Emergency Management Service</a>,
               "Event-specific flood delineations for contextual cross-checking of published cases.",
               "EMSR692 AOI05 comparison script prepared",
             ],
             [
-              <a key="nasa" href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/" target="_blank" rel="noreferrer" className="underline decoration-white/20 underline-offset-2 hover:decoration-[#64c8e7]">NASA Blue Marble</a>,
+              <a key="nasa" href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/" target="_blank" rel="noreferrer" className="underline decoration-[var(--site-rule)] underline-offset-2 hover:decoration-[var(--site-water)]">NASA Blue Marble</a>,
               "Cloud-free global Earth texture used in the landing-page hero visualisation. Public domain.",
               "Visual only",
             ],
@@ -125,7 +125,7 @@ export default function DataSources() {
         />
       </ArticleSection>
 
-      <ArticleSection id="requests" index="05" title="Requests this app makes">
+      <ArticleSection id="requests" title="Requests this app makes">
         <p>
           Transparency about network behaviour matters for a tool that claims to be account-free. When you use SENTINEL, your browser contacts:
         </p>
@@ -137,7 +137,7 @@ export default function DataSources() {
             "Overpass only when you explicitly request mapped infrastructure exposure.",
             "OpenFreeMap / OpenTopoMap or NASA GIBS for basemap tiles, and this site’s own host for static assets and cached case previews.",
           ].map(item => (
-            <li key={item} className="flex gap-3 border-b border-white/[0.06] pb-2.5 last:border-b-0">
+            <li key={item} className="flex gap-3 border-b border-[var(--site-rule)] pb-2.5 last:border-b-0">
               <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#64c8e7]" />
               <span>{item}</span>
             </li>
@@ -148,7 +148,7 @@ export default function DataSources() {
         </p>
       </ArticleSection>
 
-      <ArticleSection id="software" index="06" title="Open-source software">
+      <ArticleSection id="software" title="Open-source software">
         <DataTable
           head={["Library", "Role", "Licence"]}
           rows={[
@@ -167,7 +167,7 @@ export default function DataSources() {
         </p>
       </ArticleSection>
 
-      <ArticleSection id="availability" index="07" title="Availability and failure">
+      <ArticleSection id="availability" title="Availability and failure">
         <p>
           Every service above is a public, best-effort dependency. When one is unavailable, SENTINEL reports the failure instead of substituting invented data. Typical outcomes:
         </p>
@@ -192,9 +192,9 @@ export default function DataSources() {
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex flex-col gap-0.5 border-b border-white/[0.06] pb-1.5">
-      <dt className="mono text-[7px] tracking-[0.1em] text-[#6b7280] uppercase">{label}</dt>
-      <dd className="text-[#c7d0d9]">{value}</dd>
+    <div className="flex flex-col gap-0.5 border-b border-[var(--site-rule)] pb-1.5">
+      <dt className="mono text-[11px] tracking-[0.1em] text-[var(--site-muted)] uppercase">{label}</dt>
+      <dd className="text-[var(--site-ink)]">{value}</dd>
     </div>
   );
 }

@@ -553,7 +553,7 @@ export default function AppPage() {
 
   return (
     <div
-      className={cn("flex min-h-[100svh] flex-col bg-[var(--bg)] text-[var(--text)] lg:h-[100svh] lg:overflow-hidden", theme === "light" && "app-light")}
+      className={cn("flex min-h-[100svh] flex-col bg-[var(--bg)] text-[var(--text)] lg:h-[100svh] lg:overflow-hidden", theme === "light" ? "app-light" : "app-dark")}
     >
       <header className="z-30 flex h-14 shrink-0 items-center justify-between gap-4 border-b border-[var(--line)] bg-[var(--panel)] px-3 sm:px-4">
         <div className="flex min-w-0 items-center gap-4">
@@ -562,8 +562,8 @@ export default function AppPage() {
           </Link>
         </div>
 
-        <nav aria-label="Workspace" className="mono hidden items-center gap-4 text-[9px] tracking-[0.1em] text-[var(--muted)] uppercase md:flex">
-          <a href="#workspace-map" className="hover:text-[var(--text)]">Explore</a>
+        <nav aria-label="Workspace" className="hidden items-center gap-4 text-[12px] text-[var(--muted)] md:flex">
+          <a href="#workspace-map" className="hover:text-[var(--text)]">Map</a>
           <button type="button" onClick={() => openControls()} className="hover:text-[var(--text)]">Analysis</button>
           <Link to="/case-studies" className="hover:text-[var(--text)]">Case studies</Link>
           <Link to="/research" className="hover:text-[var(--text)]">Research</Link>
@@ -571,13 +571,13 @@ export default function AppPage() {
         </nav>
 
         <div className="flex items-center gap-1">
-          <button type="button" onClick={() => setLeftCollapsed(value => !value)} className="mono hidden h-8 items-center border border-[var(--line-strong)] px-2 text-[8px] text-[var(--muted)] hover:text-[var(--text)] lg:inline-flex" aria-label={leftCollapsed ? "Show analysis controls" : "Hide analysis controls"}>{leftCollapsed ? "Show controls" : "Hide controls"}</button>
-          <button type="button" onClick={() => setRightCollapsed(value => !value)} className="mono hidden h-8 items-center border border-[var(--line-strong)] px-2 text-[8px] text-[var(--muted)] hover:text-[var(--text)] xl:inline-flex" aria-label={rightCollapsed ? "Show results panel" : "Hide results panel"}>{rightCollapsed ? "Show results" : "Hide results"}</button>
+          <button type="button" onClick={() => setLeftCollapsed(value => !value)} className="hidden h-8 items-center border border-[var(--line-strong)] px-2 text-[11px] text-[var(--muted)] hover:text-[var(--text)] lg:inline-flex" aria-label={leftCollapsed ? "Show analysis controls" : "Hide analysis controls"}>{leftCollapsed ? "Show controls" : "Hide controls"}</button>
+          <button type="button" onClick={() => setRightCollapsed(value => !value)} className="hidden h-8 items-center border border-[var(--line-strong)] px-2 text-[11px] text-[var(--muted)] hover:text-[var(--text)] xl:inline-flex" aria-label={rightCollapsed ? "Show results panel" : "Hide results panel"}>{rightCollapsed ? "Show results" : "Hide results"}</button>
           {engine.result && (
             <button
               type="button"
               onClick={() => setResultsOpen(true)}
-              className="mono inline-flex h-8 items-center gap-1.5 border border-[var(--accent)]/40 bg-[var(--accent-soft)] px-2.5 text-[8px] tracking-[0.12em] text-[var(--accent)] uppercase xl:hidden"
+              className="inline-flex h-8 items-center gap-1.5 border border-[var(--accent)]/40 bg-[var(--accent-soft)] px-2.5 text-[11px] text-[var(--accent)] xl:hidden"
             >
               <Layers className="h-3 w-3" /> Result
             </button>
@@ -585,7 +585,7 @@ export default function AppPage() {
           <button
             type="button"
             onClick={() => setSavedOpen(true)}
-            className="mono inline-flex h-8 items-center gap-1.5 px-2 text-[8px] tracking-[0.12em] text-[var(--muted)] uppercase transition-colors hover:text-[var(--text)]"
+            className="inline-flex h-8 items-center gap-1.5 px-2 text-[11px] text-[var(--muted)] transition-colors hover:text-[var(--text)]"
             title="Saved analyses"
           >
             <Bookmark className="h-3.5 w-3.5" /> <span className="hidden sm:inline">Saved</span>
@@ -608,9 +608,9 @@ export default function AppPage() {
           </Link>
           <Link
             to="/"
-            className="mono ml-1 hidden h-8 items-center gap-1.5 border border-[var(--line-strong)] px-2.5 text-[8px] tracking-[0.12em] text-[var(--muted)] uppercase transition-colors hover:text-[var(--text)] sm:inline-flex"
+            className="ml-1 hidden h-8 items-center gap-1.5 border border-[var(--line-strong)] px-2.5 text-[11px] text-[var(--muted)] transition-colors hover:text-[var(--text)] sm:inline-flex"
           >
-            <LogOut className="h-3 w-3" /> Site
+            <LogOut className="h-3 w-3" /> Overview
           </Link>
         </div>
       </header>
@@ -619,15 +619,15 @@ export default function AppPage() {
         {/* ── Controls ─────────────────────────────────────────────── */}
         <aside id="analysis-controls" ref={controlsRef} className={cn("fixed inset-x-0 bottom-0 z-40 max-h-[80svh] w-full overflow-y-auto rounded-t-lg border-t border-[var(--line)] bg-[var(--panel)] shadow-[0_-15px_45px_rgba(0,0,0,0.5)] scroll-thin lg:static lg:order-1 lg:max-h-none lg:w-[340px] lg:shrink-0 lg:rounded-none lg:border-t-0 lg:border-r lg:shadow-none xl:w-[360px]", controlsOpen ? "block" : "hidden lg:block", leftCollapsed && "lg:hidden") }>
           <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[var(--line)] bg-[var(--panel)] px-4 py-3 lg:hidden">
-            <strong className="mono text-[10px] tracking-[0.12em] uppercase">Analysis controls</strong>
+            <strong className="mono text-[11px] tracking-[0.12em] uppercase">Analysis controls</strong>
             <button type="button" onClick={() => setControlsOpen(false)} aria-label="Close analysis controls" className="flex h-10 w-10 items-center justify-center"><X className="h-4 w-4" /></button>
           </div>
           {loadedCase && (
             <div className="flex items-start justify-between gap-3 border-b border-[var(--accent)]/25 bg-[var(--accent-soft)] px-4 py-3">
               <div>
-                <p className="mono text-[7.5px] tracking-[0.14em] text-[var(--accent)] uppercase">Case study loaded</p>
+                <p className="mono text-[11px] tracking-[0.14em] text-[var(--accent)] uppercase">Case study loaded</p>
                 <p className="mt-1 text-[11px] leading-snug text-[var(--text)]">{aoiName}</p>
-                <Link to="/case-studies" className="mono mt-1 inline-block text-[7.5px] tracking-[0.1em] text-[var(--muted)] uppercase underline decoration-[var(--line-strong)] underline-offset-2 hover:text-[var(--text)]">
+                <Link to="/case-studies" className="mono mt-1 inline-block text-[11px] tracking-[0.1em] text-[var(--muted)] uppercase underline decoration-[var(--line-strong)] underline-offset-2 hover:text-[var(--text)]">
                   Cached previews &amp; notes
                 </Link>
               </div>
@@ -637,7 +637,7 @@ export default function AppPage() {
             </div>
           )}
 
-          <PanelSection index="01" title="Area of interest">
+          <PanelSection title="Area of interest">
             <Field label="Search a place" hint="OpenStreetMap">
               <div className="relative">
                 <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[var(--faint)]" />
@@ -666,8 +666,8 @@ export default function AppPage() {
                 )}
                 {placesOpen && placeQuery.trim().length >= 3 && (
                   <div className="absolute top-full right-0 left-0 z-30 mt-1 max-h-64 overflow-y-auto border border-[var(--line-strong)] bg-[var(--panel)] shadow-[0_18px_40px_rgba(0,0,0,0.4)] scroll-thin">
-                    {placeState === "error" && <p className="px-3 py-2.5 text-[10px] leading-relaxed text-[var(--danger)]">{placeError}</p>}
-                    {placeState === "ready" && places.length === 0 && <p className="px-3 py-2.5 text-[10px] text-[var(--muted)]">No matching places. Draw the area directly on the map.</p>}
+                    {placeState === "error" && <p className="px-3 py-2.5 text-[11px] leading-relaxed text-[var(--danger)]">{placeError}</p>}
+                    {placeState === "ready" && places.length === 0 && <p className="px-3 py-2.5 text-[11px] text-[var(--muted)]">No matching places. Draw the area directly on the map.</p>}
                     {places.map((place, index) => (
                       <button
                         key={`${place.name}-${index}`}
@@ -676,7 +676,7 @@ export default function AppPage() {
                         className="block w-full border-b border-[var(--line)] px-3 py-2 text-left last:border-b-0 hover:bg-[var(--panel-2)]"
                       >
                         <span className="block text-[11px] text-[var(--text)]">{place.name}</span>
-                        <span className="mt-0.5 block truncate text-[9px] text-[var(--faint)]">{place.detail}</span>
+                        <span className="mt-0.5 block truncate text-[11px] text-[var(--faint)]">{place.detail}</span>
                       </button>
                     ))}
                   </div>
@@ -693,7 +693,7 @@ export default function AppPage() {
             </div>
             <input ref={regionInput} type="file" accept=".geojson,.json,application/geo+json,application/json" onChange={event => void importRegion(event.target.files?.[0])} className="sr-only" aria-label="Import GeoJSON polygon" />
             <button type="button" onClick={() => regionInput.current?.click()} className="mt-3 inline-flex min-h-11 items-center gap-2 border border-[var(--line-strong)] px-3 text-[11px] text-[var(--muted)] hover:text-[var(--text)]"><Upload className="h-3 w-3" /> Import GeoJSON region</button>
-            {regionError && <p role="alert" className="mt-2 text-[10px] text-[var(--danger)]">{regionError}</p>}
+            {regionError && <p role="alert" className="mt-2 text-[11px] text-[var(--danger)]">{regionError}</p>}
 
             <div className="mt-3 grid grid-cols-3 gap-1">
               <DrawButton icon={<Square className="h-3.5 w-3.5" />} label="Rectangle" active={drawMode === "rect"} onClick={() => setDrawMode(drawMode === "rect" ? "none" : "rect")} />
@@ -716,32 +716,32 @@ export default function AppPage() {
               />
             </div>
 
-            {drawError && <p className="mt-2 text-[9.5px] leading-relaxed text-[var(--warn)]">{drawError}</p>}
+            {drawError && <p className="mt-2 text-[11px] leading-relaxed text-[var(--warn)]">{drawError}</p>}
 
             <div className="mt-3 border border-[var(--line)] bg-[var(--panel-2)] px-3 py-2.5">
               {aoi && aoiBbox ? (
                 <>
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="mono text-[8px] tracking-[0.12em] text-[var(--faint)] uppercase">Selected extent</span>
-                    <span className="mono text-[10px] text-[var(--text)]">{formatArea(aoiArea)}</span>
+                    <span className="mono text-[11px] tracking-[0.12em] text-[var(--faint)] uppercase">Selected extent</span>
+                    <span className="mono text-[11px] text-[var(--text)]">{formatArea(aoiArea)}</span>
                   </div>
-                  <p className="mono mt-1.5 text-[7.5px] leading-relaxed text-[var(--faint)]">
+                  <p className="mono mt-1.5 text-[11px] leading-relaxed text-[var(--faint)]">
                     {aoiBbox[1].toFixed(4)}, {aoiBbox[0].toFixed(4)} → {aoiBbox[3].toFixed(4)}, {aoiBbox[2].toFixed(4)}
                   </p>
                   {gridPreview && (
-                    <p className="mono mt-1 text-[7.5px] leading-relaxed text-[var(--faint)]">
+                    <p className="mono mt-1 text-[11px] leading-relaxed text-[var(--faint)]">
                       Analysis grid {gridPreview.width} × {gridPreview.height} px @ {gridPreview.pixelSize} m · EPSG:{gridPreview.epsg}
                     </p>
                   )}
                   {(areaTooLarge || extentTooWide) && (
-                    <p className="mt-2 flex items-start gap-1.5 text-[9px] leading-relaxed text-[var(--warn)]">
+                    <p className="mt-2 flex items-start gap-1.5 text-[11px] leading-relaxed text-[var(--warn)]">
                       <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0" /> Too large for a browser run. Zoom in and draw a smaller area.
                     </p>
                   )}
-                  {mobile && <p className="mt-2 text-[9px] leading-relaxed text-[var(--faint)]">Mobile runs default to a 60 m grid and a 100 km² area limit to reduce memory use. Change the resolution below if your device can support it.</p>}
+                  {mobile && <p className="mt-2 text-[11px] leading-relaxed text-[var(--faint)]">Mobile runs default to a 60 m grid and a 100 km² area limit to reduce memory use. Change the resolution below if your device can support it.</p>}
                 </>
               ) : (
-                <p className="text-[10px] leading-relaxed text-[var(--muted)]">
+                <p className="text-[11px] leading-relaxed text-[var(--muted)]">
                   Search for a place, draw a rectangle, or trace a polygon. Keep the area under 10 × 10 km for fast processing.
                 </p>
               )}
@@ -749,9 +749,8 @@ export default function AppPage() {
           </PanelSection>
 
           <PanelSection
-            index="02"
             title="Observations"
-            action={<span className="mono text-[7px] tracking-[0.1em] text-[var(--faint)] uppercase">Sentinel-2 L2A</span>}
+            action={<span className="mono text-[11px] tracking-[0.1em] text-[var(--faint)] uppercase">Sentinel-2 L2A</span>}
           >
             <div className="grid grid-cols-2 gap-2">
               <Field label="From">
@@ -784,7 +783,7 @@ export default function AppPage() {
                 Search
               </button>
             </div>
-            <p className="mono mt-2 text-[7.5px] leading-relaxed text-[var(--faint)]">
+            <p className="mono mt-2 text-[11px] leading-relaxed text-[var(--faint)]">
               Metadata is searched first. Pixels are only fetched when you run the analysis.
             </p>
 
@@ -803,7 +802,7 @@ export default function AppPage() {
             </div>
           </PanelSection>
 
-          <PanelSection id="detection-settings" sectionRef={settingsSectionRef} index="03" title="Detection settings">
+          <PanelSection id="detection-settings" sectionRef={settingsSectionRef} title="Detection settings">
             <Field label="Index combination">
               <Segmented
                 label="Water detection method"
@@ -864,7 +863,7 @@ export default function AppPage() {
               </Field>
             </div>
             {gridPreview && gridPreview.pixelSize > settings.pixelSize && (
-              <p className="mt-1.5 text-[9px] leading-relaxed text-[var(--warn)]">
+              <p className="mt-1.5 text-[11px] leading-relaxed text-[var(--warn)]">
                 Effective resolution is {gridPreview.pixelSize} m to keep the grid under {settings.maxGrid} px.
               </p>
             )}
@@ -872,13 +871,13 @@ export default function AppPage() {
             <button
               type="button"
               onClick={() => setSettings(mobile ? { ...DEFAULT_SETTINGS, pixelSize: 60, maxGrid: 1000 } : DEFAULT_SETTINGS)}
-              className="mono mt-4 inline-flex items-center gap-1.5 text-[7.5px] tracking-[0.12em] text-[var(--faint)] uppercase underline decoration-[var(--line-strong)] underline-offset-2 hover:text-[var(--text)]"
+              className="mono mt-4 inline-flex items-center gap-1.5 text-[11px] tracking-[0.12em] text-[var(--faint)] uppercase underline decoration-[var(--line-strong)] underline-offset-2 hover:text-[var(--text)]"
             >
               <RefreshCw className="h-2.5 w-2.5" /> Reset to defaults
             </button>
           </PanelSection>
 
-          <PanelSection index="04" title="Map display">
+          <PanelSection title="Map display">
             <div className="mb-3 grid grid-cols-2 gap-2">
               <Field label="Basemap">
                 <select value={basemap} onChange={event => setBasemap(event.target.value as Basemap)} className={inputClass}>
@@ -899,7 +898,7 @@ export default function AppPage() {
                 </select>
               </Field>
             </div>
-            {basemap === "satellite" && <p className="mb-3 text-[9px] leading-relaxed text-[var(--faint)]">Blue Marble is a historical visual basemap. Analysis always uses the selected Sentinel-2 scenes.</p>}
+            {basemap === "satellite" && <p className="mb-3 text-[11px] leading-relaxed text-[var(--faint)]">Blue Marble is a historical visual basemap. Analysis always uses the selected Sentinel-2 scenes.</p>}
             <Field label="Image mode">
               <Segmented
                 label="Map image mode"
@@ -969,22 +968,22 @@ export default function AppPage() {
           <div className="sticky bottom-0 z-10 border-t border-[var(--line)] bg-[var(--panel)]/97 p-4 backdrop-blur">
             {engine.error && (
               <div className="mb-3 border border-[var(--danger)]/40 bg-[var(--danger)]/[0.07] p-2.5">
-                <p className="mono text-[7.5px] tracking-[0.12em] text-[var(--danger)] uppercase">{engine.error.code}</p>
-                <p className="mt-1 text-[10px] leading-relaxed text-[var(--text)]">{engine.error.message}</p>
-                <button type="button" onClick={engine.reset} className="mono mt-2 text-[7.5px] tracking-[0.1em] text-[var(--muted)] uppercase underline underline-offset-2 hover:text-[var(--text)]">
+                <p className="mono text-[11px] tracking-[0.12em] text-[var(--danger)] uppercase">{engine.error.code}</p>
+                <p className="mt-1 text-[11px] leading-relaxed text-[var(--text)]">{engine.error.message}</p>
+                <button type="button" onClick={engine.reset} className="mono mt-2 text-[11px] tracking-[0.1em] text-[var(--muted)] uppercase underline underline-offset-2 hover:text-[var(--text)]">
                   Dismiss
                 </button>
               </div>
             )}
             {runBlocked && engine.status !== "running" && !engine.error && (
-              <p className="mb-2 text-[9.5px] leading-relaxed text-[var(--faint)]">{runBlocked}</p>
+              <p className="mb-2 text-[11px] leading-relaxed text-[var(--faint)]">{runBlocked}</p>
             )}
             {engine.status === "running" ? (
               <div className="flex items-center gap-2">
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="mono truncate text-[8px] tracking-[0.1em] text-[var(--accent)] uppercase">{engine.progress.stage || "Starting"}</span>
-                    <span className="mono text-[8px] text-[var(--faint)] tabular-nums">{Math.round(engine.progress.fraction * 100)}%</span>
+                    <span className="mono truncate text-[11px] tracking-[0.1em] text-[var(--accent)] uppercase">{engine.progress.stage || "Starting"}</span>
+                    <span className="mono text-[11px] text-[var(--faint)] tabular-nums">{Math.round(engine.progress.fraction * 100)}%</span>
                   </div>
                   <div className="mt-1.5 h-0.5 w-full bg-[var(--line-strong)]">
                     <div className="h-full bg-[var(--accent)] transition-[width] duration-500" style={{ width: `${Math.max(2, engine.progress.fraction * 100)}%` }} />
@@ -993,7 +992,7 @@ export default function AppPage() {
                 <button
                   type="button"
                   onClick={engine.cancel}
-                  className="mono h-9 shrink-0 border border-[var(--line-strong)] px-2.5 text-[7.5px] tracking-[0.1em] text-[var(--muted)] uppercase hover:text-[var(--danger)]"
+                  className="mono h-9 shrink-0 border border-[var(--line-strong)] px-2.5 text-[11px] tracking-[0.1em] text-[var(--muted)] uppercase hover:text-[var(--danger)]"
                 >
                   Cancel
                 </button>
@@ -1013,7 +1012,7 @@ export default function AppPage() {
 
         {/* ── Map ──────────────────────────────────────────────────── */}
         <main id="workspace-map" className="relative order-1 h-[calc(100svh-3.5rem)] min-h-0 flex-1 bg-[#070a0e] lg:order-2 lg:h-auto">
-          <Suspense fallback={<div className="mono flex h-full items-center justify-center text-[10px] tracking-[0.12em] text-[var(--muted)] uppercase">Loading map</div>}><MapView
+          <Suspense fallback={<div className="mono flex h-full items-center justify-center text-[11px] tracking-[0.12em] text-[var(--muted)] uppercase">Loading map</div>}><MapView
             theme={theme}
             basemap={basemap}
             onBasemapChange={setBasemap}
@@ -1057,16 +1056,16 @@ export default function AppPage() {
             onDrawError={setDrawError}
           /></Suspense>
 
-          <button type="button" onClick={() => setControlsOpen(true)} aria-controls="analysis-controls" aria-expanded={controlsOpen} className="mono absolute bottom-4 left-1/2 z-30 flex h-11 -translate-x-1/2 items-center border border-[var(--accent)] bg-[var(--panel)] px-5 text-[10px] tracking-[0.12em] text-[var(--text)] uppercase shadow-lg lg:hidden">Analysis controls</button>
+          <button type="button" onClick={() => setControlsOpen(true)} aria-controls="analysis-controls" aria-expanded={controlsOpen} className="mono absolute bottom-4 left-1/2 z-30 flex h-11 -translate-x-1/2 items-center border border-[var(--accent)] bg-[var(--panel)] px-5 text-[11px] tracking-[0.12em] text-[var(--text)] uppercase shadow-lg lg:hidden">Analysis controls</button>
 
           {observations.length > 0 && (
             <div aria-label="Observation timeline" className="absolute right-3 bottom-3 left-3 z-20 hidden h-16 items-center gap-2 overflow-x-auto border border-[var(--line)] bg-[var(--panel)]/95 px-3 backdrop-blur lg:flex">
-              <span className="mono shrink-0 pr-2 text-[8px] tracking-[0.1em] text-[var(--faint)] uppercase">Timeline</span>
+              <span className="mono shrink-0 pr-2 text-[11px] tracking-[0.1em] text-[var(--faint)] uppercase">Timeline</span>
               {observations.map(item => (
                 <div key={item.id} className="flex shrink-0 items-center gap-1 border-l border-[var(--line)] pl-2">
-                  <span className="mono mr-1 text-[8px] text-[var(--muted)]">{formatDate(item.datetime)} · {item.cloud.toFixed(0)}% cloud</span>
-                  <button type="button" onClick={() => selectObservation(item, "before")} aria-pressed={before?.id === item.id} aria-label={`Use ${formatDate(item.datetime)} as before acquisition`} className={cn("mono px-2 py-1 text-[9px]", before?.id === item.id ? "bg-[var(--accent)] text-[var(--accent-ink)]" : "border border-[var(--line)] text-[var(--muted)]")}>B</button>
-                  <button type="button" onClick={() => selectObservation(item, "after")} aria-pressed={after?.id === item.id} aria-label={`Use ${formatDate(item.datetime)} as after acquisition`} className={cn("mono px-2 py-1 text-[9px]", after?.id === item.id ? "bg-[var(--accent)] text-[var(--accent-ink)]" : "border border-[var(--line)] text-[var(--muted)]")}>A</button>
+                  <span className="mono mr-1 text-[11px] text-[var(--muted)]">{formatDate(item.datetime)} · {item.cloud.toFixed(0)}% cloud</span>
+                  <button type="button" onClick={() => selectObservation(item, "before")} aria-pressed={before?.id === item.id} aria-label={`Use ${formatDate(item.datetime)} as before acquisition`} className={cn("mono px-2 py-1 text-[11px]", before?.id === item.id ? "bg-[var(--accent)] text-[var(--accent-ink)]" : "border border-[var(--line)] text-[var(--muted)]")}>B</button>
+                  <button type="button" onClick={() => selectObservation(item, "after")} aria-pressed={after?.id === item.id} aria-label={`Use ${formatDate(item.datetime)} as after acquisition`} className={cn("mono px-2 py-1 text-[11px]", after?.id === item.id ? "bg-[var(--accent)] text-[var(--accent-ink)]" : "border border-[var(--line)] text-[var(--muted)]")}>A</button>
                 </div>
               ))}
             </div>
@@ -1075,10 +1074,10 @@ export default function AppPage() {
           {engine.status === "running" && (
             <div className="absolute top-3 left-1/2 z-20 w-[min(360px,calc(100%-8rem))] -translate-x-1/2 border border-[var(--line-strong)] bg-[var(--panel)]/95 px-3 py-2.5 shadow-[0_14px_40px_rgba(0,0,0,0.4)] backdrop-blur">
               <div className="flex items-center justify-between gap-3">
-                <span className="mono text-[8px] tracking-[0.12em] text-[var(--accent)] uppercase">{engine.progress.stage || "Starting"}</span>
-                <span className="mono text-[8px] text-[var(--faint)]">{Math.round(engine.progress.fraction * 100)}%</span>
+                <span className="mono text-[11px] tracking-[0.12em] text-[var(--accent)] uppercase">{engine.progress.stage || "Starting"}</span>
+                <span className="mono text-[11px] text-[var(--faint)]">{Math.round(engine.progress.fraction * 100)}%</span>
               </div>
-              <p className="mt-1 truncate text-[9.5px] text-[var(--muted)]">{engine.progress.detail || "Fetching satellite bands"}</p>
+              <p className="mt-1 truncate text-[11px] text-[var(--muted)]">{engine.progress.detail || "Fetching satellite bands"}</p>
               <div className="mt-1.5 h-0.5 w-full bg-[var(--line-strong)]">
                 <div className="h-full bg-[var(--accent)] transition-[width] duration-500" style={{ width: `${Math.max(2, engine.progress.fraction * 100)}%` }} />
               </div>
@@ -1091,8 +1090,8 @@ export default function AppPage() {
                 <div className="flex items-start gap-2">
                   <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--danger)]" />
                   <div>
-                    <p className="mono text-[8px] tracking-[0.12em] text-[var(--danger)] uppercase">{engine.error.code}</p>
-                    <p className="mt-1 text-[10px] leading-relaxed text-[var(--text)]">{engine.error.message}</p>
+                    <p className="mono text-[11px] tracking-[0.12em] text-[var(--danger)] uppercase">{engine.error.code}</p>
+                    <p className="mt-1 text-[11px] leading-relaxed text-[var(--text)]">{engine.error.message}</p>
                   </div>
                 </div>
                 <button type="button" onClick={engine.reset} aria-label="Dismiss analysis error" className="text-[var(--faint)] hover:text-[var(--text)]">
@@ -1104,7 +1103,7 @@ export default function AppPage() {
                   type="button"
                   onClick={run}
                   disabled={!canRun}
-                  className="mono mt-2.5 border border-[var(--line-strong)] px-2.5 py-1.5 text-[7.5px] tracking-[0.12em] text-[var(--muted)] uppercase hover:text-[var(--text)]"
+                  className="mono mt-2.5 border border-[var(--line-strong)] px-2.5 py-1.5 text-[11px] tracking-[0.12em] text-[var(--muted)] uppercase hover:text-[var(--text)]"
                 >
                   Retry analysis
                 </button>
@@ -1178,11 +1177,11 @@ export default function AppPage() {
           <div className="relative max-h-[80svh] w-full max-w-[520px] overflow-hidden border border-[var(--line-strong)] bg-[var(--panel)] shadow-[0_30px_80px_rgba(0,0,0,0.5)]">
             <div className="flex items-center justify-between border-b border-[var(--line)] px-4 py-3">
               <div>
-                <p className="mono text-[9px] tracking-[0.16em] text-[var(--accent)] uppercase">Saved analyses</p>
-                <p className="mt-0.5 text-[10px] text-[var(--faint)]">Stored in this browser only. Configurations, not result rasters.</p>
+                <p className="mono text-[11px] tracking-[0.16em] text-[var(--accent)] uppercase">Saved analyses</p>
+                <p className="mt-0.5 text-[11px] text-[var(--faint)]">Stored in this browser only. Configurations, not result rasters.</p>
               </div>
               <div className="flex items-center gap-2">
-                <button type="button" onClick={resetWorkspace} className="mono text-[7.5px] tracking-[0.1em] text-[var(--faint)] uppercase hover:text-[var(--text)]">Reset</button>
+                <button type="button" onClick={resetWorkspace} className="mono text-[11px] tracking-[0.1em] text-[var(--faint)] uppercase hover:text-[var(--text)]">Reset</button>
                 <button type="button" onClick={() => setSavedOpen(false)} aria-label="Close saved analyses" className="text-[var(--faint)] hover:text-[var(--text)]"><X className="h-4 w-4" /></button>
               </div>
             </div>
@@ -1192,17 +1191,17 @@ export default function AppPage() {
                 <div key={item.id} className="flex items-start gap-3 border-b border-[var(--line)] px-4 py-3 last:border-b-0">
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[11.5px] text-[var(--text)]">{item.name}</p>
-                    <p className="mono mt-1 text-[7.5px] tracking-[0.06em] text-[var(--faint)]">
+                    <p className="mono mt-1 text-[11px] tracking-[0.06em] text-[var(--faint)]">
                       {formatDate(item.beforeDate)} → {formatDate(item.afterDate)}
                     </p>
                     {item.summary && (
-                      <p className="mt-1 text-[9px] text-[var(--muted)]">
+                      <p className="mt-1 text-[11px] text-[var(--muted)]">
                         {formatArea(item.summary.newWaterKm2)} new water · {formatPercent(item.summary.validCoverage)} valid · {item.summary.reliability}
                       </p>
                     )}
                   </div>
                   <div className="flex shrink-0 items-center gap-1">
-                    <button type="button" onClick={() => openSaved(item)} className="mono border border-[var(--line-strong)] px-2 py-1 text-[7px] tracking-[0.1em] text-[var(--muted)] uppercase hover:text-[var(--text)]">Open</button>
+                    <button type="button" onClick={() => openSaved(item)} className="mono border border-[var(--line-strong)] px-2 py-1 text-[11px] tracking-[0.1em] text-[var(--muted)] uppercase hover:text-[var(--text)]">Open</button>
                     <button type="button" onClick={() => removeSaved(item.id)} aria-label={`Delete ${item.name}`} className="p-1 text-[var(--faint)] hover:text-[var(--danger)]"><Trash2 className="h-3 w-3" /></button>
                   </div>
                 </div>
@@ -1218,7 +1217,7 @@ export default function AppPage() {
 function Threshold({ label, value, onChange }: { label: string; value: number; onChange: (value: number) => void }) {
   return (
     <div className="mb-3 last:mb-0">
-      <div className="mono mb-1 flex items-baseline justify-between text-[8px] tracking-[0.1em] text-[var(--faint)] uppercase">
+      <div className="mono mb-1 flex items-baseline justify-between text-[11px] tracking-[0.1em] text-[var(--faint)] uppercase">
         <span>{label}</span>
         <span className="text-[var(--text)] tabular-nums">{value > 0 ? "+" : ""}{value.toFixed(2)}</span>
       </div>
@@ -1232,7 +1231,7 @@ function Threshold({ label, value, onChange }: { label: string; value: number; o
         className="sci-range"
         aria-label={label}
       />
-      <div className="mono flex justify-between text-[6.5px] text-[var(--faint)] uppercase"><span>−0.50</span><span>0</span><span>+0.50</span></div>
+      <div className="mono flex justify-between text-[11px] text-[var(--faint)] uppercase"><span>−0.50</span><span>0</span><span>+0.50</span></div>
     </div>
   );
 }
@@ -1244,7 +1243,7 @@ function DrawButton({ icon, label, active, onClick }: { icon: React.ReactNode; l
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        "mono flex h-9 items-center justify-center gap-1.5 border text-[7.5px] tracking-[0.08em] uppercase transition-colors",
+        "mono flex h-9 items-center justify-center gap-1.5 border text-[11px] tracking-[0.08em] uppercase transition-colors",
         active ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]" : "border-[var(--line-strong)] text-[var(--muted)] hover:text-[var(--text)]",
       )}
     >
@@ -1264,8 +1263,8 @@ function EmptyResults({ onClose }: { onClose?: () => void }) {
       )}
       <div className="flex flex-1 flex-col items-center justify-center px-8 py-16 text-center">
         <LocateFixed className="h-5 w-5 text-[var(--faint)]" />
-        <p className="mono mt-4 text-[9px] tracking-[0.16em] text-[var(--muted)] uppercase">No analysis yet</p>
-        <p className="mt-2 max-w-[240px] text-[10.5px] leading-relaxed text-[var(--faint)]">
+        <p className="mono mt-4 text-[11px] tracking-[0.16em] text-[var(--muted)] uppercase">No analysis yet</p>
+        <p className="mt-2 max-w-[240px] text-[11px] leading-relaxed text-[var(--faint)]">
           Select an area and two acquisitions, then run the flood engine. Results, uncertainty and exports appear here.
         </p>
         <div className="mt-6 grid w-full max-w-[240px] grid-cols-2 gap-px border border-[var(--line)] bg-[var(--line)]">
@@ -1276,7 +1275,7 @@ function EmptyResults({ onClose }: { onClose?: () => void }) {
         </div>
       </div>
       <div className="border-t border-[var(--line)] px-4 py-3">
-        <p className="text-[8.5px] leading-relaxed text-[var(--faint)]">
+        <p className="text-[11px] leading-relaxed text-[var(--faint)]">
           SENTINEL is an experimental Earth observation and research platform. Its outputs are preliminary estimates and should not replace official emergency guidance, professional assessments or evacuation instructions.
         </p>
       </div>
@@ -1287,8 +1286,8 @@ function EmptyResults({ onClose }: { onClose?: () => void }) {
 function Mini({ label, value }: { label: string; value: string }) {
   return (
     <div className="bg-[var(--panel)] px-2 py-2 text-left">
-      <p className="mono text-[6.5px] tracking-[0.1em] text-[var(--faint)] uppercase">{label}</p>
-      <p className="mt-1 text-[9.5px] text-[var(--muted)]">{value}</p>
+      <p className="mono text-[11px] tracking-[0.1em] text-[var(--faint)] uppercase">{label}</p>
+      <p className="mt-1 text-[11px] text-[var(--muted)]">{value}</p>
     </div>
   );
 }

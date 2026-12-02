@@ -569,7 +569,7 @@ export function MapView({
               setRectSource(map, null);
               onDrawModeChange("none");
             }}
-            className="mono px-1.5 py-2 text-[8px] tracking-[0.1em] text-[var(--accent)] uppercase"
+            className="mono px-1.5 py-2 text-[11px] tracking-[0.1em] text-[var(--accent)] uppercase"
           >
             Finish
           </button>
@@ -578,7 +578,7 @@ export function MapView({
 
       {drawMode !== "none" && (
         <div className="absolute top-3 left-16 z-20 max-w-[260px] border border-[var(--line)] bg-[var(--panel)]/95 px-3 py-2 backdrop-blur">
-          <p className="text-[10px] leading-relaxed text-[var(--muted)]">
+          <p className="text-[11px] leading-relaxed text-[var(--muted)]">
             {drawMode === "rect" ? "Drag on the map to define a rectangle." : "Click to place vertices. Double-click or press Enter to close. Esc cancels."}
           </p>
         </div>
@@ -592,7 +592,7 @@ export function MapView({
             type="button"
             onClick={() => onBasemapChange(option)}
             className={cn(
-              "mono px-2.5 py-2 text-[7.5px] tracking-[0.14em] uppercase transition-colors",
+              "mono px-2.5 py-2 text-[11px] tracking-[0.14em] uppercase transition-colors",
               basemap === option ? "bg-[var(--accent)]/15 text-[var(--accent)]" : "text-[var(--muted)] hover:text-[var(--text)]",
             )}
             aria-pressed={basemap === option}
@@ -602,12 +602,12 @@ export function MapView({
           </button>
         ))}
       </div>
-      {basemap === "satellite" && <p className="pointer-events-none absolute top-3 right-3 z-20 mt-40 max-w-48 bg-[#050608]/80 px-2 py-1 text-[9px] text-white">NASA Blue Marble · historical map context, not analysis data</p>}
+      {basemap === "satellite" && <p className="pointer-events-none absolute top-3 right-3 z-20 mt-40 max-w-48 bg-[#050608]/80 px-2 py-1 text-[11px] text-white">NASA Blue Marble · historical map context, not analysis data</p>}
 
       {/* Coordinates */}
       {coords && (
         <div className="pointer-events-none absolute bottom-6 left-1/2 z-20 -translate-x-1/2 border border-[var(--line)] bg-[#050608]/72 px-4 py-1.5 backdrop-blur">
-          <span className="mono text-[9px] tracking-[0.08em] text-[#cbd5e1]">
+          <span className="mono text-[11px] tracking-[0.08em] text-[#cbd5e1]">
             {Math.abs(coords.lat).toFixed(5)}° {coords.lat < 0 ? "S" : "N"} · {Math.abs(coords.lon).toFixed(5)}° {coords.lon < 0 ? "W" : "E"}
           </span>
         </div>
@@ -617,8 +617,8 @@ export function MapView({
       {analysis && mode === "swipe" && (
         <div className="absolute bottom-16 left-1/2 z-20 w-[min(440px,calc(100%-120px))] -translate-x-1/2 border border-[var(--line)] bg-[var(--panel)]/92 px-4 py-3 backdrop-blur">
           <div className="mb-1.5 flex items-center justify-between">
-            <span className="mono text-[8px] tracking-[0.12em] text-[var(--muted)] uppercase">{before ? formatDate(before.datetime) : "Before"}</span>
-            <span className="mono text-[8px] tracking-[0.12em] text-[var(--muted)] uppercase">{after ? formatDate(after.datetime) : "After"}</span>
+            <span className="mono text-[11px] tracking-[0.12em] text-[var(--muted)] uppercase">{before ? formatDate(before.datetime) : "Before"}</span>
+            <span className="mono text-[11px] tracking-[0.12em] text-[var(--muted)] uppercase">{after ? formatDate(after.datetime) : "After"}</span>
           </div>
           <input type="range" min={0} max={100} value={swipe} onChange={event => onSwipeChange(Number(event.target.value))} className="sci-range" aria-label="Swipe between before and after imagery" />
         </div>
@@ -627,7 +627,7 @@ export function MapView({
       {/* Image date badges */}
       {analysis && before && after && (
         <div className="pointer-events-none absolute top-3 left-1/2 z-20 hidden -translate-x-1/2 items-center gap-3 border border-[var(--line)] bg-[var(--panel)]/90 px-3 py-1.5 backdrop-blur md:flex">
-          <span className="mono text-[8px] tracking-[0.1em] text-[var(--muted)] uppercase">
+          <span className="mono text-[11px] tracking-[0.1em] text-[var(--muted)] uppercase">
             {mode === "before" ? "Before" : mode === "after" ? "After" : "Compare"} · {mode === "before" ? formatDate(before.datetime) : formatDate(after.datetime)}
           </span>
         </div>
@@ -635,7 +635,7 @@ export function MapView({
 
       {styleFailed && (
         <div className="absolute bottom-24 left-1/2 z-10 -translate-x-1/2 border border-[#fb923c]/40 bg-[#1a1208]/92 px-3 py-2">
-          <p className="mono text-[8px] tracking-[0.1em] text-[#fbbf24] uppercase">Basemap unavailable · scientific layers remain active</p>
+          <p className="mono text-[11px] tracking-[0.1em] text-[#fbbf24] uppercase">Basemap unavailable · scientific layers remain active</p>
         </div>
       )}
 
@@ -643,11 +643,11 @@ export function MapView({
         <div className="absolute inset-0 z-30 flex items-center justify-center bg-[#070a0e]">
           {loadError ? (
             <div className="flex flex-col items-center gap-3 text-center">
-              <p className="mono text-[10px] tracking-[0.08em] text-[var(--muted)]">The map could not start.</p>
-              <button type="button" className="mono border border-[var(--line-strong)] px-4 py-2 text-[10px] tracking-[0.08em] text-[var(--text)]" onClick={() => window.location.reload()}>Reload page</button>
+              <p className="mono text-[11px] tracking-[0.08em] text-[var(--muted)]">The map could not start.</p>
+              <button type="button" className="mono border border-[var(--line-strong)] px-4 py-2 text-[11px] tracking-[0.08em] text-[var(--text)]" onClick={() => window.location.reload()}>Reload page</button>
             </div>
           ) : (
-            <span className="mono flex items-center gap-2 text-[9px] tracking-[0.18em] text-[var(--muted)] uppercase">
+            <span className="mono flex items-center gap-2 text-[11px] tracking-[0.18em] text-[var(--muted)] uppercase">
               <Loader2 className="h-3 w-3 animate-spin" /> Loading map
             </span>
           )}
@@ -715,7 +715,7 @@ export function useLayerBadge(analysis: AnalysisResult | null, before: StacItem 
 export function MapLegend() {
   return (
     <div aria-label="Analysis map legend" className="pointer-events-none absolute bottom-20 left-3 z-20 border border-[var(--line)] bg-[var(--panel)]/90 px-3 py-2.5 backdrop-blur sm:bottom-3 lg:bottom-20">
-      <p className="mono mb-2 text-[7.5px] tracking-[0.16em] text-[var(--muted)] uppercase">Legend</p>
+      <p className="mono mb-2 text-[11px] tracking-[0.16em] text-[var(--muted)] uppercase">Legend</p>
       <div className="grid grid-cols-2 gap-x-4 gap-y-1.5">
         <LegendItem color="#22d3ee" label="New water" />
         <LegendItem color="#1e40af" label="Persistent" />
@@ -737,7 +737,7 @@ function LegendItem({ color, label, hatch, outline }: { color: string; label: st
           backgroundImage: hatch ? `repeating-linear-gradient(45deg, ${color}88 0 1px, transparent 1px 3px)` : undefined,
         }}
       />
-      <span className="mono text-[7.5px] tracking-[0.08em] text-[var(--muted)] uppercase">{label}</span>
+      <span className="mono text-[11px] tracking-[0.08em] text-[var(--muted)] uppercase">{label}</span>
     </span>
   );
 }

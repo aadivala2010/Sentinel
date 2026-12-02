@@ -2,7 +2,6 @@ import type { ReactNode, Ref } from "react";
 import { cn } from "@/lib/utils";
 
 export function PanelSection({
-  index,
   title,
   children,
   action,
@@ -10,7 +9,6 @@ export function PanelSection({
   id,
   sectionRef,
 }: {
-  index: string;
   title: string;
   children: ReactNode;
   action?: ReactNode;
@@ -21,10 +19,7 @@ export function PanelSection({
   return (
     <section id={id} ref={sectionRef} tabIndex={sectionRef ? -1 : undefined} className={cn("border-b border-[var(--line)]", className)}>
       <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-3">
-        <h2 className="flex items-baseline gap-2.5 text-[13px] font-medium text-[var(--text)]">
-          <span className="text-[var(--accent)]">{index}</span>
-          {title}
-        </h2>
+        <h2 className="text-[15px] font-medium text-[var(--text)]">{title}</h2>
         {action}
       </div>
       <div className="px-4 pb-5">{children}</div>
@@ -35,7 +30,7 @@ export function PanelSection({
 export function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1.5 flex items-baseline justify-between gap-2 text-[11px] text-[var(--muted)]">
+      <span className="mb-1.5 flex items-baseline justify-between gap-2 text-[12px] text-[var(--muted)]">
         {label}
         {hint && <span className="normal-case tracking-normal text-[var(--faint)]">{hint}</span>}
       </span>
@@ -68,7 +63,7 @@ export function Segmented<T extends string>({
           title={option.title}
           aria-pressed={value === option.value}
           className={cn(
-            "flex min-h-10 flex-1 items-center justify-center px-2 py-1.5 text-center text-[10px] transition-colors",
+            "flex min-h-10 flex-1 items-center justify-center px-2 py-1.5 text-center text-[12px] transition-colors",
             value === option.value
               ? "bg-[var(--accent-soft)] text-[var(--accent)]"
               : "text-[var(--muted)] hover:text-[var(--text)]",
@@ -120,7 +115,7 @@ export function Badge({ children, tone = "neutral", className }: { children: Rea
     accent: "border-[var(--accent)]/45 text-[var(--accent)]",
   };
   return (
-    <span className={cn("inline-flex items-center gap-1 border px-2 py-0.5 text-[10px]", tones[tone], className)}>
+    <span className={cn("inline-flex items-center gap-1 border px-2 py-0.5 text-[11px]", tones[tone], className)}>
       {children}
     </span>
   );
